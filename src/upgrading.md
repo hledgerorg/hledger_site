@@ -24,6 +24,7 @@ Some of the most useful new features in hledger 2:
 - **Charts**: reports can show [charts](charts.md), in the terminal or as SVG/HTML, with `--chart`.
 - **Simpler viewing**: `--view` opens a report in an appropriate viewer.
 - **Custom commands**: define custom [command aliases](/1.99.6/hledger.html#command-aliases) and scripts in your config file
+- **Quick setup**: the new [init](/2.0/hledger.html#init) command creates starter files for a new hledger setup.
 - **Simpler importing**: the new [get](/1.99.6/hledger.html#get) command fetches new transactions and market prices,
   and with a conventional `data/`, `rules/`, `prices/` layout, `hledger import` needs no arguments
   (see [Finding the data](/1.99.6/hledger.html#finding-the-data)).
@@ -32,6 +33,10 @@ Some of the most useful new features in hledger 2:
   and CSV or rules files can be included in a journal.
 - **Compact transactions report**: the new [transactions](/1.99.6/hledger.html#transactions) (tx) command prints transactions as one line each.
 - **Find anywhere**: [`::TEXT`](/1.99.6/hledger.html#find-query) is an easy way to match on any field.
+- **Row queries**: [`change:` and `balance:`](/2.0/hledger.html#balance-and-change-queries) select report rows by their change or balance,
+  eg `hledger bal expenses change:'>100'`.
+- **Assert rules**: [assert](/2.0/hledger.html#assert-directive) directives declare rules, written as queries,
+  which hledger checks like balance assertions, eg `assert none daily  type:A balance:<0` (no asset account ever goes negative).
 - **Commodity aliases**: [commodity aliases](/1.99.6/hledger.html#commodity-aliases) help unify a commodity's symbols/units.
 - **Amount expressions**: a posting amount can be an [arithmetic expression](/1.99.6/hledger.html#amount-expressions), like `($50.20 + $16.54) * 1.05`.
 - **hledger-ui** updates automatically when your files change, by default.
@@ -93,6 +98,21 @@ is now reported as an error. Fix the number, or the directive.
 **CSV rules lines beginning with `*`**\
 In CSV rules files, comment lines may no longer begin with `*`; use `#` or `;` instead.
 
+**"account name ... has an empty part"**\
+Account names can no longer begin or end with `:`, or contain `::`, like `assets::bank`; rename such accounts.
+In CSV rules, this usually comes from an empty field in an account name, like `account1 expenses:%category`;
+you could give it a default, eg `account1 expenses:%{default(%category, "unknown")}`.
+(A trailing colon in `apply account assets:` is fine; it is ignored.)
+
+**"assert should be followed by none or some"**\
+hledger 1 ignored Ledger-style `assert EXPR` directives.
+hledger 2 has its own [assert](/2.0/hledger.html#assert-directive) directive, so these are now an error.
+Remove them, or rewrite them as hledger assert rules.
+(This also replaces the hledger-check-fancyassertions script, which has been removed.)
+
+**"end apply year has no matching apply year"**\
+`apply year` is now scoped (see [below](#changes-in-file-reading)), so a stray `end apply year` is an error. Remove it.
+
 **Failing balance assertions or checks**\
 Some [changes in file reading](#changes-in-file-reading) (see below)
 could cause balance assertions or the `accounts` check to fail.
@@ -153,6 +173,12 @@ Comparing reports from both versions, as in the upgrade steps above, will show t
   This can make balance assertions or account checks fail.
   Update the aliases if you need to. (`--alias` options are unaffected; they still apply last.)
 
+- **apply year.**
+  `apply year` is now scoped, as in Ledger: after `end apply year`, dates without a year use the default year
+  in effect before the block (from an earlier `Y` directive, or the current year), not the block's year.
+  hledger 1 treated `apply year` like `Y`, and ignored `end apply year`.
+  If you relied on that, change `apply year` to `Y`.
+
 - **Repeated commodity declarations.**
   When a commodity is declared more than once, the later declaration now adds to the earlier one,
   and replaces its display style only if it gives one.
@@ -181,6 +207,20 @@ If your scripts, aliases or config files depend on these, update them:
 - `hledger test` (which runs the built-in unit tests) is now `hledger --test`.
 - The `demo` and `commands` commands have been removed.
   (`hledger help commands` lists the commands.)
+- The hledger-check-fancyassertions script has been removed; use [assert](/2.0/hledger.html#assert-directive) directives instead.
+
+- **register zero amounts.**
+  `register` now hides postings with a zero amount, like `aregister`; `-E` shows them.
+
+- **change: and balance: queries.**
+  These are new query prefixes, so a query for an account name beginning with `change:` or `balance:` now needs `acct:` before it.
+
+- **files.**
+  `files` now also lists the CSV rules files and data files used,
+  and reports a missing included file with a warning instead of failing.
+
+- **accounts --locations.**
+  Locations are now shown as FILE:LINE, without the column number.
 
 - **print layout.**
   `print` now aligns amounts by their decimal mark. `--layout=hledger1` gives the old layout.
