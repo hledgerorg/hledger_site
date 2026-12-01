@@ -98,6 +98,11 @@ is now reported as an error. Fix the number, or the directive.
 **CSV rules lines beginning with `*`**\
 In CSV rules files, comment lines may no longer begin with `*`; use `#` or `;` instead.
 
+**"only one source rule is allowed"**\
+hledger 1 used just one of a rules file's `source` rules (including any in its included files), ignoring the rest.
+Now more than one is an error. Keep the one you want; if several data files share rules,
+give each its own rules file, which `include`s the common rules.
+
 **"account name ... has an empty part"**\
 Account names can no longer begin or end with `:`, or contain `::`, like `assets::bank`; rename such accounts.
 In CSV rules, this usually comes from an empty field in an account name, like `account1 expenses:%category`;
@@ -253,6 +258,12 @@ If your scripts, aliases or config files depend on these, update them:
 - **hledger-web language.**
   hledger-web now shows its pages in your browser's preferred language, if a translation is available
   (see [Languages](/1.99.6/hledger.html#languages) for the current list). `--lang en` keeps it in English.
+
+- **hledger-web defaults.**
+  hledger-web now opens on the balance sheet, with a report interval to suit the period, and shows depth 1 (top-level accounts) by default.
+  The sidebar lists every account whatever the search, and hides its balances until you click its Balances heading or press `b`;
+  when shown, they are historical balances, not changes during the search's period.
+  The `n` key now goes to the next page; use `a` to open the add form.
 
 ## Lot tracking
 
