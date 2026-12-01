@@ -3,11 +3,13 @@
 .hledger-chart .title{font-size:17px;font-weight:600}
 .hledger-chart .heading{font-size:15px;font-weight:600}
 .hledger-chart .value,.hledger-chart .tick{font-variant-numeric:tabular-nums}
+.hledger-chart .vlabel{font-size:12px}
 .hledger-chart .grid,.hledger-chart .axis{stroke-width:1}
 .hledger-chart .line{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .hledger-chart .mark{stroke-width:2.5}
 .hledger-chart .average{stroke-width:2;stroke-dasharray:5 4}
 .hledger-chart .hit,.hledger-chart .plot{fill:transparent}
+.hledger-chart .hit-line{fill:none;stroke:transparent;stroke-width:8;stroke-linecap:round}
 .hledger-chart .hatch{stroke-width:2.5}
 .hledger-chart .bg{fill:#fcfcfb}
 .hledger-chart .title{fill:#0b0b0b}
@@ -15,6 +17,7 @@
 .hledger-chart .label{fill:#52514e}
 .hledger-chart .value{fill:#52514e}
 .hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
 .hledger-chart .grid{stroke:#e1e0d9}
 .hledger-chart .axis{stroke:#c3c2b7}
 .hledger-chart .line.total{stroke:#0b0b0b}
@@ -30,6 +33,14 @@
 .hledger-chart .line.ta2{stroke:#7faee6}
 .hledger-chart .fill.ta3{fill:#b4d0f1}
 .hledger-chart .line.ta3{stroke:#b4d0f1}
+.hledger-chart .fill.ta4{fill:#2466b6}
+.hledger-chart .line.ta4{stroke:#2466b6}
+.hledger-chart .fill.ta5{fill:#5593de}
+.hledger-chart .line.ta5{stroke:#5593de}
+.hledger-chart .fill.ta6{fill:#174276}
+.hledger-chart .line.ta6{stroke:#174276}
+.hledger-chart .fill.ta7{fill:#d4e4f7}
+.hledger-chart .line.ta7{stroke:#d4e4f7}
 .hledger-chart .fill.tl0{fill:#eda100}
 .hledger-chart .line.tl0{stroke:#eda100}
 .hledger-chart .fill.tl1{fill:#a67100}
@@ -38,6 +49,14 @@
 .hledger-chart .line.tl2{stroke:#f4c766}
 .hledger-chart .fill.tl3{fill:#f9dea6}
 .hledger-chart .line.tl3{stroke:#f9dea6}
+.hledger-chart .fill.tl4{fill:#c98900}
+.hledger-chart .line.tl4{stroke:#c98900}
+.hledger-chart .fill.tl5{fill:#f1b433}
+.hledger-chart .line.tl5{stroke:#f1b433}
+.hledger-chart .fill.tl6{fill:#825900}
+.hledger-chart .line.tl6{stroke:#825900}
+.hledger-chart .fill.tl7{fill:#fbeccc}
+.hledger-chart .line.tl7{stroke:#fbeccc}
 .hledger-chart .fill.te0{fill:#4a3aa7}
 .hledger-chart .line.te0{stroke:#4a3aa7}
 .hledger-chart .fill.te1{fill:#342975}
@@ -46,6 +65,14 @@
 .hledger-chart .line.te2{stroke:#9289ca}
 .hledger-chart .fill.te3{fill:#c0bae0}
 .hledger-chart .line.te3{stroke:#c0bae0}
+.hledger-chart .fill.te4{fill:#3f318e}
+.hledger-chart .line.te4{stroke:#3f318e}
+.hledger-chart .fill.te5{fill:#6e61b9}
+.hledger-chart .line.te5{stroke:#6e61b9}
+.hledger-chart .fill.te6{fill:#29205c}
+.hledger-chart .line.te6{stroke:#29205c}
+.hledger-chart .fill.te7{fill:#dbd8ed}
+.hledger-chart .line.te7{stroke:#dbd8ed}
 .hledger-chart .fill.tr0{fill:#008300}
 .hledger-chart .line.tr0{stroke:#008300}
 .hledger-chart .fill.tr1{fill:#005c00}
@@ -54,6 +81,14 @@
 .hledger-chart .line.tr2{stroke:#66b566}
 .hledger-chart .fill.tr3{fill:#a6d4a6}
 .hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#006f00}
+.hledger-chart .line.tr4{stroke:#006f00}
+.hledger-chart .fill.tr5{fill:#339c33}
+.hledger-chart .line.tr5{stroke:#339c33}
+.hledger-chart .fill.tr6{fill:#004800}
+.hledger-chart .line.tr6{stroke:#004800}
+.hledger-chart .fill.tr7{fill:#cce6cc}
+.hledger-chart .line.tr7{stroke:#cce6cc}
 .hledger-chart .fill.tx0{fill:#e34948}
 .hledger-chart .line.tx0{stroke:#e34948}
 .hledger-chart .fill.tx1{fill:#9f3332}
@@ -62,6 +97,14 @@
 .hledger-chart .line.tx2{stroke:#ee9291}
 .hledger-chart .fill.tx3{fill:#f5bfbf}
 .hledger-chart .line.tx3{stroke:#f5bfbf}
+.hledger-chart .fill.tx4{fill:#c13e3d}
+.hledger-chart .line.tx4{stroke:#c13e3d}
+.hledger-chart .fill.tx5{fill:#e96d6d}
+.hledger-chart .line.tx5{stroke:#e96d6d}
+.hledger-chart .fill.tx6{fill:#7d2828}
+.hledger-chart .line.tx6{stroke:#7d2828}
+.hledger-chart .fill.tx7{fill:#f9dbda}
+.hledger-chart .line.tx7{stroke:#f9dbda}
 .hledger-chart .fill.s0{fill:#2a78d6}
 .hledger-chart .line.s0{stroke:#2a78d6}
 .hledger-chart .fill.s1{fill:#eb6834}
@@ -94,6 +137,8 @@
 .hledger-chart .line.lone{stroke:#1597b0}
 .hledger-chart .fill.neutral{fill:#52514e}
 .hledger-chart .line.neutral{stroke:#52514e}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e34948}
 @media (prefers-color-scheme:dark){
 .hledger-chart .bg{fill:#1a1a19}
 .hledger-chart .title{fill:#ffffff}
@@ -101,6 +146,7 @@
 .hledger-chart .label{fill:#c3c2b7}
 .hledger-chart .value{fill:#c3c2b7}
 .hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
 .hledger-chart .grid{stroke:#2c2c2a}
 .hledger-chart .axis{stroke:#383835}
 .hledger-chart .line.total{stroke:#ffffff}
@@ -116,6 +162,14 @@
 .hledger-chart .line.ta2{stroke:#285ea0}
 .hledger-chart .fill.ta3{fill:#bad5f6}
 .hledger-chart .line.ta3{stroke:#bad5f6}
+.hledger-chart .fill.ta4{fill:#619fea}
+.hledger-chart .line.ta4{stroke:#619fea}
+.hledger-chart .fill.ta5{fill:#3073c3}
+.hledger-chart .line.ta5{stroke:#3073c3}
+.hledger-chart .fill.ta6{fill:#d7e7fa}
+.hledger-chart .line.ta6{stroke:#d7e7fa}
+.hledger-chart .fill.ta7{fill:#1f4a7e}
+.hledger-chart .line.ta7{stroke:#1f4a7e}
 .hledger-chart .fill.tl0{fill:#c98500}
 .hledger-chart .line.tl0{stroke:#c98500}
 .hledger-chart .fill.tl1{fill:#dfb666}
@@ -124,6 +178,14 @@
 .hledger-chart .line.tl2{stroke:#8d5d00}
 .hledger-chart .fill.tl3{fill:#ecd4a6}
 .hledger-chart .line.tl3{stroke:#ecd4a6}
+.hledger-chart .fill.tl4{fill:#d49d33}
+.hledger-chart .line.tl4{stroke:#d49d33}
+.hledger-chart .fill.tl5{fill:#ab7100}
+.hledger-chart .line.tl5{stroke:#ab7100}
+.hledger-chart .fill.tl6{fill:#f4e7cc}
+.hledger-chart .line.tl6{stroke:#f4e7cc}
+.hledger-chart .fill.tl7{fill:#6f4900}
+.hledger-chart .line.tl7{stroke:#6f4900}
 .hledger-chart .fill.te0{fill:#9085e9}
 .hledger-chart .line.te0{stroke:#9085e9}
 .hledger-chart .fill.te1{fill:#bcb6f2}
@@ -132,6 +194,14 @@
 .hledger-chart .line.te2{stroke:#655da3}
 .hledger-chart .fill.te3{fill:#d8d4f7}
 .hledger-chart .line.te3{stroke:#d8d4f7}
+.hledger-chart .fill.te4{fill:#a69ded}
+.hledger-chart .line.te4{stroke:#a69ded}
+.hledger-chart .fill.te5{fill:#7a71c6}
+.hledger-chart .line.te5{stroke:#7a71c6}
+.hledger-chart .fill.te6{fill:#e9e7fb}
+.hledger-chart .line.te6{stroke:#e9e7fb}
+.hledger-chart .fill.te7{fill:#4f4980}
+.hledger-chart .line.te7{stroke:#4f4980}
 .hledger-chart .fill.tr0{fill:#008300}
 .hledger-chart .line.tr0{stroke:#008300}
 .hledger-chart .fill.tr1{fill:#66b566}
@@ -140,6 +210,14 @@
 .hledger-chart .line.tr2{stroke:#005c00}
 .hledger-chart .fill.tr3{fill:#a6d4a6}
 .hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#339c33}
+.hledger-chart .line.tr4{stroke:#339c33}
+.hledger-chart .fill.tr5{fill:#006f00}
+.hledger-chart .line.tr5{stroke:#006f00}
+.hledger-chart .fill.tr6{fill:#cce6cc}
+.hledger-chart .line.tr6{stroke:#cce6cc}
+.hledger-chart .fill.tr7{fill:#004800}
+.hledger-chart .line.tr7{stroke:#004800}
 .hledger-chart .fill.tx0{fill:#e66767}
 .hledger-chart .line.tx0{stroke:#e66767}
 .hledger-chart .fill.tx1{fill:#f0a4a4}
@@ -148,6 +226,14 @@
 .hledger-chart .line.tx2{stroke:#a14848}
 .hledger-chart .fill.tx3{fill:#f6caca}
 .hledger-chart .line.tx3{stroke:#f6caca}
+.hledger-chart .fill.tx4{fill:#eb8585}
+.hledger-chart .line.tx4{stroke:#eb8585}
+.hledger-chart .fill.tx5{fill:#c45858}
+.hledger-chart .line.tx5{stroke:#c45858}
+.hledger-chart .fill.tx6{fill:#fae1e1}
+.hledger-chart .line.tx6{stroke:#fae1e1}
+.hledger-chart .fill.tx7{fill:#7e3939}
+.hledger-chart .line.tx7{stroke:#7e3939}
 .hledger-chart .fill.s0{fill:#3987e5}
 .hledger-chart .line.s0{stroke:#3987e5}
 .hledger-chart .fill.s1{fill:#d95926}
@@ -180,201 +266,178 @@
 .hledger-chart .line.lone{stroke:#22a6be}
 .hledger-chart .fill.neutral{fill:#c3c2b7}
 .hledger-chart .line.neutral{stroke:#c3c2b7}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e66767}
 }
 </style>
 <rect class="bg" width="100%" height="100%" />
-<line class="line s3" x1="16" x2="28" y1="26" y2="26" />
+<line class="line tx3" x1="16" x2="28" y1="26" y2="26" />
 <text class="label" x="36" y="31">Expenses:Food:Restaurant</text>
-<line class="line s2" x1="229.1" x2="241.1" y1="26" y2="26" />
-<text class="label" x="249.1" y="31">Expenses:Taxes:Y2014:US:CityNYC</text>
-<line class="line s7" x1="505.8" x2="517.8" y1="26" y2="26" />
-<text class="label" x="525.8" y="31">Expenses:Taxes:Y2014:US:Federal</text>
-<line class="line s5" x1="16" x2="28" y1="50" y2="50" />
-<text class="label" x="36" y="55">Expenses:Taxes:Y2014:US:Medicare</text>
-<line class="line s1" x1="298.3" x2="310.3" y1="50" y2="50" />
-<text class="label" x="318.3" y="55">Expenses:Taxes:Y2014:US:SocSec</text>
-<line class="line s6" x1="571.3" x2="583.3" y1="50" y2="50" />
-<text class="label" x="591.3" y="55">Expenses:Taxes:Y2014:US:State</text>
-<line class="line s4" x1="16" x2="28" y1="74" y2="74" />
+<line class="line tx5" x1="229.1" x2="241.1" y1="26" y2="26" />
+<text class="label" x="249.1" y="31">Expenses:Taxes:Y2026:US:CityNYC</text>
+<line class="line tx0" x1="505.8" x2="517.8" y1="26" y2="26" />
+<text class="label" x="525.8" y="31">Expenses:Taxes:Y2026:US:Federal</text>
+<line class="line tx4" x1="16" x2="28" y1="50" y2="50" />
+<text class="label" x="36" y="55">Expenses:Taxes:Y2026:US:Medicare</text>
+<line class="line tx6" x1="298.3" x2="310.3" y1="50" y2="50" />
+<text class="label" x="318.3" y="55">Expenses:Taxes:Y2026:US:SocSec</text>
+<line class="line tx1" x1="571.3" x2="583.3" y1="50" y2="50" />
+<text class="label" x="591.3" y="55">Expenses:Taxes:Y2026:US:State</text>
+<line class="line tx2" x1="16" x2="28" y1="74" y2="74" />
 <text class="label" x="36" y="79">Expenses:Transport:Tram</text>
-<line class="line other" x1="221.6" x2="233.6" y1="74" y2="74" />
+<line class="line ox" x1="221.6" x2="233.6" y1="74" y2="74" />
 <text class="label" x="241.6" y="79">other (6 accounts)</text>
-<line class="line total" x1="375.1" x2="387.1" y1="74" y2="74" />
-<text class="label" x="395.1" y="79">Total</text>
 <line class="axis" x1="95.1" x2="864" y1="362" y2="362" />
 <text class="tick" x="87.1" y="367" text-anchor="end">0</text>
-<line class="grid" x1="95.1" x2="864" y1="310" y2="310" />
-<text class="tick" x="87.1" y="315" text-anchor="end">500</text>
-<line class="grid" x1="95.1" x2="864" y1="258" y2="258" />
-<text class="tick" x="87.1" y="263" text-anchor="end">1000</text>
-<line class="grid" x1="95.1" x2="864" y1="206" y2="206" />
-<text class="tick" x="87.1" y="211" text-anchor="end">1500</text>
-<line class="grid" x1="95.1" x2="864" y1="154" y2="154" />
-<text class="tick" x="87.1" y="159" text-anchor="end">2000</text>
+<line class="grid" x1="95.1" x2="864" y1="318.7" y2="318.7" />
+<text class="tick" x="87.1" y="323.7" text-anchor="end">200</text>
+<line class="grid" x1="95.1" x2="864" y1="275.3" y2="275.3" />
+<text class="tick" x="87.1" y="280.3" text-anchor="end">400</text>
+<line class="grid" x1="95.1" x2="864" y1="232" y2="232" />
+<text class="tick" x="87.1" y="237" text-anchor="end">600</text>
+<line class="grid" x1="95.1" x2="864" y1="188.7" y2="188.7" />
+<text class="tick" x="87.1" y="193.7" text-anchor="end">800</text>
+<line class="grid" x1="95.1" x2="864" y1="145.3" y2="145.3" />
+<text class="tick" x="87.1" y="150.3" text-anchor="end">1000</text>
 <line class="grid" x1="95.1" x2="864" y1="102" y2="102" />
-<text class="tick" x="87.1" y="107" text-anchor="end">2500 USD</text>
-<text class="tick" x="103.1" y="383" text-anchor="middle">2014-10-04</text>
-<text class="tick" x="210.7" y="383" text-anchor="middle">2014-10-05</text>
-<text class="tick" x="318.2" y="383" text-anchor="middle">2014-10-06</text>
-<text class="tick" x="425.8" y="383" text-anchor="middle">2014-10-07</text>
-<text class="tick" x="533.3" y="383" text-anchor="middle">2014-10-08</text>
-<text class="tick" x="640.9" y="383" text-anchor="middle">2014-10-09</text>
-<text class="tick" x="748.4" y="383" text-anchor="middle">2014-10-10</text>
-<polyline class="line s3" points="103.1,362 103.1,362 103.1,358 318.2,358 318.2,355.6 856,355.6 856,353.4" />
+<text class="tick" x="87.1" y="107" text-anchor="end">1200 USD</text>
+<text class="tick" x="103.1" y="383" text-anchor="middle">2026-10-04</text>
+<text class="tick" x="210.7" y="383" text-anchor="middle">2026-10-05</text>
+<text class="tick" x="318.2" y="383" text-anchor="middle">2026-10-06</text>
+<text class="tick" x="425.8" y="383" text-anchor="middle">2026-10-07</text>
+<text class="tick" x="533.3" y="383" text-anchor="middle">2026-10-08</text>
+<text class="tick" x="640.9" y="383" text-anchor="middle">2026-10-09</text>
+<text class="tick" x="748.4" y="383" text-anchor="middle">2026-10-10</text>
+<polyline class="line tx3" points="103.1,362 103.1,362 103.1,353.7 318.2,353.7 318.2,348.7 856,348.7 856,344" />
 <g>
-<title>2014-10-04 · Expenses:Food:Restaurant · 0</title>
-<circle class="hit" cx="103.1" cy="362" r="6" />
+<title>2026-10-04 · Expenses:Food:Restaurant · 0</title>
+<circle class="hit tx3" cx="103.1" cy="362" r="6" />
 </g>
 <g>
-<title>2014-10-04 · Expenses:Food:Restaurant · 38.17 USD</title>
-<circle class="hit" cx="103.1" cy="358" r="6" />
+<title>2026-10-04 · Expenses:Food:Restaurant · 38.17 USD</title>
+<circle class="hit tx3" cx="103.1" cy="353.7" r="6" />
 </g>
 <g>
-<title>2014-10-06 · Expenses:Food:Restaurant · 61.17 USD</title>
-<circle class="hit" cx="318.2" cy="355.6" r="6" />
+<title>2026-10-06 · Expenses:Food:Restaurant · 61.17 USD</title>
+<circle class="hit tx3" cx="318.2" cy="348.7" r="6" />
 </g>
 <g>
-<title>2014-10-11 · Expenses:Food:Restaurant · 83.00 USD</title>
-<circle class="hit" cx="856" cy="353.4" r="6" />
+<title>2026-10-11 · Expenses:Food:Restaurant · 83.00 USD</title>
+<circle class="hit tx3" cx="856" cy="344" r="6" />
 </g>
-<polyline class="line s2" points="103.1,362 640.9,362 640.9,343.8 856,343.8" />
+<polyline class="line tx5" points="103.1,362 640.9,362 640.9,324.1 856,324.1" />
 <g>
-<title>2014-10-04 · Expenses:Taxes:Y2014:US:CityNYC · 0</title>
-<circle class="hit" cx="103.1" cy="362" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Expenses:Taxes:Y2014:US:CityNYC · 174.92 USD</title>
-<circle class="hit" cx="640.9" cy="343.8" r="6" />
-</g>
-<polyline class="line s7" points="103.1,362 640.9,362 640.9,251.5 856,251.5" />
-<g>
-<title>2014-10-04 · Expenses:Taxes:Y2014:US:Federal · 0</title>
-<circle class="hit" cx="103.1" cy="362" r="6" />
+<title>2026-10-04 · Expenses:Taxes:Y2026:US:CityNYC · 0</title>
+<circle class="hit tx5" cx="103.1" cy="362" r="6" />
 </g>
 <g>
-<title>2014-10-09 · Expenses:Taxes:Y2014:US:Federal · 1062.92 USD</title>
-<circle class="hit" cx="640.9" cy="251.5" r="6" />
+<title>2026-10-09 · Expenses:Taxes:Y2026:US:CityNYC · 174.92 USD</title>
+<circle class="hit tx5" cx="640.9" cy="324.1" r="6" />
 </g>
-<polyline class="line s5" points="103.1,362 640.9,362 640.9,350.9 856,350.9" />
+<polyline class="line tx0" points="103.1,362 640.9,362 640.9,131.7 856,131.7" />
 <g>
-<title>2014-10-04 · Expenses:Taxes:Y2014:US:Medicare · 0</title>
-<circle class="hit" cx="103.1" cy="362" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Expenses:Taxes:Y2014:US:Medicare · 106.62 USD</title>
-<circle class="hit" cx="640.9" cy="350.9" r="6" />
-</g>
-<polyline class="line s1" points="103.1,362 640.9,362 640.9,332.7 856,332.7" />
-<g>
-<title>2014-10-04 · Expenses:Taxes:Y2014:US:SocSec · 0</title>
-<circle class="hit" cx="103.1" cy="362" r="6" />
+<title>2026-10-04 · Expenses:Taxes:Y2026:US:Federal · 0</title>
+<circle class="hit tx0" cx="103.1" cy="362" r="6" />
 </g>
 <g>
-<title>2014-10-09 · Expenses:Taxes:Y2014:US:SocSec · 281.54 USD</title>
-<circle class="hit" cx="640.9" cy="332.7" r="6" />
+<title>2026-10-09 · Expenses:Taxes:Y2026:US:Federal · 1062.92 USD</title>
+<circle class="hit tx0" cx="640.9" cy="131.7" r="6" />
 </g>
-<polyline class="line s6" points="103.1,362 640.9,362 640.9,324 856,324" />
+<polyline class="line tx4" points="103.1,362 640.9,362 640.9,338.9 856,338.9" />
 <g>
-<title>2014-10-04 · Expenses:Taxes:Y2014:US:State · 0</title>
-<circle class="hit" cx="103.1" cy="362" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Expenses:Taxes:Y2014:US:State · 365.08 USD</title>
-<circle class="hit" cx="640.9" cy="324" r="6" />
-</g>
-<polyline class="line s4" points="103.1,362 533.3,362 533.3,349.5 856,349.5" />
-<g>
-<title>2014-10-04 · Expenses:Transport:Tram · 0</title>
-<circle class="hit" cx="103.1" cy="362" r="6" />
+<title>2026-10-04 · Expenses:Taxes:Y2026:US:Medicare · 0</title>
+<circle class="hit tx4" cx="103.1" cy="362" r="6" />
 </g>
 <g>
-<title>2014-10-08 · Expenses:Transport:Tram · 120.00 USD</title>
-<circle class="hit" cx="533.3" cy="349.5" r="6" />
+<title>2026-10-09 · Expenses:Taxes:Y2026:US:Medicare · 106.62 USD</title>
+<circle class="hit tx4" cx="640.9" cy="338.9" r="6" />
 </g>
-<polyline class="line other" points="103.1,361.6 640.9,361.6 640.9,351.4 856,351.4" />
+<polyline class="line tx6" points="103.1,362 640.9,362 640.9,301 856,301" />
 <g>
-<title>2014-10-04 · other (6 accounts) · 4.00 USD</title>
-<circle class="hit" cx="103.1" cy="361.6" r="6" />
-</g>
-<g>
-<title>2014-10-09 · other (6 accounts) · 28.32 USD</title>
-<circle class="hit" cx="640.9" cy="359.1" r="6" />
+<title>2026-10-04 · Expenses:Taxes:Y2026:US:SocSec · 0</title>
+<circle class="hit tx6" cx="103.1" cy="362" r="6" />
 </g>
 <g>
-<title>2014-10-09 · other (6 accounts) · 31.22 USD</title>
-<circle class="hit" cx="640.9" cy="358.8" r="6" />
+<title>2026-10-09 · Expenses:Taxes:Y2026:US:SocSec · 281.54 USD</title>
+<circle class="hit tx6" cx="640.9" cy="301" r="6" />
+</g>
+<polyline class="line tx1" points="103.1,362 640.9,362 640.9,282.9 856,282.9" />
+<g>
+<title>2026-10-04 · Expenses:Taxes:Y2026:US:State · 0</title>
+<circle class="hit tx1" cx="103.1" cy="362" r="6" />
 </g>
 <g>
-<title>2014-10-09 · other (6 accounts) · 58.60 USD</title>
-<circle class="hit" cx="640.9" cy="355.9" r="6" />
+<title>2026-10-09 · Expenses:Taxes:Y2026:US:State · 365.08 USD</title>
+<circle class="hit tx1" cx="640.9" cy="282.9" r="6" />
+</g>
+<polyline class="line tx2" points="103.1,362 533.3,362 533.3,336 856,336" />
+<g>
+<title>2026-10-04 · Expenses:Transport:Tram · 0</title>
+<circle class="hit tx2" cx="103.1" cy="362" r="6" />
 </g>
 <g>
-<title>2014-10-09 · other (6 accounts) · 100.90 USD</title>
-<circle class="hit" cx="640.9" cy="351.5" r="6" />
+<title>2026-10-08 · Expenses:Transport:Tram · 120.00 USD</title>
+<circle class="hit tx2" cx="533.3" cy="336" r="6" />
+</g>
+<polyline class="line ox" points="103.1,361.1 640.9,361.1 640.9,339.9 856,339.9" />
+<g>
+<title>2026-10-04 · other (6 accounts) · 4.00 USD
+Expenses:Health:Vision:Insurance
+Expenses:Health:Medical:Insurance
+Expenses:Health:Life:GroupTermLife
+Expenses:Financial:Fees
+Expenses:Health:Dental:Insurance
+Expenses:Taxes:Y2026:US:SDI</title>
+<circle class="hit ox" cx="103.1" cy="361.1" r="6" />
 </g>
 <g>
-<title>2014-10-09 · other (6 accounts) · 102.02 USD</title>
-<circle class="hit" cx="640.9" cy="351.4" r="6" />
-</g>
-<polyline class="line total" points="103.1,361.6 103.1,361.6 103.1,357.6 318.2,357.6 318.2,355.2 533.3,355.2 533.3,342.7 640.9,342.7 640.9,125.5 856,125.5 856,123.2" />
-<g>
-<title>2014-10-04 · Total · 4.00 USD</title>
-<circle class="hit" cx="103.1" cy="361.6" r="6" />
-</g>
-<g>
-<title>2014-10-04 · Total · 42.17 USD</title>
-<circle class="hit" cx="103.1" cy="357.6" r="6" />
+<title>2026-10-09 · other (6 accounts) · 28.32 USD
+Expenses:Health:Vision:Insurance
+Expenses:Health:Medical:Insurance
+Expenses:Health:Life:GroupTermLife
+Expenses:Financial:Fees
+Expenses:Health:Dental:Insurance
+Expenses:Taxes:Y2026:US:SDI</title>
+<circle class="hit ox" cx="640.9" cy="355.9" r="6" />
 </g>
 <g>
-<title>2014-10-06 · Total · 65.17 USD</title>
-<circle class="hit" cx="318.2" cy="355.2" r="6" />
+<title>2026-10-09 · other (6 accounts) · 31.22 USD
+Expenses:Health:Vision:Insurance
+Expenses:Health:Medical:Insurance
+Expenses:Health:Life:GroupTermLife
+Expenses:Financial:Fees
+Expenses:Health:Dental:Insurance
+Expenses:Taxes:Y2026:US:SDI</title>
+<circle class="hit ox" cx="640.9" cy="355.2" r="6" />
 </g>
 <g>
-<title>2014-10-08 · Total · 185.17 USD</title>
-<circle class="hit" cx="533.3" cy="342.7" r="6" />
+<title>2026-10-09 · other (6 accounts) · 58.60 USD
+Expenses:Health:Vision:Insurance
+Expenses:Health:Medical:Insurance
+Expenses:Health:Life:GroupTermLife
+Expenses:Financial:Fees
+Expenses:Health:Dental:Insurance
+Expenses:Taxes:Y2026:US:SDI</title>
+<circle class="hit ox" cx="640.9" cy="349.3" r="6" />
 </g>
 <g>
-<title>2014-10-09 · Total · 209.49 USD</title>
-<circle class="hit" cx="640.9" cy="340.2" r="6" />
+<title>2026-10-09 · other (6 accounts) · 100.90 USD
+Expenses:Health:Vision:Insurance
+Expenses:Health:Medical:Insurance
+Expenses:Health:Life:GroupTermLife
+Expenses:Financial:Fees
+Expenses:Health:Dental:Insurance
+Expenses:Taxes:Y2026:US:SDI</title>
+<circle class="hit ox" cx="640.9" cy="340.1" r="6" />
 </g>
 <g>
-<title>2014-10-09 · Total · 212.39 USD</title>
-<circle class="hit" cx="640.9" cy="339.9" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Total · 239.77 USD</title>
-<circle class="hit" cx="640.9" cy="337.1" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Total · 282.07 USD</title>
-<circle class="hit" cx="640.9" cy="332.7" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Total · 388.69 USD</title>
-<circle class="hit" cx="640.9" cy="321.6" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Total · 1451.61 USD</title>
-<circle class="hit" cx="640.9" cy="211" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Total · 1816.69 USD</title>
-<circle class="hit" cx="640.9" cy="173.1" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Total · 1991.61 USD</title>
-<circle class="hit" cx="640.9" cy="154.9" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Total · 1992.73 USD</title>
-<circle class="hit" cx="640.9" cy="154.8" r="6" />
-</g>
-<g>
-<title>2014-10-09 · Total · 2274.27 USD</title>
-<circle class="hit" cx="640.9" cy="125.5" r="6" />
-</g>
-<g>
-<title>2014-10-11 · Total · 2296.10 USD</title>
-<circle class="hit" cx="856" cy="123.2" r="6" />
+<title>2026-10-09 · other (6 accounts) · 102.02 USD
+Expenses:Health:Vision:Insurance
+Expenses:Health:Medical:Insurance
+Expenses:Health:Life:GroupTermLife
+Expenses:Financial:Fees
+Expenses:Health:Dental:Insurance
+Expenses:Taxes:Y2026:US:SDI</title>
+<circle class="hit ox" cx="640.9" cy="339.9" r="6" />
 </g>
 </svg>

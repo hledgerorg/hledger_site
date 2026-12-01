@@ -1,0 +1,554 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hledger-chart" width="880" height="394" viewBox="0 0 880 394" role="img" aria-label="Quarterly Balance Sheet 2024-03-31..2026-12-31, valued at period ends">
+<title>Quarterly Balance Sheet 2024-03-31..2026-12-31, valued at period ends</title>
+<style>.hledger-chart{max-width:100%;height:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+.hledger-chart .title{font-size:17px;font-weight:600}
+.hledger-chart .heading{font-size:15px;font-weight:600}
+.hledger-chart .value,.hledger-chart .tick{font-variant-numeric:tabular-nums}
+.hledger-chart .vlabel{font-size:12px}
+.hledger-chart .grid,.hledger-chart .axis{stroke-width:1}
+.hledger-chart .line{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.hledger-chart .mark{stroke-width:2.5}
+.hledger-chart .average{stroke-width:2;stroke-dasharray:5 4}
+.hledger-chart .hit,.hledger-chart .plot{fill:transparent}
+.hledger-chart .hit-line{fill:none;stroke:transparent;stroke-width:8;stroke-linecap:round}
+.hledger-chart .hatch{stroke-width:2.5}
+.hledger-chart .bg{fill:#fcfcfb}
+.hledger-chart .title{fill:#0b0b0b}
+.hledger-chart .heading{fill:#0b0b0b}
+.hledger-chart .label{fill:#52514e}
+.hledger-chart .value{fill:#52514e}
+.hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
+.hledger-chart .grid{stroke:#e1e0d9}
+.hledger-chart .axis{stroke:#c3c2b7}
+.hledger-chart .line.total{stroke:#0b0b0b}
+.hledger-chart .mark.total{stroke:#0b0b0b}
+.hledger-chart .average{stroke:#0b0b0b}
+.hledger-chart .clip{fill:#0b0b0b}
+.hledger-chart .hatch{stroke:#fcfcfb}
+.hledger-chart .fill.ta0{fill:#2a78d6}
+.hledger-chart .line.ta0{stroke:#2a78d6}
+.hledger-chart .fill.ta1{fill:#1d5496}
+.hledger-chart .line.ta1{stroke:#1d5496}
+.hledger-chart .fill.ta2{fill:#7faee6}
+.hledger-chart .line.ta2{stroke:#7faee6}
+.hledger-chart .fill.ta3{fill:#b4d0f1}
+.hledger-chart .line.ta3{stroke:#b4d0f1}
+.hledger-chart .fill.ta4{fill:#2466b6}
+.hledger-chart .line.ta4{stroke:#2466b6}
+.hledger-chart .fill.ta5{fill:#5593de}
+.hledger-chart .line.ta5{stroke:#5593de}
+.hledger-chart .fill.ta6{fill:#174276}
+.hledger-chart .line.ta6{stroke:#174276}
+.hledger-chart .fill.ta7{fill:#d4e4f7}
+.hledger-chart .line.ta7{stroke:#d4e4f7}
+.hledger-chart .fill.tl0{fill:#eda100}
+.hledger-chart .line.tl0{stroke:#eda100}
+.hledger-chart .fill.tl1{fill:#a67100}
+.hledger-chart .line.tl1{stroke:#a67100}
+.hledger-chart .fill.tl2{fill:#f4c766}
+.hledger-chart .line.tl2{stroke:#f4c766}
+.hledger-chart .fill.tl3{fill:#f9dea6}
+.hledger-chart .line.tl3{stroke:#f9dea6}
+.hledger-chart .fill.tl4{fill:#c98900}
+.hledger-chart .line.tl4{stroke:#c98900}
+.hledger-chart .fill.tl5{fill:#f1b433}
+.hledger-chart .line.tl5{stroke:#f1b433}
+.hledger-chart .fill.tl6{fill:#825900}
+.hledger-chart .line.tl6{stroke:#825900}
+.hledger-chart .fill.tl7{fill:#fbeccc}
+.hledger-chart .line.tl7{stroke:#fbeccc}
+.hledger-chart .fill.te0{fill:#4a3aa7}
+.hledger-chart .line.te0{stroke:#4a3aa7}
+.hledger-chart .fill.te1{fill:#342975}
+.hledger-chart .line.te1{stroke:#342975}
+.hledger-chart .fill.te2{fill:#9289ca}
+.hledger-chart .line.te2{stroke:#9289ca}
+.hledger-chart .fill.te3{fill:#c0bae0}
+.hledger-chart .line.te3{stroke:#c0bae0}
+.hledger-chart .fill.te4{fill:#3f318e}
+.hledger-chart .line.te4{stroke:#3f318e}
+.hledger-chart .fill.te5{fill:#6e61b9}
+.hledger-chart .line.te5{stroke:#6e61b9}
+.hledger-chart .fill.te6{fill:#29205c}
+.hledger-chart .line.te6{stroke:#29205c}
+.hledger-chart .fill.te7{fill:#dbd8ed}
+.hledger-chart .line.te7{stroke:#dbd8ed}
+.hledger-chart .fill.tr0{fill:#008300}
+.hledger-chart .line.tr0{stroke:#008300}
+.hledger-chart .fill.tr1{fill:#005c00}
+.hledger-chart .line.tr1{stroke:#005c00}
+.hledger-chart .fill.tr2{fill:#66b566}
+.hledger-chart .line.tr2{stroke:#66b566}
+.hledger-chart .fill.tr3{fill:#a6d4a6}
+.hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#006f00}
+.hledger-chart .line.tr4{stroke:#006f00}
+.hledger-chart .fill.tr5{fill:#339c33}
+.hledger-chart .line.tr5{stroke:#339c33}
+.hledger-chart .fill.tr6{fill:#004800}
+.hledger-chart .line.tr6{stroke:#004800}
+.hledger-chart .fill.tr7{fill:#cce6cc}
+.hledger-chart .line.tr7{stroke:#cce6cc}
+.hledger-chart .fill.tx0{fill:#e34948}
+.hledger-chart .line.tx0{stroke:#e34948}
+.hledger-chart .fill.tx1{fill:#9f3332}
+.hledger-chart .line.tx1{stroke:#9f3332}
+.hledger-chart .fill.tx2{fill:#ee9291}
+.hledger-chart .line.tx2{stroke:#ee9291}
+.hledger-chart .fill.tx3{fill:#f5bfbf}
+.hledger-chart .line.tx3{stroke:#f5bfbf}
+.hledger-chart .fill.tx4{fill:#c13e3d}
+.hledger-chart .line.tx4{stroke:#c13e3d}
+.hledger-chart .fill.tx5{fill:#e96d6d}
+.hledger-chart .line.tx5{stroke:#e96d6d}
+.hledger-chart .fill.tx6{fill:#7d2828}
+.hledger-chart .line.tx6{stroke:#7d2828}
+.hledger-chart .fill.tx7{fill:#f9dbda}
+.hledger-chart .line.tx7{stroke:#f9dbda}
+.hledger-chart .fill.s0{fill:#2a78d6}
+.hledger-chart .line.s0{stroke:#2a78d6}
+.hledger-chart .fill.s1{fill:#eb6834}
+.hledger-chart .line.s1{stroke:#eb6834}
+.hledger-chart .fill.s2{fill:#1baf7a}
+.hledger-chart .line.s2{stroke:#1baf7a}
+.hledger-chart .fill.s3{fill:#eda100}
+.hledger-chart .line.s3{stroke:#eda100}
+.hledger-chart .fill.s4{fill:#e87ba4}
+.hledger-chart .line.s4{stroke:#e87ba4}
+.hledger-chart .fill.s5{fill:#008300}
+.hledger-chart .line.s5{stroke:#008300}
+.hledger-chart .fill.s6{fill:#4a3aa7}
+.hledger-chart .line.s6{stroke:#4a3aa7}
+.hledger-chart .fill.s7{fill:#e34948}
+.hledger-chart .line.s7{stroke:#e34948}
+.hledger-chart .fill.other{fill:#898781}
+.hledger-chart .line.other{stroke:#898781}
+.hledger-chart .fill.oa{fill:#6381a3}
+.hledger-chart .line.oa{stroke:#6381a3}
+.hledger-chart .fill.ol{fill:#b1914d}
+.hledger-chart .line.ol{stroke:#b1914d}
+.hledger-chart .fill.oe{fill:#706890}
+.hledger-chart .line.oe{stroke:#706890}
+.hledger-chart .fill.or{fill:#52854d}
+.hledger-chart .line.or{stroke:#52854d}
+.hledger-chart .fill.ox{fill:#ad6e6a}
+.hledger-chart .line.ox{stroke:#ad6e6a}
+.hledger-chart .fill.lone{fill:#1597b0}
+.hledger-chart .line.lone{stroke:#1597b0}
+.hledger-chart .fill.neutral{fill:#52514e}
+.hledger-chart .line.neutral{stroke:#52514e}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e34948}
+@media (prefers-color-scheme:dark){
+.hledger-chart .bg{fill:#1a1a19}
+.hledger-chart .title{fill:#ffffff}
+.hledger-chart .heading{fill:#ffffff}
+.hledger-chart .label{fill:#c3c2b7}
+.hledger-chart .value{fill:#c3c2b7}
+.hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
+.hledger-chart .grid{stroke:#2c2c2a}
+.hledger-chart .axis{stroke:#383835}
+.hledger-chart .line.total{stroke:#ffffff}
+.hledger-chart .mark.total{stroke:#ffffff}
+.hledger-chart .average{stroke:#ffffff}
+.hledger-chart .clip{fill:#ffffff}
+.hledger-chart .hatch{stroke:#1a1a19}
+.hledger-chart .fill.ta0{fill:#3987e5}
+.hledger-chart .line.ta0{stroke:#3987e5}
+.hledger-chart .fill.ta1{fill:#88b7ef}
+.hledger-chart .line.ta1{stroke:#88b7ef}
+.hledger-chart .fill.ta2{fill:#285ea0}
+.hledger-chart .line.ta2{stroke:#285ea0}
+.hledger-chart .fill.ta3{fill:#bad5f6}
+.hledger-chart .line.ta3{stroke:#bad5f6}
+.hledger-chart .fill.ta4{fill:#619fea}
+.hledger-chart .line.ta4{stroke:#619fea}
+.hledger-chart .fill.ta5{fill:#3073c3}
+.hledger-chart .line.ta5{stroke:#3073c3}
+.hledger-chart .fill.ta6{fill:#d7e7fa}
+.hledger-chart .line.ta6{stroke:#d7e7fa}
+.hledger-chart .fill.ta7{fill:#1f4a7e}
+.hledger-chart .line.ta7{stroke:#1f4a7e}
+.hledger-chart .fill.tl0{fill:#c98500}
+.hledger-chart .line.tl0{stroke:#c98500}
+.hledger-chart .fill.tl1{fill:#dfb666}
+.hledger-chart .line.tl1{stroke:#dfb666}
+.hledger-chart .fill.tl2{fill:#8d5d00}
+.hledger-chart .line.tl2{stroke:#8d5d00}
+.hledger-chart .fill.tl3{fill:#ecd4a6}
+.hledger-chart .line.tl3{stroke:#ecd4a6}
+.hledger-chart .fill.tl4{fill:#d49d33}
+.hledger-chart .line.tl4{stroke:#d49d33}
+.hledger-chart .fill.tl5{fill:#ab7100}
+.hledger-chart .line.tl5{stroke:#ab7100}
+.hledger-chart .fill.tl6{fill:#f4e7cc}
+.hledger-chart .line.tl6{stroke:#f4e7cc}
+.hledger-chart .fill.tl7{fill:#6f4900}
+.hledger-chart .line.tl7{stroke:#6f4900}
+.hledger-chart .fill.te0{fill:#9085e9}
+.hledger-chart .line.te0{stroke:#9085e9}
+.hledger-chart .fill.te1{fill:#bcb6f2}
+.hledger-chart .line.te1{stroke:#bcb6f2}
+.hledger-chart .fill.te2{fill:#655da3}
+.hledger-chart .line.te2{stroke:#655da3}
+.hledger-chart .fill.te3{fill:#d8d4f7}
+.hledger-chart .line.te3{stroke:#d8d4f7}
+.hledger-chart .fill.te4{fill:#a69ded}
+.hledger-chart .line.te4{stroke:#a69ded}
+.hledger-chart .fill.te5{fill:#7a71c6}
+.hledger-chart .line.te5{stroke:#7a71c6}
+.hledger-chart .fill.te6{fill:#e9e7fb}
+.hledger-chart .line.te6{stroke:#e9e7fb}
+.hledger-chart .fill.te7{fill:#4f4980}
+.hledger-chart .line.te7{stroke:#4f4980}
+.hledger-chart .fill.tr0{fill:#008300}
+.hledger-chart .line.tr0{stroke:#008300}
+.hledger-chart .fill.tr1{fill:#66b566}
+.hledger-chart .line.tr1{stroke:#66b566}
+.hledger-chart .fill.tr2{fill:#005c00}
+.hledger-chart .line.tr2{stroke:#005c00}
+.hledger-chart .fill.tr3{fill:#a6d4a6}
+.hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#339c33}
+.hledger-chart .line.tr4{stroke:#339c33}
+.hledger-chart .fill.tr5{fill:#006f00}
+.hledger-chart .line.tr5{stroke:#006f00}
+.hledger-chart .fill.tr6{fill:#cce6cc}
+.hledger-chart .line.tr6{stroke:#cce6cc}
+.hledger-chart .fill.tr7{fill:#004800}
+.hledger-chart .line.tr7{stroke:#004800}
+.hledger-chart .fill.tx0{fill:#e66767}
+.hledger-chart .line.tx0{stroke:#e66767}
+.hledger-chart .fill.tx1{fill:#f0a4a4}
+.hledger-chart .line.tx1{stroke:#f0a4a4}
+.hledger-chart .fill.tx2{fill:#a14848}
+.hledger-chart .line.tx2{stroke:#a14848}
+.hledger-chart .fill.tx3{fill:#f6caca}
+.hledger-chart .line.tx3{stroke:#f6caca}
+.hledger-chart .fill.tx4{fill:#eb8585}
+.hledger-chart .line.tx4{stroke:#eb8585}
+.hledger-chart .fill.tx5{fill:#c45858}
+.hledger-chart .line.tx5{stroke:#c45858}
+.hledger-chart .fill.tx6{fill:#fae1e1}
+.hledger-chart .line.tx6{stroke:#fae1e1}
+.hledger-chart .fill.tx7{fill:#7e3939}
+.hledger-chart .line.tx7{stroke:#7e3939}
+.hledger-chart .fill.s0{fill:#3987e5}
+.hledger-chart .line.s0{stroke:#3987e5}
+.hledger-chart .fill.s1{fill:#d95926}
+.hledger-chart .line.s1{stroke:#d95926}
+.hledger-chart .fill.s2{fill:#199e70}
+.hledger-chart .line.s2{stroke:#199e70}
+.hledger-chart .fill.s3{fill:#c98500}
+.hledger-chart .line.s3{stroke:#c98500}
+.hledger-chart .fill.s4{fill:#d55181}
+.hledger-chart .line.s4{stroke:#d55181}
+.hledger-chart .fill.s5{fill:#008300}
+.hledger-chart .line.s5{stroke:#008300}
+.hledger-chart .fill.s6{fill:#9085e9}
+.hledger-chart .line.s6{stroke:#9085e9}
+.hledger-chart .fill.s7{fill:#e66767}
+.hledger-chart .line.s7{stroke:#e66767}
+.hledger-chart .fill.other{fill:#898781}
+.hledger-chart .line.other{stroke:#898781}
+.hledger-chart .fill.oa{fill:#6987a9}
+.hledger-chart .line.oa{stroke:#6987a9}
+.hledger-chart .fill.ol{fill:#a3864d}
+.hledger-chart .line.ol{stroke:#a3864d}
+.hledger-chart .fill.oe{fill:#8c86ab}
+.hledger-chart .line.oe{stroke:#8c86ab}
+.hledger-chart .fill.or{fill:#52854d}
+.hledger-chart .line.or{stroke:#52854d}
+.hledger-chart .fill.ox{fill:#ae7a77}
+.hledger-chart .line.ox{stroke:#ae7a77}
+.hledger-chart .fill.lone{fill:#22a6be}
+.hledger-chart .line.lone{stroke:#22a6be}
+.hledger-chart .fill.neutral{fill:#c3c2b7}
+.hledger-chart .line.neutral{stroke:#c3c2b7}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e66767}
+}
+</style>
+<rect class="bg" width="100%" height="100%" />
+<text class="title" x="16" y="33">Quarterly Balance Sheet 2024-03-31..2026-12-31, valued at period ends</text>
+<rect x="16" y="58" width="12" height="12" rx="3" class="fill ta0" />
+<text class="label" x="36" y="69">Assets</text>
+<rect x="99.3" y="58" width="12" height="12" rx="3" class="fill tl0" />
+<text class="label" x="119.3" y="69">Liabilities</text>
+<line class="axis" x1="112.5" x2="864" y1="348.2" y2="348.2" />
+<text class="tick" x="104.5" y="353.2" text-anchor="end">0</text>
+<line class="grid" x1="112.5" x2="864" y1="283.2" y2="283.2" />
+<text class="tick" x="104.5" y="288.2" text-anchor="end">50000</text>
+<line class="grid" x1="112.5" x2="864" y1="218.2" y2="218.2" />
+<text class="tick" x="104.5" y="223.2" text-anchor="end">100000</text>
+<line class="grid" x1="112.5" x2="864" y1="153.2" y2="153.2" />
+<text class="tick" x="104.5" y="158.2" text-anchor="end">150000 USD</text>
+<text class="tick" x="143.8" y="373" text-anchor="middle">2024-03-31</text>
+<text class="tick" x="269.1" y="373" text-anchor="middle">2024-09-30</text>
+<text class="tick" x="394.3" y="373" text-anchor="middle">2025-03-31</text>
+<text class="tick" x="519.6" y="373" text-anchor="middle">2025-09-30</text>
+<text class="tick" x="644.8" y="373" text-anchor="middle">2026-03-31</text>
+<text class="tick" x="770.1" y="373" text-anchor="middle">2026-09-30</text>
+<defs>
+<clipPath id="hledger-chart-clip-barv_120.3_348.2_-20.5">
+<path d="M 120.3 348.2 V 330.8 Q 120.3 327.8 123.3 327.8 H 164.3 Q 167.3 327.8 167.3 330.8 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_120.3_348.2_-20.5)">
+<g>
+<title>2024-03-31 · Assets · 15750.25 USD</title>
+<path class="fill ta0" d="M 120.3 348.2 V 327.8 Q 120.3 327.8 120.3 327.8 H 167.3 Q 167.3 327.8 167.3 327.8 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_120.3_348.2_0.6">
+<path d="M 120.3 348.2 V 348.2 Q 120.3 348.8 120.9 348.8 H 166.7 Q 167.3 348.8 167.3 348.2 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_120.3_348.2_0.6)">
+<g>
+<title>2024-03-31 · Liabilities · -467.32 USD</title>
+<path class="fill tl0" d="M 120.3 348.2 V 348.8 Q 120.3 348.8 120.3 348.8 H 167.3 Q 167.3 348.8 167.3 348.8 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_183_348.2_-32.4">
+<path d="M 183 348.2 V 318.8 Q 183 315.8 186 315.8 H 226.9 Q 229.9 315.8 229.9 318.8 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_183_348.2_-32.4)">
+<g>
+<title>2024-06-30 · Assets · 24927.06 USD</title>
+<path class="fill ta0" d="M 183 348.2 V 315.8 Q 183 315.8 183 315.8 H 229.9 Q 229.9 315.8 229.9 315.8 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_245.6_348.2_-43.6">
+<path d="M 245.6 348.2 V 307.7 Q 245.6 304.7 248.6 304.7 H 289.5 Q 292.5 304.7 292.5 307.7 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_245.6_348.2_-43.6)">
+<g>
+<title>2024-09-30 · Assets · 33510.15 USD</title>
+<path class="fill ta0" d="M 245.6 348.2 V 304.7 Q 245.6 304.7 245.6 304.7 H 292.5 Q 292.5 304.7 292.5 304.7 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_245.6_348.2_0.7">
+<path d="M 245.6 348.2 V 348.2 Q 245.6 348.9 246.3 348.9 H 291.8 Q 292.5 348.9 292.5 348.2 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_245.6_348.2_0.7)">
+<g>
+<title>2024-09-30 · Liabilities · -543.48 USD</title>
+<path class="fill tl0" d="M 245.6 348.2 V 348.9 Q 245.6 348.9 245.6 348.9 H 292.5 Q 292.5 348.9 292.5 348.9 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_308.2_348.2_-50.3">
+<path d="M 308.2 348.2 V 301 Q 308.2 298 311.2 298 H 352.2 Q 355.2 298 355.2 301 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_308.2_348.2_-50.3)">
+<g>
+<title>2024-12-31 · Assets · 38662.61 USD</title>
+<path class="fill ta0" d="M 308.2 348.2 V 298 Q 308.2 298 308.2 298 H 355.2 Q 355.2 298 355.2 298 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_308.2_348.2_1.8">
+<path d="M 308.2 348.2 V 348.2 Q 308.2 350 310 350 H 353.4 Q 355.2 350 355.2 348.2 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_308.2_348.2_1.8)">
+<g>
+<title>2024-12-31 · Liabilities · -1366.52 USD</title>
+<path class="fill tl0" d="M 308.2 348.2 V 350 Q 308.2 350 308.2 350 H 355.2 Q 355.2 350 355.2 350 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_370.8_348.2_-67.2">
+<path d="M 370.8 348.2 V 284 Q 370.8 281 373.8 281 H 414.8 Q 417.8 281 417.8 284 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_370.8_348.2_-67.2)">
+<g>
+<title>2025-03-31 · Assets · 51721.87 USD</title>
+<path class="fill ta0" d="M 370.8 348.2 V 281 Q 370.8 281 370.8 281 H 417.8 Q 417.8 281 417.8 281 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_370.8_348.2_1.7">
+<path d="M 370.8 348.2 V 348.2 Q 370.8 349.9 372.5 349.9 H 416.1 Q 417.8 349.9 417.8 348.2 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_370.8_348.2_1.7)">
+<g>
+<title>2025-03-31 · Liabilities · -1286.95 USD</title>
+<path class="fill tl0" d="M 370.8 348.2 V 349.9 Q 370.8 349.9 370.8 349.9 H 417.8 Q 417.8 349.9 417.8 349.9 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_433.5_348.2_-79.6">
+<path d="M 433.5 348.2 V 271.7 Q 433.5 268.7 436.5 268.7 H 477.4 Q 480.4 268.7 480.4 271.7 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_433.5_348.2_-79.6)">
+<g>
+<title>2025-06-30 · Assets · 61218.94 USD</title>
+<path class="fill ta0" d="M 433.5 348.2 V 268.7 Q 433.5 268.7 433.5 268.7 H 480.4 Q 480.4 268.7 480.4 268.7 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_433.5_348.2_1.5">
+<path d="M 433.5 348.2 V 348.2 Q 433.5 349.7 435 349.7 H 478.9 Q 480.4 349.7 480.4 348.2 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_433.5_348.2_1.5)">
+<g>
+<title>2025-06-30 · Liabilities · -1152.75 USD</title>
+<path class="fill tl0" d="M 433.5 348.2 V 349.7 Q 433.5 349.7 433.5 349.7 H 480.4 Q 480.4 349.7 480.4 349.7 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_496.1_348.2_-92.4">
+<path d="M 496.1 348.2 V 258.9 Q 496.1 255.9 499.1 255.9 H 540 Q 543 255.9 543 258.9 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_496.1_348.2_-92.4)">
+<g>
+<title>2025-09-30 · Assets · 71058.09 USD</title>
+<path class="fill ta0" d="M 496.1 348.2 V 255.9 Q 496.1 255.9 496.1 255.9 H 543 Q 543 255.9 543 255.9 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_496.1_348.2_2.3">
+<path d="M 496.1 348.2 V 348.2 Q 496.1 350.6 498.4 350.6 H 540.7 Q 543 350.6 543 348.2 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_496.1_348.2_2.3)">
+<g>
+<title>2025-09-30 · Liabilities · -1780.28 USD</title>
+<path class="fill tl0" d="M 496.1 348.2 V 350.6 Q 496.1 350.6 496.1 350.6 H 543 Q 543 350.6 543 350.6 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_558.7_348.2_-100.6">
+<path d="M 558.7 348.2 V 250.6 Q 558.7 247.6 561.7 247.6 H 602.7 Q 605.7 247.6 605.7 250.6 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_558.7_348.2_-100.6)">
+<g>
+<title>2025-12-31 · Assets · 77387.20 USD</title>
+<path class="fill ta0" d="M 558.7 348.2 V 247.6 Q 558.7 247.6 558.7 247.6 H 605.7 Q 605.7 247.6 605.7 247.6 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_558.7_348.2_2.5">
+<path d="M 558.7 348.2 V 348.2 Q 558.7 350.7 561.2 350.7 H 603.2 Q 605.7 350.7 605.7 348.2 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_558.7_348.2_2.5)">
+<g>
+<title>2025-12-31 · Liabilities · -1906.01 USD</title>
+<path class="fill tl0" d="M 558.7 348.2 V 350.7 Q 558.7 350.7 558.7 350.7 H 605.7 Q 605.7 350.7 605.7 350.7 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_621.3_348.2_-112.6">
+<path d="M 621.3 348.2 V 238.6 Q 621.3 235.6 624.3 235.6 H 665.3 Q 668.3 235.6 668.3 238.6 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_621.3_348.2_-112.6)">
+<g>
+<title>2026-03-31 · Assets · 86642.63 USD</title>
+<path class="fill ta0" d="M 621.3 348.2 V 235.6 Q 621.3 235.6 621.3 235.6 H 668.3 Q 668.3 235.6 668.3 235.6 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_621.3_348.2_2.5">
+<path d="M 621.3 348.2 V 348.2 Q 621.3 350.7 623.8 350.7 H 665.8 Q 668.3 350.7 668.3 348.2 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_621.3_348.2_2.5)">
+<g>
+<title>2026-03-31 · Liabilities · -1927.45 USD</title>
+<path class="fill tl0" d="M 621.3 348.2 V 350.7 Q 621.3 350.7 621.3 350.7 H 668.3 Q 668.3 350.7 668.3 350.7 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_684_348.2_-124.4">
+<path d="M 684 348.2 V 226.8 Q 684 223.8 687 223.8 H 727.9 Q 730.9 223.8 730.9 226.8 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_684_348.2_-124.4)">
+<g>
+<title>2026-06-30 · Assets · 95714.62 USD</title>
+<path class="fill ta0" d="M 684 348.2 V 223.8 Q 684 223.8 684 223.8 H 730.9 Q 730.9 223.8 730.9 223.8 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_684_348.2_2.8">
+<path d="M 684 348.2 V 348.2 Q 684 351.1 686.8 351.1 H 728.1 Q 730.9 351.1 730.9 348.2 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_684_348.2_2.8)">
+<g>
+<title>2026-06-30 · Liabilities · -2177.19 USD</title>
+<path class="fill tl0" d="M 684 348.2 V 351.1 Q 684 351.1 684 351.1 H 730.9 Q 730.9 351.1 730.9 351.1 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_746.6_348.2_-140.1">
+<path d="M 746.6 348.2 V 211.1 Q 746.6 208.1 749.6 208.1 H 790.5 Q 793.5 208.1 793.5 211.1 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_746.6_348.2_-140.1)">
+<g>
+<title>2026-09-30 · Assets · 107784.74 USD</title>
+<path class="fill ta0" d="M 746.6 348.2 V 208.1 Q 746.6 208.1 746.6 208.1 H 793.5 Q 793.5 208.1 793.5 208.1 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_746.6_348.2_3.5">
+<path d="M 746.6 348.2 V 348.7 Q 746.6 351.7 749.6 351.7 H 790.5 Q 793.5 351.7 793.5 348.7 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_746.6_348.2_3.5)">
+<g>
+<title>2026-09-30 · Liabilities · -2688.85 USD</title>
+<path class="fill tl0" d="M 746.6 348.2 V 351.7 Q 746.6 351.7 746.6 351.7 H 793.5 Q 793.5 351.7 793.5 351.7 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_809.2_348.2_-143.4">
+<path d="M 809.2 348.2 V 207.8 Q 809.2 204.8 812.2 204.8 H 853.2 Q 856.2 204.8 856.2 207.8 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_809.2_348.2_-143.4)">
+<g>
+<title>2026-12-31 · Assets · 110304.84 USD</title>
+<path class="fill ta0" d="M 809.2 348.2 V 204.8 Q 809.2 204.8 809.2 204.8 H 856.2 Q 856.2 204.8 856.2 204.8 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_809.2_348.2_3.8">
+<path d="M 809.2 348.2 V 349 Q 809.2 352 812.2 352 H 853.2 Q 856.2 352 856.2 349 V 348.2 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_809.2_348.2_3.8)">
+<g>
+<title>2026-12-31 · Liabilities · -2891.85 USD</title>
+<path class="fill tl0" d="M 809.2 348.2 V 352 Q 809.2 352 809.2 352 H 856.2 Q 856.2 352 856.2 352 V 348.2 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-86">
+<rect x="112.5" y="92" width="751.5" height="260" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-86)">
+</g>
+</svg>

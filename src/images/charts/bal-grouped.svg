@@ -1,0 +1,1183 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hledger-chart" width="880" height="442" viewBox="0 0 880 442" role="img" aria-label="Balance changes in 2024-01-01..2026-12-31, valued at period ends:">
+<title>Balance changes in 2024-01-01..2026-12-31, valued at period ends:</title>
+<style>.hledger-chart{max-width:100%;height:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+.hledger-chart .title{font-size:17px;font-weight:600}
+.hledger-chart .heading{font-size:15px;font-weight:600}
+.hledger-chart .value,.hledger-chart .tick{font-variant-numeric:tabular-nums}
+.hledger-chart .vlabel{font-size:12px}
+.hledger-chart .grid,.hledger-chart .axis{stroke-width:1}
+.hledger-chart .line{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.hledger-chart .mark{stroke-width:2.5}
+.hledger-chart .average{stroke-width:2;stroke-dasharray:5 4}
+.hledger-chart .hit,.hledger-chart .plot{fill:transparent}
+.hledger-chart .hit-line{fill:none;stroke:transparent;stroke-width:8;stroke-linecap:round}
+.hledger-chart .hatch{stroke-width:2.5}
+.hledger-chart .bg{fill:#fcfcfb}
+.hledger-chart .title{fill:#0b0b0b}
+.hledger-chart .heading{fill:#0b0b0b}
+.hledger-chart .label{fill:#52514e}
+.hledger-chart .value{fill:#52514e}
+.hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
+.hledger-chart .grid{stroke:#e1e0d9}
+.hledger-chart .axis{stroke:#c3c2b7}
+.hledger-chart .line.total{stroke:#0b0b0b}
+.hledger-chart .mark.total{stroke:#0b0b0b}
+.hledger-chart .average{stroke:#0b0b0b}
+.hledger-chart .clip{fill:#0b0b0b}
+.hledger-chart .hatch{stroke:#fcfcfb}
+.hledger-chart .fill.ta0{fill:#2a78d6}
+.hledger-chart .line.ta0{stroke:#2a78d6}
+.hledger-chart .fill.ta1{fill:#1d5496}
+.hledger-chart .line.ta1{stroke:#1d5496}
+.hledger-chart .fill.ta2{fill:#7faee6}
+.hledger-chart .line.ta2{stroke:#7faee6}
+.hledger-chart .fill.ta3{fill:#b4d0f1}
+.hledger-chart .line.ta3{stroke:#b4d0f1}
+.hledger-chart .fill.ta4{fill:#2466b6}
+.hledger-chart .line.ta4{stroke:#2466b6}
+.hledger-chart .fill.ta5{fill:#5593de}
+.hledger-chart .line.ta5{stroke:#5593de}
+.hledger-chart .fill.ta6{fill:#174276}
+.hledger-chart .line.ta6{stroke:#174276}
+.hledger-chart .fill.ta7{fill:#d4e4f7}
+.hledger-chart .line.ta7{stroke:#d4e4f7}
+.hledger-chart .fill.tl0{fill:#eda100}
+.hledger-chart .line.tl0{stroke:#eda100}
+.hledger-chart .fill.tl1{fill:#a67100}
+.hledger-chart .line.tl1{stroke:#a67100}
+.hledger-chart .fill.tl2{fill:#f4c766}
+.hledger-chart .line.tl2{stroke:#f4c766}
+.hledger-chart .fill.tl3{fill:#f9dea6}
+.hledger-chart .line.tl3{stroke:#f9dea6}
+.hledger-chart .fill.tl4{fill:#c98900}
+.hledger-chart .line.tl4{stroke:#c98900}
+.hledger-chart .fill.tl5{fill:#f1b433}
+.hledger-chart .line.tl5{stroke:#f1b433}
+.hledger-chart .fill.tl6{fill:#825900}
+.hledger-chart .line.tl6{stroke:#825900}
+.hledger-chart .fill.tl7{fill:#fbeccc}
+.hledger-chart .line.tl7{stroke:#fbeccc}
+.hledger-chart .fill.te0{fill:#4a3aa7}
+.hledger-chart .line.te0{stroke:#4a3aa7}
+.hledger-chart .fill.te1{fill:#342975}
+.hledger-chart .line.te1{stroke:#342975}
+.hledger-chart .fill.te2{fill:#9289ca}
+.hledger-chart .line.te2{stroke:#9289ca}
+.hledger-chart .fill.te3{fill:#c0bae0}
+.hledger-chart .line.te3{stroke:#c0bae0}
+.hledger-chart .fill.te4{fill:#3f318e}
+.hledger-chart .line.te4{stroke:#3f318e}
+.hledger-chart .fill.te5{fill:#6e61b9}
+.hledger-chart .line.te5{stroke:#6e61b9}
+.hledger-chart .fill.te6{fill:#29205c}
+.hledger-chart .line.te6{stroke:#29205c}
+.hledger-chart .fill.te7{fill:#dbd8ed}
+.hledger-chart .line.te7{stroke:#dbd8ed}
+.hledger-chart .fill.tr0{fill:#008300}
+.hledger-chart .line.tr0{stroke:#008300}
+.hledger-chart .fill.tr1{fill:#005c00}
+.hledger-chart .line.tr1{stroke:#005c00}
+.hledger-chart .fill.tr2{fill:#66b566}
+.hledger-chart .line.tr2{stroke:#66b566}
+.hledger-chart .fill.tr3{fill:#a6d4a6}
+.hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#006f00}
+.hledger-chart .line.tr4{stroke:#006f00}
+.hledger-chart .fill.tr5{fill:#339c33}
+.hledger-chart .line.tr5{stroke:#339c33}
+.hledger-chart .fill.tr6{fill:#004800}
+.hledger-chart .line.tr6{stroke:#004800}
+.hledger-chart .fill.tr7{fill:#cce6cc}
+.hledger-chart .line.tr7{stroke:#cce6cc}
+.hledger-chart .fill.tx0{fill:#e34948}
+.hledger-chart .line.tx0{stroke:#e34948}
+.hledger-chart .fill.tx1{fill:#9f3332}
+.hledger-chart .line.tx1{stroke:#9f3332}
+.hledger-chart .fill.tx2{fill:#ee9291}
+.hledger-chart .line.tx2{stroke:#ee9291}
+.hledger-chart .fill.tx3{fill:#f5bfbf}
+.hledger-chart .line.tx3{stroke:#f5bfbf}
+.hledger-chart .fill.tx4{fill:#c13e3d}
+.hledger-chart .line.tx4{stroke:#c13e3d}
+.hledger-chart .fill.tx5{fill:#e96d6d}
+.hledger-chart .line.tx5{stroke:#e96d6d}
+.hledger-chart .fill.tx6{fill:#7d2828}
+.hledger-chart .line.tx6{stroke:#7d2828}
+.hledger-chart .fill.tx7{fill:#f9dbda}
+.hledger-chart .line.tx7{stroke:#f9dbda}
+.hledger-chart .fill.s0{fill:#2a78d6}
+.hledger-chart .line.s0{stroke:#2a78d6}
+.hledger-chart .fill.s1{fill:#eb6834}
+.hledger-chart .line.s1{stroke:#eb6834}
+.hledger-chart .fill.s2{fill:#1baf7a}
+.hledger-chart .line.s2{stroke:#1baf7a}
+.hledger-chart .fill.s3{fill:#eda100}
+.hledger-chart .line.s3{stroke:#eda100}
+.hledger-chart .fill.s4{fill:#e87ba4}
+.hledger-chart .line.s4{stroke:#e87ba4}
+.hledger-chart .fill.s5{fill:#008300}
+.hledger-chart .line.s5{stroke:#008300}
+.hledger-chart .fill.s6{fill:#4a3aa7}
+.hledger-chart .line.s6{stroke:#4a3aa7}
+.hledger-chart .fill.s7{fill:#e34948}
+.hledger-chart .line.s7{stroke:#e34948}
+.hledger-chart .fill.other{fill:#898781}
+.hledger-chart .line.other{stroke:#898781}
+.hledger-chart .fill.oa{fill:#6381a3}
+.hledger-chart .line.oa{stroke:#6381a3}
+.hledger-chart .fill.ol{fill:#b1914d}
+.hledger-chart .line.ol{stroke:#b1914d}
+.hledger-chart .fill.oe{fill:#706890}
+.hledger-chart .line.oe{stroke:#706890}
+.hledger-chart .fill.or{fill:#52854d}
+.hledger-chart .line.or{stroke:#52854d}
+.hledger-chart .fill.ox{fill:#ad6e6a}
+.hledger-chart .line.ox{stroke:#ad6e6a}
+.hledger-chart .fill.lone{fill:#1597b0}
+.hledger-chart .line.lone{stroke:#1597b0}
+.hledger-chart .fill.neutral{fill:#52514e}
+.hledger-chart .line.neutral{stroke:#52514e}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e34948}
+@media (prefers-color-scheme:dark){
+.hledger-chart .bg{fill:#1a1a19}
+.hledger-chart .title{fill:#ffffff}
+.hledger-chart .heading{fill:#ffffff}
+.hledger-chart .label{fill:#c3c2b7}
+.hledger-chart .value{fill:#c3c2b7}
+.hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
+.hledger-chart .grid{stroke:#2c2c2a}
+.hledger-chart .axis{stroke:#383835}
+.hledger-chart .line.total{stroke:#ffffff}
+.hledger-chart .mark.total{stroke:#ffffff}
+.hledger-chart .average{stroke:#ffffff}
+.hledger-chart .clip{fill:#ffffff}
+.hledger-chart .hatch{stroke:#1a1a19}
+.hledger-chart .fill.ta0{fill:#3987e5}
+.hledger-chart .line.ta0{stroke:#3987e5}
+.hledger-chart .fill.ta1{fill:#88b7ef}
+.hledger-chart .line.ta1{stroke:#88b7ef}
+.hledger-chart .fill.ta2{fill:#285ea0}
+.hledger-chart .line.ta2{stroke:#285ea0}
+.hledger-chart .fill.ta3{fill:#bad5f6}
+.hledger-chart .line.ta3{stroke:#bad5f6}
+.hledger-chart .fill.ta4{fill:#619fea}
+.hledger-chart .line.ta4{stroke:#619fea}
+.hledger-chart .fill.ta5{fill:#3073c3}
+.hledger-chart .line.ta5{stroke:#3073c3}
+.hledger-chart .fill.ta6{fill:#d7e7fa}
+.hledger-chart .line.ta6{stroke:#d7e7fa}
+.hledger-chart .fill.ta7{fill:#1f4a7e}
+.hledger-chart .line.ta7{stroke:#1f4a7e}
+.hledger-chart .fill.tl0{fill:#c98500}
+.hledger-chart .line.tl0{stroke:#c98500}
+.hledger-chart .fill.tl1{fill:#dfb666}
+.hledger-chart .line.tl1{stroke:#dfb666}
+.hledger-chart .fill.tl2{fill:#8d5d00}
+.hledger-chart .line.tl2{stroke:#8d5d00}
+.hledger-chart .fill.tl3{fill:#ecd4a6}
+.hledger-chart .line.tl3{stroke:#ecd4a6}
+.hledger-chart .fill.tl4{fill:#d49d33}
+.hledger-chart .line.tl4{stroke:#d49d33}
+.hledger-chart .fill.tl5{fill:#ab7100}
+.hledger-chart .line.tl5{stroke:#ab7100}
+.hledger-chart .fill.tl6{fill:#f4e7cc}
+.hledger-chart .line.tl6{stroke:#f4e7cc}
+.hledger-chart .fill.tl7{fill:#6f4900}
+.hledger-chart .line.tl7{stroke:#6f4900}
+.hledger-chart .fill.te0{fill:#9085e9}
+.hledger-chart .line.te0{stroke:#9085e9}
+.hledger-chart .fill.te1{fill:#bcb6f2}
+.hledger-chart .line.te1{stroke:#bcb6f2}
+.hledger-chart .fill.te2{fill:#655da3}
+.hledger-chart .line.te2{stroke:#655da3}
+.hledger-chart .fill.te3{fill:#d8d4f7}
+.hledger-chart .line.te3{stroke:#d8d4f7}
+.hledger-chart .fill.te4{fill:#a69ded}
+.hledger-chart .line.te4{stroke:#a69ded}
+.hledger-chart .fill.te5{fill:#7a71c6}
+.hledger-chart .line.te5{stroke:#7a71c6}
+.hledger-chart .fill.te6{fill:#e9e7fb}
+.hledger-chart .line.te6{stroke:#e9e7fb}
+.hledger-chart .fill.te7{fill:#4f4980}
+.hledger-chart .line.te7{stroke:#4f4980}
+.hledger-chart .fill.tr0{fill:#008300}
+.hledger-chart .line.tr0{stroke:#008300}
+.hledger-chart .fill.tr1{fill:#66b566}
+.hledger-chart .line.tr1{stroke:#66b566}
+.hledger-chart .fill.tr2{fill:#005c00}
+.hledger-chart .line.tr2{stroke:#005c00}
+.hledger-chart .fill.tr3{fill:#a6d4a6}
+.hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#339c33}
+.hledger-chart .line.tr4{stroke:#339c33}
+.hledger-chart .fill.tr5{fill:#006f00}
+.hledger-chart .line.tr5{stroke:#006f00}
+.hledger-chart .fill.tr6{fill:#cce6cc}
+.hledger-chart .line.tr6{stroke:#cce6cc}
+.hledger-chart .fill.tr7{fill:#004800}
+.hledger-chart .line.tr7{stroke:#004800}
+.hledger-chart .fill.tx0{fill:#e66767}
+.hledger-chart .line.tx0{stroke:#e66767}
+.hledger-chart .fill.tx1{fill:#f0a4a4}
+.hledger-chart .line.tx1{stroke:#f0a4a4}
+.hledger-chart .fill.tx2{fill:#a14848}
+.hledger-chart .line.tx2{stroke:#a14848}
+.hledger-chart .fill.tx3{fill:#f6caca}
+.hledger-chart .line.tx3{stroke:#f6caca}
+.hledger-chart .fill.tx4{fill:#eb8585}
+.hledger-chart .line.tx4{stroke:#eb8585}
+.hledger-chart .fill.tx5{fill:#c45858}
+.hledger-chart .line.tx5{stroke:#c45858}
+.hledger-chart .fill.tx6{fill:#fae1e1}
+.hledger-chart .line.tx6{stroke:#fae1e1}
+.hledger-chart .fill.tx7{fill:#7e3939}
+.hledger-chart .line.tx7{stroke:#7e3939}
+.hledger-chart .fill.s0{fill:#3987e5}
+.hledger-chart .line.s0{stroke:#3987e5}
+.hledger-chart .fill.s1{fill:#d95926}
+.hledger-chart .line.s1{stroke:#d95926}
+.hledger-chart .fill.s2{fill:#199e70}
+.hledger-chart .line.s2{stroke:#199e70}
+.hledger-chart .fill.s3{fill:#c98500}
+.hledger-chart .line.s3{stroke:#c98500}
+.hledger-chart .fill.s4{fill:#d55181}
+.hledger-chart .line.s4{stroke:#d55181}
+.hledger-chart .fill.s5{fill:#008300}
+.hledger-chart .line.s5{stroke:#008300}
+.hledger-chart .fill.s6{fill:#9085e9}
+.hledger-chart .line.s6{stroke:#9085e9}
+.hledger-chart .fill.s7{fill:#e66767}
+.hledger-chart .line.s7{stroke:#e66767}
+.hledger-chart .fill.other{fill:#898781}
+.hledger-chart .line.other{stroke:#898781}
+.hledger-chart .fill.oa{fill:#6987a9}
+.hledger-chart .line.oa{stroke:#6987a9}
+.hledger-chart .fill.ol{fill:#a3864d}
+.hledger-chart .line.ol{stroke:#a3864d}
+.hledger-chart .fill.oe{fill:#8c86ab}
+.hledger-chart .line.oe{stroke:#8c86ab}
+.hledger-chart .fill.or{fill:#52854d}
+.hledger-chart .line.or{stroke:#52854d}
+.hledger-chart .fill.ox{fill:#ae7a77}
+.hledger-chart .line.ox{stroke:#ae7a77}
+.hledger-chart .fill.lone{fill:#22a6be}
+.hledger-chart .line.lone{stroke:#22a6be}
+.hledger-chart .fill.neutral{fill:#c3c2b7}
+.hledger-chart .line.neutral{stroke:#c3c2b7}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e66767}
+}
+</style>
+<rect class="bg" width="100%" height="100%" />
+<text class="title" x="16" y="33">Balance changes in 2024-01-01..2026-12-31, valued at period ends:</text>
+<rect x="16" y="58" width="12" height="12" rx="3" class="fill ta0" />
+<text class="label" x="36" y="69">Assets:US:Vanguard:RGAGX</text>
+<rect x="238.3" y="58" width="12" height="12" rx="3" class="fill oa" />
+<text class="label" x="258.3" y="69">other Assets:US (8 accounts)</text>
+<rect x="463.7" y="58" width="12" height="12" rx="3" class="fill tl0" />
+<text class="label" x="483.7" y="69">Liabilities:US:Chase:Slate</text>
+<rect x="16" y="82" width="12" height="12" rx="3" class="fill te0" />
+<text class="label" x="36" y="93">Equity:Opening-Balances</text>
+<rect x="221.6" y="82" width="12" height="12" rx="3" class="fill tr0" />
+<text class="label" x="241.6" y="93">Income:US:Hoogle:Salary</text>
+<rect x="430" y="82" width="12" height="12" rx="3" class="fill or" />
+<text class="label" x="450" y="93">other Income:US (3 accounts)</text>
+<rect x="663.2" y="82" width="12" height="12" rx="3" class="fill tx0" />
+<text class="label" x="683.2" y="93">Expenses:Home:Rent</text>
+<rect x="16" y="106" width="12" height="12" rx="3" class="fill ox" />
+<text class="label" x="36" y="117">other Expenses (31 accounts)</text>
+<line class="grid" x1="103.8" x2="864" y1="400" y2="400" />
+<text class="tick" x="95.8" y="405" text-anchor="end">-40000</text>
+<line class="grid" x1="103.8" x2="864" y1="362.9" y2="362.9" />
+<text class="tick" x="95.8" y="367.9" text-anchor="end">-30000</text>
+<line class="grid" x1="103.8" x2="864" y1="325.7" y2="325.7" />
+<text class="tick" x="95.8" y="330.7" text-anchor="end">-20000</text>
+<line class="grid" x1="103.8" x2="864" y1="288.6" y2="288.6" />
+<text class="tick" x="95.8" y="293.6" text-anchor="end">-10000</text>
+<line class="axis" x1="103.8" x2="864" y1="251.4" y2="251.4" />
+<text class="tick" x="95.8" y="256.4" text-anchor="end">0</text>
+<line class="grid" x1="103.8" x2="864" y1="214.3" y2="214.3" />
+<text class="tick" x="95.8" y="219.3" text-anchor="end">10000</text>
+<line class="grid" x1="103.8" x2="864" y1="177.1" y2="177.1" />
+<text class="tick" x="95.8" y="182.1" text-anchor="end">20000</text>
+<line class="grid" x1="103.8" x2="864" y1="140" y2="140" />
+<text class="tick" x="95.8" y="145" text-anchor="end">30000 USD</text>
+<text class="tick" x="135.5" y="421" text-anchor="middle">2024Q1</text>
+<text class="tick" x="262.2" y="421" text-anchor="middle">2024Q3</text>
+<text class="tick" x="388.9" y="421" text-anchor="middle">2025Q1</text>
+<text class="tick" x="515.6" y="421" text-anchor="middle">2025Q3</text>
+<text class="tick" x="642.3" y="421" text-anchor="middle">2026Q1</text>
+<text class="tick" x="769" y="421" text-anchor="middle">2026Q3</text>
+<defs>
+<clipPath id="hledger-chart-clip-barv_111.7_251.4_-58.5">
+<path d="M 111.7 251.4 V 195.9 Q 111.7 192.9 114.7 192.9 H 116.6 Q 119.6 192.9 119.6 195.9 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_111.7_251.4_-58.5)">
+<g>
+<title>2024Q1 · Assets:US:Vanguard:RGAGX · 6342.40 USD</title>
+<path class="fill ta0" d="M 111.7 251.4 V 227.9 Q 111.7 227.9 111.7 227.9 H 119.6 Q 119.6 227.9 119.6 227.9 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q1 · other Assets:US (8 accounts) · 9407.85 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 111.7 225.9 V 192.9 Q 111.7 192.9 111.7 192.9 H 119.6 Q 119.6 192.9 119.6 192.9 V 225.9 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_121.6_251.4_1.7">
+<path d="M 121.6 251.4 V 251.4 Q 121.6 253.2 123.4 253.2 H 127.8 Q 129.5 253.2 129.5 251.4 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_121.6_251.4_1.7)">
+<g>
+<title>2024Q1 · Liabilities:US:Chase:Slate · -467.32 USD</title>
+<path class="fill tl0" d="M 121.6 251.4 V 253.2 Q 121.6 253.2 121.6 253.2 H 129.5 Q 129.5 253.2 129.5 253.2 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_131.5_251.4_11.4">
+<path d="M 131.5 251.4 V 259.9 Q 131.5 262.9 134.5 262.9 H 136.4 Q 139.4 262.9 139.4 259.9 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_131.5_251.4_11.4)">
+<g>
+<title>2024Q1 · Equity:Opening-Balances · -3077.70 USD</title>
+<path class="fill te0" d="M 131.5 251.4 V 262.9 Q 131.5 262.9 131.5 262.9 H 139.4 Q 139.4 262.9 139.4 262.9 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_141.4_251.4_136.2">
+<path d="M 141.4 251.4 V 384.7 Q 141.4 387.7 144.4 387.7 H 146.3 Q 149.3 387.7 149.3 384.7 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_141.4_251.4_136.2)">
+<g>
+<title>2024Q1 · Income:US:Hoogle:Salary · -32307.66 USD</title>
+<path class="fill tr0" d="M 141.4 251.4 V 371.4 Q 141.4 371.4 141.4 371.4 H 149.3 Q 149.3 371.4 149.3 371.4 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q1 · other Income:US (3 accounts) · -4370.24 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 141.4 373.4 V 387.7 Q 141.4 387.7 141.4 387.7 H 149.3 Q 149.3 387.7 149.3 387.7 V 373.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_151.3_251.4_-89.8">
+<path d="M 151.3 251.4 V 164.6 Q 151.3 161.6 154.3 161.6 H 156.2 Q 159.2 161.6 159.2 164.6 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_151.3_251.4_-89.8)">
+<g>
+<title>2024Q1 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 151.3 251.4 V 224.7 Q 151.3 224.7 151.3 224.7 H 159.2 Q 159.2 224.7 159.2 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q1 · other Expenses (31 accounts) · 16984.41 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 151.3 222.7 V 161.6 Q 151.3 161.6 151.3 161.6 H 159.2 Q 159.2 161.6 159.2 161.6 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_175.1_251.4_-34.9">
+<path d="M 175.1 251.4 V 219.5 Q 175.1 216.5 178.1 216.5 H 180 Q 183 216.5 183 219.5 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_175.1_251.4_-34.9)">
+<g>
+<title>2024Q2 · Assets:US:Vanguard:RGAGX · 7543.85 USD</title>
+<path class="fill ta0" d="M 175.1 251.4 V 223.4 Q 175.1 223.4 175.1 223.4 H 183 Q 183 223.4 183 223.4 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q2 · other Assets:US (8 accounts) · 1848.08 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 175.1 221.4 V 216.5 Q 175.1 216.5 175.1 216.5 H 183 Q 183 216.5 183 216.5 V 221.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_204.8_251.4_116.8">
+<path d="M 204.8 251.4 V 365.2 Q 204.8 368.2 207.8 368.2 H 209.7 Q 212.7 368.2 212.7 365.2 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_204.8_251.4_116.8)">
+<g>
+<title>2024Q2 · Income:US:Hoogle:Salary · -27692.28 USD</title>
+<path class="fill tr0" d="M 204.8 251.4 V 354.3 Q 204.8 354.3 204.8 354.3 H 212.7 Q 212.7 354.3 212.7 354.3 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q2 · other Income:US (3 accounts) · -3745.92 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 204.8 356.3 V 368.2 Q 204.8 368.2 204.8 368.2 H 212.7 Q 212.7 368.2 212.7 368.2 V 356.3 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_214.7_251.4_-81.1">
+<path d="M 214.7 251.4 V 173.4 Q 214.7 170.4 217.7 170.4 H 219.6 Q 222.6 170.4 222.6 173.4 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_214.7_251.4_-81.1)">
+<g>
+<title>2024Q2 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 214.7 251.4 V 224.7 Q 214.7 224.7 214.7 224.7 H 222.6 Q 222.6 224.7 222.6 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q2 · other Expenses (31 accounts) · 14628.66 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 214.7 222.7 V 170.4 Q 214.7 170.4 214.7 170.4 H 222.6 Q 222.6 170.4 222.6 170.4 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_238.4_251.4_-33.3">
+<path d="M 238.4 251.4 V 221.1 Q 238.4 218.1 241.4 218.1 H 243.3 Q 246.3 218.1 246.3 221.1 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_238.4_251.4_-33.3)">
+<g>
+<title>2024Q3 · Assets:US:Vanguard:RGAGX · 1168.14 USD</title>
+<path class="fill ta0" d="M 238.4 251.4 V 247.1 Q 238.4 247.1 238.4 247.1 H 246.3 Q 246.3 247.1 246.3 247.1 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q3 · other Assets:US (8 accounts) · 7808.06 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 238.4 245.1 V 218.1 Q 238.4 218.1 238.4 218.1 H 246.3 Q 246.3 218.1 246.3 218.1 V 245.1 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_248.3_251.4_0.7">
+<path d="M 248.3 251.4 V 251.4 Q 248.3 252.1 249 252.1 H 255.5 Q 256.2 252.1 256.2 251.4 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_248.3_251.4_0.7)">
+<g>
+<title>2024Q3 · Liabilities:US:Chase:Slate · -192.77 USD</title>
+<path class="fill tl0" d="M 248.3 251.4 V 252.1 Q 248.3 252.1 248.3 252.1 H 256.2 Q 256.2 252.1 256.2 252.1 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_268.1_251.4_123.2">
+<path d="M 268.1 251.4 V 371.7 Q 268.1 374.7 271.1 374.7 H 273 Q 276 374.7 276 371.7 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_268.1_251.4_123.2)">
+<g>
+<title>2024Q3 · Income:US:Hoogle:Salary · -32307.66 USD</title>
+<path class="fill tr0" d="M 268.1 251.4 V 371.4 Q 268.1 371.4 268.1 371.4 H 276 Q 276 371.4 276 371.4 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q3 · other Income:US (3 accounts) · -870.24 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 268.1 371.4 V 374.7 Q 268.1 374.7 268.1 374.7 H 276 Q 276 374.7 276 374.7 V 371.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_278_251.4_-90">
+<path d="M 278 251.4 V 164.4 Q 278 161.4 281 161.4 H 282.9 Q 285.9 161.4 285.9 164.4 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_278_251.4_-90)">
+<g>
+<title>2024Q3 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 278 251.4 V 224.7 Q 278 224.7 278 224.7 H 285.9 Q 285.9 224.7 285.9 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q3 · other Expenses (31 accounts) · 17040.81 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 278 222.7 V 161.4 Q 278 161.4 278 161.4 H 285.9 Q 285.9 161.4 285.9 161.4 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_301.8_251.4_-23.3">
+<path d="M 301.8 251.4 V 231.1 Q 301.8 228.1 304.8 228.1 H 306.7 Q 309.7 228.1 309.7 231.1 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_301.8_251.4_-23.3)">
+<g>
+<title>2024Q4 · other Assets:US (8 accounts) · 6273.30 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 301.8 251.4 V 228.1 Q 301.8 228.1 301.8 228.1 H 309.7 Q 309.7 228.1 309.7 228.1 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_311.7_251.4_3.1">
+<path d="M 311.7 251.4 V 251.5 Q 311.7 254.5 314.7 254.5 H 316.6 Q 319.6 254.5 319.6 251.5 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_311.7_251.4_3.1)">
+<g>
+<title>2024Q4 · Liabilities:US:Chase:Slate · -823.04 USD</title>
+<path class="fill tl0" d="M 311.7 251.4 V 254.5 Q 311.7 254.5 311.7 254.5 H 319.6 Q 319.6 254.5 319.6 254.5 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_331.5_251.4_103.4">
+<path d="M 331.5 251.4 V 351.8 Q 331.5 354.8 334.5 354.8 H 336.4 Q 339.4 354.8 339.4 351.8 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_331.5_251.4_103.4)">
+<g>
+<title>2024Q4 · Income:US:Hoogle:Salary · -27692.28 USD</title>
+<path class="fill tr0" d="M 331.5 251.4 V 354.3 Q 331.5 354.3 331.5 354.3 H 339.4 Q 339.4 354.3 339.4 354.3 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q4 · other Income:US (3 accounts) · -145.92 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 331.5 354.3 V 354.8 Q 331.5 354.8 331.5 354.8 H 339.4 Q 339.4 354.8 339.4 354.8 V 354.3 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_341.4_251.4_-83.2">
+<path d="M 341.4 251.4 V 171.2 Q 341.4 168.2 344.4 168.2 H 346.3 Q 349.3 168.2 349.3 171.2 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_341.4_251.4_-83.2)">
+<g>
+<title>2024Q4 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 341.4 251.4 V 224.7 Q 341.4 224.7 341.4 224.7 H 349.3 Q 349.3 224.7 349.3 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2024Q4 · other Expenses (31 accounts) · 15209.72 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 341.4 222.7 V 168.2 Q 341.4 168.2 341.4 168.2 H 349.3 Q 349.3 168.2 349.3 168.2 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_365.1_251.4_-43.4">
+<path d="M 365.1 251.4 V 211 Q 365.1 208 368.1 208 H 370 Q 373 208 373 211 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_365.1_251.4_-43.4)">
+<g>
+<title>2025Q1 · Assets:US:Vanguard:RGAGX · 6594.58 USD</title>
+<path class="fill ta0" d="M 365.1 251.4 V 226.9 Q 365.1 226.9 365.1 226.9 H 373 Q 373 226.9 373 226.9 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q1 · other Assets:US (8 accounts) · 5100.04 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 365.1 224.9 V 208 Q 365.1 208 365.1 208 H 373 Q 373 208 373 208 V 224.9 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_394.8_251.4_135.7">
+<path d="M 394.8 251.4 V 384.1 Q 394.8 387.1 397.8 387.1 H 399.7 Q 402.7 387.1 402.7 384.1 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_394.8_251.4_135.7)">
+<g>
+<title>2025Q1 · Income:US:Hoogle:Salary · -32307.66 USD</title>
+<path class="fill tr0" d="M 394.8 251.4 V 371.4 Q 394.8 371.4 394.8 371.4 H 402.7 Q 402.7 371.4 402.7 371.4 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q1 · other Income:US (3 accounts) · -4222.05 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 394.8 373.4 V 387.1 Q 394.8 387.1 394.8 387.1 H 402.7 Q 402.7 387.1 402.7 387.1 V 373.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_404.7_251.4_-93.1">
+<path d="M 404.7 251.4 V 161.3 Q 404.7 158.3 407.7 158.3 H 409.6 Q 412.6 158.3 412.6 161.3 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_404.7_251.4_-93.1)">
+<g>
+<title>2025Q1 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 404.7 251.4 V 224.7 Q 404.7 224.7 404.7 224.7 H 412.6 Q 412.6 224.7 412.6 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q1 · other Expenses (31 accounts) · 17874.11 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 404.7 222.7 V 158.3 Q 404.7 158.3 404.7 158.3 H 412.6 Q 412.6 158.3 412.6 158.3 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_428.5_251.4_-34.7">
+<path d="M 428.5 251.4 V 219.7 Q 428.5 216.7 431.5 216.7 H 433.4 Q 436.4 216.7 436.4 219.7 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_428.5_251.4_-34.7)">
+<g>
+<title>2025Q2 · Assets:US:Vanguard:RGAGX · 7571.24 USD</title>
+<path class="fill ta0" d="M 428.5 251.4 V 223.3 Q 428.5 223.3 428.5 223.3 H 436.4 Q 436.4 223.3 436.4 223.3 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q2 · other Assets:US (8 accounts) · 1784.49 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 428.5 221.3 V 216.7 Q 428.5 216.7 428.5 216.7 H 436.4 Q 436.4 216.7 436.4 216.7 V 221.3 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_458.2_251.4_117">
+<path d="M 458.2 251.4 V 365.5 Q 458.2 368.5 461.2 368.5 H 463.1 Q 466.1 368.5 466.1 365.5 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_458.2_251.4_117)">
+<g>
+<title>2025Q2 · Income:US:Hoogle:Salary · -27692.28 USD</title>
+<path class="fill tr0" d="M 458.2 251.4 V 354.3 Q 458.2 354.3 458.2 354.3 H 466.1 Q 466.1 354.3 466.1 354.3 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q2 · other Income:US (3 accounts) · -3820.83 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 458.2 356.3 V 368.5 Q 458.2 368.5 458.2 368.5 H 466.1 Q 466.1 368.5 466.1 368.5 V 356.3 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_468.1_251.4_-81.9">
+<path d="M 468.1 251.4 V 172.5 Q 468.1 169.5 471.1 169.5 H 473 Q 476 169.5 476 172.5 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_468.1_251.4_-81.9)">
+<g>
+<title>2025Q2 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 468.1 251.4 V 224.7 Q 468.1 224.7 468.1 224.7 H 476 Q 476 224.7 476 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q2 · other Expenses (31 accounts) · 14861.02 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 468.1 222.7 V 169.5 Q 468.1 169.5 468.1 169.5 H 476 Q 476 169.5 476 169.5 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_491.8_251.4_-35.2">
+<path d="M 491.8 251.4 V 219.2 Q 491.8 216.2 494.8 216.2 H 496.7 Q 499.7 216.2 499.7 219.2 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_491.8_251.4_-35.2)">
+<g>
+<title>2025Q3 · Assets:US:Vanguard:RGAGX · 1732.74 USD</title>
+<path class="fill ta0" d="M 491.8 251.4 V 245 Q 491.8 245 491.8 245 H 499.7 Q 499.7 245 499.7 245 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q3 · other Assets:US (8 accounts) · 7743.16 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 491.8 243 V 216.2 Q 491.8 216.2 491.8 216.2 H 499.7 Q 499.7 216.2 499.7 216.2 V 243 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_501.7_251.4_2.3">
+<path d="M 501.7 251.4 V 251.4 Q 501.7 253.8 504.1 253.8 H 507.3 Q 509.6 253.8 509.6 251.4 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_501.7_251.4_2.3)">
+<g>
+<title>2025Q3 · Liabilities:US:Chase:Slate · -627.53 USD</title>
+<path class="fill tl0" d="M 501.7 251.4 V 253.8 Q 501.7 253.8 501.7 253.8 H 509.6 Q 509.6 253.8 509.6 253.8 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_521.5_251.4_124.5">
+<path d="M 521.5 251.4 V 372.9 Q 521.5 375.9 524.5 375.9 H 526.4 Q 529.4 375.9 529.4 372.9 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_521.5_251.4_124.5)">
+<g>
+<title>2025Q3 · Income:US:Hoogle:Salary · -32307.66 USD</title>
+<path class="fill tr0" d="M 521.5 251.4 V 371.4 Q 521.5 371.4 521.5 371.4 H 529.4 Q 529.4 371.4 529.4 371.4 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q3 · other Income:US (3 accounts) · -1215.44 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 521.5 373.4 V 375.9 Q 521.5 375.9 521.5 375.9 H 529.4 Q 529.4 375.9 529.4 375.9 V 373.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_531.4_251.4_-91.5">
+<path d="M 531.4 251.4 V 163 Q 531.4 160 534.4 160 H 536.3 Q 539.3 160 539.3 163 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_531.4_251.4_-91.5)">
+<g>
+<title>2025Q3 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 531.4 251.4 V 224.7 Q 531.4 224.7 531.4 224.7 H 539.3 Q 539.3 224.7 539.3 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q3 · other Expenses (31 accounts) · 17426.24 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 531.4 222.7 V 160 Q 531.4 160 531.4 160 H 539.3 Q 539.3 160 539.3 160 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_555.2_251.4_-23.7">
+<path d="M 555.2 251.4 V 230.7 Q 555.2 227.7 558.2 227.7 H 560.1 Q 563.1 227.7 563.1 230.7 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_555.2_251.4_-23.7)">
+<g>
+<title>2025Q4 · other Assets:US (8 accounts) · 6387.93 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 555.2 251.4 V 227.7 Q 555.2 227.7 555.2 227.7 H 563.1 Q 563.1 227.7 563.1 227.7 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_584.9_251.4_103.7">
+<path d="M 584.9 251.4 V 352.2 Q 584.9 355.2 587.9 355.2 H 589.8 Q 592.8 355.2 592.8 352.2 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_584.9_251.4_103.7)">
+<g>
+<title>2025Q4 · Income:US:Hoogle:Salary · -27692.28 USD</title>
+<path class="fill tr0" d="M 584.9 251.4 V 354.3 Q 584.9 354.3 584.9 354.3 H 592.8 Q 592.8 354.3 592.8 354.3 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q4 · other Income:US (3 accounts) · -238.42 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 584.9 354.3 V 355.2 Q 584.9 355.2 584.9 355.2 H 592.8 Q 592.8 355.2 592.8 355.2 V 354.3 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_594.8_251.4_-81.1">
+<path d="M 594.8 251.4 V 173.4 Q 594.8 170.4 597.8 170.4 H 599.7 Q 602.7 170.4 602.7 173.4 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_594.8_251.4_-81.1)">
+<g>
+<title>2025Q4 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 594.8 251.4 V 224.7 Q 594.8 224.7 594.8 224.7 H 602.7 Q 602.7 224.7 602.7 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2025Q4 · other Expenses (31 accounts) · 14626.62 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 594.8 222.7 V 170.4 Q 594.8 170.4 594.8 170.4 H 602.7 Q 602.7 170.4 602.7 170.4 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_618.5_251.4_-40.9">
+<path d="M 618.5 251.4 V 213.5 Q 618.5 210.5 621.5 210.5 H 623.4 Q 626.4 210.5 626.4 213.5 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_618.5_251.4_-40.9)">
+<g>
+<title>2026Q1 · Assets:US:Vanguard:RGAGX · 7111.84 USD</title>
+<path class="fill ta0" d="M 618.5 251.4 V 225 Q 618.5 225 618.5 225 H 626.4 Q 626.4 225 626.4 225 V 251.4 Z" />
+</g>
+<g>
+<title>2026Q1 · other Assets:US (8 accounts) · 3908.51 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 618.5 223 V 210.5 Q 618.5 210.5 618.5 210.5 H 626.4 Q 626.4 210.5 626.4 210.5 V 223 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_648.2_251.4_137.3">
+<path d="M 648.2 251.4 V 385.7 Q 648.2 388.7 651.2 388.7 H 653.1 Q 656.1 388.7 656.1 385.7 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_648.2_251.4_137.3)">
+<g>
+<title>2026Q1 · Income:US:Hoogle:Salary · -32307.66 USD</title>
+<path class="fill tr0" d="M 648.2 251.4 V 371.4 Q 648.2 371.4 648.2 371.4 H 656.1 Q 656.1 371.4 656.1 371.4 V 251.4 Z" />
+</g>
+<g>
+<title>2026Q1 · other Income:US (3 accounts) · -4645.80 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 648.2 373.4 V 388.7 Q 648.2 388.7 648.2 388.7 H 656.1 Q 656.1 388.7 656.1 388.7 V 373.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_658.1_251.4_-93.9">
+<path d="M 658.1 251.4 V 160.6 Q 658.1 157.6 661.1 157.6 H 663 Q 666 157.6 666 160.6 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_658.1_251.4_-93.9)">
+<g>
+<title>2026Q1 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 658.1 251.4 V 224.7 Q 658.1 224.7 658.1 224.7 H 666 Q 666 224.7 666 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2026Q1 · other Expenses (31 accounts) · 18072.95 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 658.1 222.7 V 157.6 Q 658.1 157.6 658.1 157.6 H 666 Q 666 157.6 666 157.6 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_681.9_251.4_-32.9">
+<path d="M 681.9 251.4 V 221.5 Q 681.9 218.5 684.9 218.5 H 686.8 Q 689.8 218.5 689.8 221.5 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_681.9_251.4_-32.9)">
+<g>
+<title>2026Q2 · Assets:US:Vanguard:RGAGX · 6155.31 USD</title>
+<path class="fill ta0" d="M 681.9 251.4 V 228.6 Q 681.9 228.6 681.9 228.6 H 689.8 Q 689.8 228.6 689.8 228.6 V 251.4 Z" />
+</g>
+<g>
+<title>2026Q2 · other Assets:US (8 accounts) · 2700.13 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 681.9 226.6 V 218.5 Q 681.9 218.5 681.9 218.5 H 689.8 Q 689.8 218.5 689.8 218.5 V 226.6 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_691.8_251.4_0.9">
+<path d="M 691.8 251.4 V 251.4 Q 691.8 252.4 692.7 252.4 H 698.7 Q 699.7 252.4 699.7 251.4 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_691.8_251.4_0.9)">
+<g>
+<title>2026Q2 · Liabilities:US:Chase:Slate · -249.74 USD</title>
+<path class="fill tl0" d="M 691.8 251.4 V 252.4 Q 691.8 252.4 691.8 252.4 H 699.7 Q 699.7 252.4 699.7 252.4 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_711.6_251.4_116.8">
+<path d="M 711.6 251.4 V 365.2 Q 711.6 368.2 714.6 368.2 H 716.5 Q 719.5 368.2 719.5 365.2 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_711.6_251.4_116.8)">
+<g>
+<title>2026Q2 · Income:US:Hoogle:Salary · -27692.28 USD</title>
+<path class="fill tr0" d="M 711.6 251.4 V 354.3 Q 711.6 354.3 711.6 354.3 H 719.5 Q 719.5 354.3 719.5 354.3 V 251.4 Z" />
+</g>
+<g>
+<title>2026Q2 · other Income:US (3 accounts) · -3745.92 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 711.6 356.3 V 368.2 Q 711.6 368.2 711.6 368.2 H 719.5 Q 719.5 368.2 719.5 368.2 V 356.3 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_721.5_251.4_-83.3">
+<path d="M 721.5 251.4 V 171.2 Q 721.5 168.2 724.5 168.2 H 726.4 Q 729.4 168.2 729.4 171.2 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_721.5_251.4_-83.3)">
+<g>
+<title>2026Q2 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 721.5 251.4 V 224.7 Q 721.5 224.7 721.5 224.7 H 729.4 Q 729.4 224.7 729.4 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2026Q2 · other Expenses (31 accounts) · 15220.28 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 721.5 222.7 V 168.2 Q 721.5 168.2 721.5 168.2 H 729.4 Q 729.4 168.2 729.4 168.2 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_745.2_251.4_-34.8">
+<path d="M 745.2 251.4 V 219.6 Q 745.2 216.6 748.2 216.6 H 750.1 Q 753.1 216.6 753.1 219.6 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_745.2_251.4_-34.8)">
+<g>
+<title>2026Q3 · Assets:US:Vanguard:RGAGX · 1702.96 USD</title>
+<path class="fill ta0" d="M 745.2 251.4 V 245.1 Q 745.2 245.1 745.2 245.1 H 753.1 Q 753.1 245.1 753.1 245.1 V 251.4 Z" />
+</g>
+<g>
+<title>2026Q3 · other Assets:US (8 accounts) · 7672.95 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 745.2 243.1 V 216.6 Q 745.2 216.6 745.2 216.6 H 753.1 Q 753.1 216.6 753.1 216.6 V 243.1 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_755.1_251.4_1.9">
+<path d="M 755.1 251.4 V 251.4 Q 755.1 253.3 757 253.3 H 761.1 Q 763 253.3 763 251.4 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_755.1_251.4_1.9)">
+<g>
+<title>2026Q3 · Liabilities:US:Chase:Slate · -511.66 USD</title>
+<path class="fill tl0" d="M 755.1 251.4 V 253.3 Q 755.1 253.3 755.1 253.3 H 763 Q 763 253.3 763 253.3 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_774.9_251.4_124.1">
+<path d="M 774.9 251.4 V 372.5 Q 774.9 375.5 777.9 375.5 H 779.8 Q 782.8 375.5 782.8 372.5 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_774.9_251.4_124.1)">
+<g>
+<title>2026Q3 · Income:US:Hoogle:Salary · -32307.66 USD</title>
+<path class="fill tr0" d="M 774.9 251.4 V 371.4 Q 774.9 371.4 774.9 371.4 H 782.8 Q 782.8 371.4 782.8 371.4 V 251.4 Z" />
+</g>
+<g>
+<title>2026Q3 · other Income:US (3 accounts) · -1103.60 USD
+Income:US:Hoogle:Match401k
+Income:US:Hoogle:GroupTermLife
+Income:US:ETrade:Gains</title>
+<path class="fill or" d="M 774.9 373.4 V 375.5 Q 774.9 375.5 774.9 375.5 H 782.8 Q 782.8 375.5 782.8 375.5 V 373.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_784.8_251.4_-91.6">
+<path d="M 784.8 251.4 V 162.8 Q 784.8 159.8 787.8 159.8 H 789.7 Q 792.7 159.8 792.7 162.8 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_784.8_251.4_-91.6)">
+<g>
+<title>2026Q3 · Expenses:Home:Rent · 7200.00 USD</title>
+<path class="fill tx0" d="M 784.8 251.4 V 224.7 Q 784.8 224.7 784.8 224.7 H 792.7 Q 792.7 224.7 792.7 224.7 V 251.4 Z" />
+</g>
+<g>
+<title>2026Q3 · other Expenses (31 accounts) · 17470.78 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 784.8 222.7 V 159.8 Q 784.8 159.8 784.8 159.8 H 792.7 Q 792.7 159.8 792.7 159.8 V 222.7 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_808.6_251.4_-9.5">
+<path d="M 808.6 251.4 V 245 Q 808.6 242 811.6 242 H 813.5 Q 816.5 242 816.5 245 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_808.6_251.4_-9.5)">
+<g>
+<title>2026Q4 · other Assets:US (8 accounts) · 2546.60 USD
+Assets:US:Vanguard:VBMPX
+Assets:US:BofA:Checking
+Assets:US:ETrade:VHT
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash
+Assets:US:ETrade:GLD
+Assets:US:ETrade:VEA</title>
+<path class="fill oa" d="M 808.6 251.4 V 242 Q 808.6 242 808.6 242 H 816.5 Q 816.5 242 816.5 242 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_818.5_251.4_0.8">
+<path d="M 818.5 251.4 V 251.4 Q 818.5 252.2 819.2 252.2 H 825.6 Q 826.4 252.2 826.4 251.4 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_818.5_251.4_0.8)">
+<g>
+<title>2026Q4 · Liabilities:US:Chase:Slate · -203.00 USD</title>
+<path class="fill tl0" d="M 818.5 251.4 V 252.2 Q 818.5 252.2 818.5 252.2 H 826.4 Q 826.4 252.2 826.4 252.2 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_838.3_251.4_17.2">
+<path d="M 838.3 251.4 V 265.7 Q 838.3 268.7 841.3 268.7 H 843.2 Q 846.2 268.7 846.2 265.7 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_838.3_251.4_17.2)">
+<g>
+<title>2026Q4 · Income:US:Hoogle:Salary · -4615.38 USD</title>
+<path class="fill tr0" d="M 838.3 251.4 V 268.6 Q 838.3 268.6 838.3 268.6 H 846.2 Q 846.2 268.6 846.2 268.6 V 251.4 Z" />
+</g>
+</g>
+<defs>
+<clipPath id="hledger-chart-clip-barv_848.2_251.4_-8.5">
+<path d="M 848.2 251.4 V 245.9 Q 848.2 242.9 851.2 242.9 H 853.1 Q 856.1 242.9 856.1 245.9 V 251.4 Z" />
+</clipPath>
+</defs>
+<g clip-path="url(#hledger-chart-clip-barv_848.2_251.4_-8.5)">
+<g>
+<title>2026Q4 · other Expenses (31 accounts) · 2296.10 USD
+Expenses:Taxes:Y2024:US:Federal
+Expenses:Taxes:Y2025:US:Federal
+Expenses:Taxes:Y2026:US:Federal
+Expenses:Food:Restaurant
+Expenses:Taxes:Y2024:US:State
+Expenses:Taxes:Y2025:US:State
+Expenses:Taxes:Y2026:US:State
+Expenses:Taxes:Y2024:US:SocSec
+Expenses:Taxes:Y2025:US:SocSec
+Expenses:Food:Groceries
+…and 21 more</title>
+<path class="fill ox" d="M 848.2 251.4 V 242.9 Q 848.2 242.9 848.2 242.9 H 856.1 Q 856.1 242.9 856.1 242.9 V 251.4 Z" />
+</g>
+</g>
+</svg>
