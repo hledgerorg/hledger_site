@@ -1,7 +1,7 @@
 # Upgrading to hledger 2
 
 hledger 2 (the 1.99.x previews, and 2.0 when released) is a major update,
-whose biggest new feature is [lot tracking and capital gains reporting](/1.99.6/hledger.html#lots-and-capital-gains).
+whose biggest new feature is [lot tracking and capital gains reporting](/2.0/hledger.html#lots-and-capital-gains).
 It reads hledger 1 data, and most hledger 1 users can switch to it with no changes.
 This page helps you check that, and fix anything that needs it.
 It covers the changes since hledger 1.52 that can affect existing setups;
@@ -15,30 +15,30 @@ and both versions can be installed side by side.
 Some of the most useful new features in hledger 2:
 
 - **Speed**: hledger 2 is [2-3x faster](PERFORMANCE.md) than hledger 1.52, and uses up to a third less memory.
-- **Localisation**: report headings and hledger-ui/hledger-web's UI can be viewed in many [languages](/1.99.6/hledger.html#languages),
+- **Localisation**: report headings and hledger-ui/hledger-web's UI can be viewed in many [languages](/2.0/hledger.html#languages),
   (more languages are welcome, see [Translating hledger](TRANSLATING.md)).
 - **Lot tracking**: hledger can track each purchase's cost basis, infer and validate lot movements,
   and calculate gains/losses when you sell,
-  with several [cost basis methods](/1.99.6/hledger.html#cost-basis-methods) (FIFO, LIFO, HIFO, AVERAGE, ..).
-  A new [holdings](/1.99.6/hledger.html#holdings) report shows your investments' performance.
+  with several [cost basis methods](/2.0/hledger.html#cost-basis-methods) (FIFO, LIFO, HIFO, AVERAGE, ..).
+  A new [holdings](/2.0/hledger.html#holdings) report shows your investments' performance.
 - **Charts**: reports can show [charts](charts.md), in the terminal or as SVG/HTML, with `--chart`.
 - **Simpler viewing**: `--view` opens a report in an appropriate viewer.
-- **Custom commands**: define custom [command aliases](/1.99.6/hledger.html#command-aliases) and scripts in your config file
+- **Custom commands**: define custom [command aliases](/2.0/hledger.html#command-aliases) and scripts in your config file
 - **Quick setup**: the new [init](/2.0/hledger.html#init) command creates starter files for a new hledger setup.
-- **Simpler importing**: the new [get](/1.99.6/hledger.html#get) command fetches new transactions and market prices,
+- **Simpler importing**: the new [get](/2.0/hledger.html#get) command fetches new transactions and market prices,
   and with a conventional `data/`, `rules/`, `prices/` layout, `hledger import` needs no arguments
-  (see [Finding the data](/1.99.6/hledger.html#finding-the-data)).
-- **More powerful CSV rules**: [merge](/1.99.6/hledger.html#merge) combines several CSV records into one transaction,
-  [functions](/1.99.6/hledger.html#functions) transform field values,
+  (see [Finding the data](/2.0/hledger.html#finding-the-data)).
+- **More powerful CSV rules**: [merge](/2.0/hledger.html#merge) combines several CSV records into one transaction,
+  [functions](/2.0/hledger.html#functions) transform field values,
   and CSV or rules files can be included in a journal.
-- **Compact transactions report**: the new [transactions](/1.99.6/hledger.html#transactions) (tx) command prints transactions as one line each.
-- **Find anywhere**: [`::TEXT`](/1.99.6/hledger.html#find-query) is an easy way to match on any field.
+- **Compact transactions report**: the new [transactions](/2.0/hledger.html#transactions) (tx) command prints transactions as one line each.
+- **Find anywhere**: [`::TEXT`](/2.0/hledger.html#find-query) is an easy way to match on any field.
 - **Row queries**: [`change:` and `balance:`](/2.0/hledger.html#balance-and-change-queries) select report rows by their change or balance,
   eg `hledger bal expenses change:'>100'`.
 - **Assert rules**: [assert](/2.0/hledger.html#assert-directive) directives declare rules, written as queries,
   which hledger checks like balance assertions, eg `assert none daily  type:A balance:<0` (no asset account ever goes negative).
-- **Commodity aliases**: [commodity aliases](/1.99.6/hledger.html#commodity-aliases) help unify a commodity's symbols/units.
-- **Amount expressions**: a posting amount can be an [arithmetic expression](/1.99.6/hledger.html#amount-expressions), like `($50.20 + $16.54) * 1.05`.
+- **Commodity aliases**: [commodity aliases](/2.0/hledger.html#commodity-aliases) help unify a commodity's symbols/units.
+- **Amount expressions**: a posting amount can be an [arithmetic expression](/2.0/hledger.html#amount-expressions), like `($50.20 + $16.54) * 1.05`.
 - **hledger-ui** updates automatically when your files change, by default.
 - **hledger-web** now has the main hledger reports, charts, report options, keyboard shortcuts, paging and a dark mode.
 
@@ -54,9 +54,9 @@ But if you prefer, here's a more careful process:
    keeping hledger 1 available under another name, eg by renaming its executable to `hledger1`.
 
    Both versions read the same config file. If you later use hledger 2 config file features,
-   such as multi-line [command aliases](/1.99.6/hledger.html#command-aliases),
+   such as multi-line [command aliases](/2.0/hledger.html#command-aliases),
    hledger 1 will refuse to run, even for `--version`
-   (see [Config files](/1.99.6/hledger.html#config-files) for the details).
+   (see [Config files](/2.0/hledger.html#config-files) for the details).
    Run it as `hledger1 -n` then, or give it its own config file with `--conf`.
    And if hledger reports an unexpected config file error, check that an old hledger isn't running instead (eg one found earlier in your PATH).
 
@@ -149,7 +149,7 @@ For more help, see [Start tracking lots](start-tracking-lots.md).)
   see [If you've been tracking investments in hledger 1](start-tracking-lots.md#if-youve-been-tracking-investments-in-hledger-1).
 
 **"A final account name part enclosed in { } must be a valid lot subaccount name"**\
-  Account names ending in `:{...}` are reserved for [lot subaccounts](/1.99.6/hledger.html#lot-subaccounts),
+  Account names ending in `:{...}` are reserved for [lot subaccounts](/2.0/hledger.html#lot-subaccounts),
   and are rejected unless the braces contain a valid lot name.
   Rename such accounts.
 
@@ -257,7 +257,7 @@ If your scripts, aliases or config files depend on these, update them:
 
 - **hledger-web language.**
   hledger-web now shows its pages in your browser's preferred language, if a translation is available
-  (see [Languages](/1.99.6/hledger.html#languages) for the current list). `--lang en` keeps it in English.
+  (see [Languages](/2.0/hledger.html#languages) for the current list). `--lang en` keeps it in English.
 
 - **hledger-web defaults.**
   hledger-web now opens on the balance sheet, with a report interval to suit the period, and shows depth 1 (top-level accounts) by default.
