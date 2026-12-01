@@ -93,7 +93,7 @@ hledger.org {
 		path /1.50/*
 		path /1.51/*
 		path /1.52/*
-		path /1.99.6/*
+		path /2.0/*
 		path /dev/*
 	}
 	root @oldmanpath /srv/hledger/site/out2/
@@ -106,7 +106,7 @@ hledger.org {
 		path /hledger-ui.html
 		path /hledger-web.html
 	}
-	redir @unversionedmanpath /1.52{uri}
+	redir @unversionedmanpath /2.0{uri}
 
 	# workaround for mdbook not allowing external links in sidebar (see src/SUMMARY.md)
 	redir /financerepo.html http://finance.hledger.org
