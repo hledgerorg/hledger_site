@@ -1,6 +1,6 @@
 # Upgrading to hledger 2
 
-hledger 2 (the 1.99.x previews, and 2.0 when released) is a major update,
+hledger 2 is a major update,
 whose biggest new feature is [lot tracking and capital gains reporting](/2.0/hledger.html#lots-and-capital-gains).
 It reads hledger 1 data, and most hledger 1 users can switch to it with no changes.
 This page helps you check that, and fix anything that needs it.

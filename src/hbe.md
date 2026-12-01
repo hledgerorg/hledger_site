@@ -3,7 +3,7 @@
 A small but growing book introducing hledger, one step at a time.
 (For other hledger docs, see [Docs](doc.md) or the sidebar.)
 
-It describes hledger 1, but is beginning to be updated for hledger 2 (the 1.99.x previews, see [Install](install.md)).
+It describes hledger 1, but is beginning to be updated for hledger 2 (see [Upgrading to hledger 2](upgrading.md)).
 Most of it applies to both.
 
 Reading the book in order is helpful, but not essential.

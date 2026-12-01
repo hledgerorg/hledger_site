@@ -81,7 +81,7 @@ at 100k its balance report takes 15s against hledger 1.99.5's 1.4s,
 its print and register reports need over 10 GB of memory, and at 1M it did not finish.
 
 hledger's own speed has varied between releases.
-The latest 2.x preview is the fastest hledger yet:
+hledger 2 is the fastest hledger yet:
 on a 100,000-transaction journal, about 3x faster than hledger 1.52.
 For measurements across releases, how to benchmark hledger yourself, and measurements of
 Ledger, Beancount, rustledger and Tackler on the same journals, see [PERFORMANCE](PERFORMANCE.md)
@@ -155,7 +155,7 @@ You'll find lots of tips for how to handle these and other differences, below.
 
 But first, an overview of Ledger's (extensive) journal format.
 Here are its features, from the [Ledger manual](https://www.ledger-cli.org/3.0/doc/ledger3.html) (2022-12),
-and their supportedness in hledger 1 (1.52) and hledger 2 (1.99.6), as of 2026:
+and their supportedness in hledger 1 and hledger 2, as of 2026:
 Y (supported), Partial (partly supported), Ignored (accepted but ignored), or N (not accepted).
 
 | Supported&nbsp;in&nbsp;hledger&nbsp;?                                                                                                                 | 1.52    | 2.x     | hledger name, notes <!-- goal ? -->

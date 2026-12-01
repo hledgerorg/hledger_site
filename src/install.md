@@ -1,11 +1,8 @@
 # Install
 
-The current stable hledger release is **1.52.4**. <!-- for setup command: "current hledger release" --> \
-The current preview release is **1.99.6** (2.0 preview 6).
+The current stable hledger release is **2.0**. <!-- for setup command: "current hledger release" -->
 
-Both versions are suitable for daily use. hledger 1 is receiving only essential fixes;
-the hledger 2 previews are strictly better, highly compatible,
-and by using the latest you help make the final 2.0 release (coming later this year) better.
+hledger 1 (1.52.x) is receiving only essential fixes; hledger 2 is strictly better, and highly compatible.
 See the full **[release notes](relnotes.md)** for all releases.
 If you are moving from hledger 1, see [Upgrading to hledger 2](upgrading.md).
 
@@ -27,13 +24,10 @@ or copy-paste the install command from [Get hledger installed](get-hledger-insta
 or use a download tool like [eget](https://github.com/zyedidia/eget?tab=readme-ov-file#how-to-get-eget):
 <!-- ([![RSS](images/rss.png) RSS feed](https://github.com/hledgerorg/hledger/releases.atom)). -->
 
-[![hledger release binaries](https://img.shields.io/badge/hledger_release_binaries-1.52.4-brightgreen.svg)][release binaries]
-`eget hledgerorg/hledger --all`\
-[![hledger preview binaries](https://img.shields.io/badge/hledger_preview_binaries-1.99.6-brightgreen.svg)][preview binaries]
-`eget hledgerorg/hledger --all --pre-release`
+[![hledger release binaries](https://img.shields.io/badge/hledger_release_binaries-2.0-brightgreen.svg)][release binaries]
+`eget hledgerorg/hledger --all`
 
-[release binaries]: https://github.com/hledgerorg/hledger/releases/tag/1.52.4
-[preview binaries]: https://github.com/hledgerorg/hledger/releases/tag/1.99.6
+[release binaries]: https://github.com/hledgerorg/hledger/releases/tag/2.0
 
 ## Packaged binaries
 
@@ -42,12 +36,12 @@ because repology.org, which normally provides live badges, is offline
 ([details](https://github.com/repology/repology-rs/issues/560)).
 
 Homebrew (Mac, Linux including 64-bit ARM) <!-- chenrui ? --> \
-[![Homebrew](https://img.shields.io/badge/Homebrew_package-1.52.4-brightgreen.svg)](https://formulae.brew.sh/formula/hledger) `brew install hledger` <!-- repology: https://repology.org/badge/version-for-repo/homebrew/hledger.svg -->
+[![Homebrew](https://img.shields.io/badge/Homebrew_package-1.52.4-e05d44.svg)](https://formulae.brew.sh/formula/hledger) `brew install hledger` <!-- repology: https://repology.org/badge/version-for-repo/homebrew/hledger.svg -->
 
 Windows \
-[![Scoop](https://img.shields.io/badge/Scoop_package-1.52.4-brightgreen.svg)](https://scoop.sh/#/apps?q=hledger) `scoop install hledger` <!-- repology: https://repology.org/badge/version-for-repo/scoop/hledger.svg --> \
-[![Winget](https://img.shields.io/badge/Winget_package-1.52.4-brightgreen.svg)](https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/hledgerorg/hledger) `winget install -e --id simonmichael.hledger` \
-[![Chocolatey](https://img.shields.io/badge/Chocolatey_package-1.52.4-brightgreen.svg)](https://community.chocolatey.org/packages/hledger) `choco install hledger -y` <!-- repology: https://repology.org/badge/version-for-repo/chocolatey/hledger.svg -->
+[![Scoop](https://img.shields.io/badge/Scoop_package-1.52.4-e05d44.svg)](https://scoop.sh/#/apps?q=hledger) `scoop install hledger` <!-- repology: https://repology.org/badge/version-for-repo/scoop/hledger.svg --> \
+[![Winget](https://img.shields.io/badge/Winget_package-1.52.4-e05d44.svg)](https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/hledgerorg/hledger) `winget install -e --id simonmichael.hledger` \
+[![Chocolatey](https://img.shields.io/badge/Chocolatey_package-1.52.4-e05d44.svg)](https://community.chocolatey.org/packages/hledger) `choco install hledger -y` <!-- repology: https://repology.org/badge/version-for-repo/chocolatey/hledger.svg -->
 <!--
 https://learn.microsoft.com/en-us/windows/package-manager/winget/#use-winget
 https://github.com/microsoft/winget-cli/issues/210: Some users have reported isssues with the client not being on their PATH 
@@ -57,10 +51,10 @@ hledger-ui and hledger-web aren't available via winget yet.
 -->
 
 Docker (Linux, Mac, Windows) <!-- adept --> ([more](https://hub.docker.com/search?q=hledger&type=image&sort=updated_at&order=desc)) \
-[![Docker](https://img.shields.io/badge/Docker_image-1.52.4-brightgreen.svg)](https://hub.docker.com/r/dastapov/hledger) `docker pull dastapov/hledger`
+[![Docker](https://img.shields.io/badge/Docker_image-1.52.4-e05d44.svg)](https://hub.docker.com/r/dastapov/hledger) `docker pull dastapov/hledger`
 
 BSD \
-[![freebsd ports](https://img.shields.io/badge/freebsd_ports_package-1.52.4-brightgreen.svg)](https://www.freshports.org/search.php?query=hledger) `pkg install hs-hledger hs-hledger-ui hs-hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/freebsd/hledger.svg --> \
+[![freebsd ports](https://img.shields.io/badge/freebsd_ports_package-1.52.4-e05d44.svg)](https://www.freshports.org/search.php?query=hledger) `pkg install hs-hledger hs-hledger-ui hs-hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/freebsd/hledger.svg --> \
 ![openbsd ports](https://img.shields.io/badge/openbsd_ports_package-1.52.1-e05d44.svg) `pkg_add hledger` <!-- repology: https://repology.org/badge/version-for-repo/openbsd/hledger.svg -->
 
 Nix (Linux, Mac) <!-- maralorn, chvp --> 
@@ -84,7 +78,7 @@ Alpine <!-- dhruvin --> \
 <!-- [![Alpine 3.18](https://repology.org/badge/version-for-repo/alpine_3_18/hledger.svg)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.18)\ -->
 
 Arch \
-[![Arch](https://img.shields.io/badge/Arch_package-1.52.4-brightgreen.svg)](https://archlinux.org/packages/extra/x86_64/hledger/) `pacman -Sy hledger hledger-ui hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/arch/hledger.svg -->
+[![Arch](https://img.shields.io/badge/Arch_package-1.52.4-e05d44.svg)](https://archlinux.org/packages/extra/x86_64/hledger/) `pacman -Sy hledger hledger-ui hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/arch/hledger.svg -->
 
 Debian <!-- Clint --> ([more](https://packages.debian.org/search?searchon=names&keywords=hledger)): \
 [![Debian unstable](https://img.shields.io/badge/Debian_unstable_package-1.52.1-e05d44.svg)](https://packages.debian.org/unstable/hledger) `apt install hledger hledger-ui hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/debian_unstable/hledger.svg -->\
@@ -364,7 +358,7 @@ Get the [hledger source code](https://github.com/hledgerorg/hledger/commits/main
 
     git clone https://github.com/hledgerorg/hledger
     cd hledger
-    git checkout 1.52.4   # switch to the latest release tag (optional)
+    git checkout 2.0   # switch to the latest release tag (optional)
 
 Then build and install with stack:
 
@@ -403,7 +397,7 @@ Get the hledger source:
 
     git clone https://github.com/hledgerorg/hledger
     cd hledger
-    git checkout 1.52.4   # switch to the latest release tag (optional)
+    git checkout 2.0   # switch to the latest release tag (optional)
 
 Build and install hledger:
 

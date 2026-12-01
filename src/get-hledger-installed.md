@@ -39,10 +39,10 @@ The end result should be that you can run `hledger --version` and see the curren
 (the one shown at the top of the [Install](install.md) page):
 ```
 $ hledger --version
-hledger 1.52.4 ...
+hledger 2.0 ...
 ```
 
-The examples in this book were tested with hledger 1, but most will be the same with hledger 2, currently in preview (see [Install](install.md)).
+The examples in this book were tested with hledger 1, and most will be the same with hledger 2 (see [Upgrading to hledger 2](upgrading.md)).
 If you're on Windows, the examples assume you are using powershell, not CMD.EXE.
 
 Press the right arrow key again (or click the right arrow button) to step to the next page.
