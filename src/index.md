@@ -27,7 +27,16 @@
   font-size:xx-large;
   text-align:center;
   margin:0 0 0.5em;
+  display:grid;
 }
+#tagline > span {
+  grid-area:1 / 1;
+  align-self:center;
+  opacity:0;
+  user-select:none;
+}
+#tagline.cycling > span { transition:opacity 1.5s ease-in-out; }
+#tagline > span.shown { opacity:1; user-select:auto; }
 .quote {
   padding: 0 10%;
   text-align:center;
@@ -83,9 +92,49 @@ table h2 { margin-top: 0.5em; }
 # hledger
 
 <div id="tagline" style="margin-bottom:1em;">
-Robust, friendly, fast,<br>plain text accounting.
+<span lang="en" class="shown">Robust, friendly, fast,<br>plain text accounting.</span>
+<span lang="de" aria-hidden="true">Robuste, freundliche, schnelle<br>Plain-Text-Buchhaltung.</span>
+<span lang="es" aria-hidden="true">Contabilidad en texto plano<br>robusta, amigable y rápida.</span>
+<span lang="fr" aria-hidden="true">Comptabilité en texte brut<br>robuste, conviviale et rapide.</span>
+<span lang="ga" aria-hidden="true">Cuntasaíocht ghnáththéacs<br>láidir, cairdiúil agus tapa.</span>
+<span lang="haw" aria-hidden="true">Paʻa, ʻoluʻolu, wikiwiki,<br>moʻokālā kikokikona maʻalahi.</span>
+<span lang="it" aria-hidden="true">Contabilità in testo semplice<br>robusta, amichevole e veloce.</span>
+<span lang="ja" aria-hidden="true">堅牢で、親しみやすく、高速な<br>プレーンテキスト会計。</span>
+<span lang="pt-BR" aria-hidden="true">Contabilidade em texto puro<br>robusta, amigável e rápida.</span>
+<span lang="ru" aria-hidden="true">Надёжный, удобный, быстрый<br>учёт в простом тексте.</span>
+<span lang="uk" aria-hidden="true">Надійний, зручний, швидкий<br>облік у простому тексті.</span>
+<span lang="zh-Hans" aria-hidden="true">稳健、友好、快速的<br>纯文本记账。</span>
 </div>
 </div>
+<script>
+// Calmly cycle the tagline: English, then one other language, then English again, and so on.
+// Not with reduced motion; without JS, only English shows.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const spans = Array.from(document.querySelectorAll('#tagline > span'));
+  const english = spans[0], others = spans.slice(1);
+  for (let i = others.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [others[i], others[j]] = [others[j], others[i]];
+  }
+  const englishMs = 12000, otherMs = 5000, fadeMs = 1500;
+  let current = english, next = 0;
+  function show(span, ms) {
+    current.classList.remove('shown');
+    setTimeout(() => {
+      span.classList.add('shown');
+      current = span;
+      setTimeout(advance, ms);
+    }, fadeMs);
+  }
+  function advance() {
+    english.parentElement.classList.add('cycling');
+    if (current !== english) show(english, englishMs);
+    else { show(others[next], otherMs); next = (next + 1) % others.length; }
+  }
+  setTimeout(advance, englishMs);
+})();
+</script>
 <div id="banner">
 <b>hledger 2 🌋☀️ is here!</b>
 &nbsp; <a href="relnotes.html">What's new</a>
