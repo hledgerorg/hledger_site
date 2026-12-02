@@ -4,6 +4,7 @@
 
 - [Home](index.md)
 - [Install](install.md)
+- [What's new in hledger 2](whatsnew.md)
 - [Upgrading to hledger 2](upgrading.md)
 - [Release notes](relnotes.md) -->
   - [Preview release notes](relnotes199.md)

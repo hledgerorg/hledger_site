@@ -137,7 +137,7 @@ table h2 { margin-top: 0.5em; }
 </script>
 <div id="banner">
 <b>hledger 2 🌋☀️ is here!</b>
-&nbsp; <a href="relnotes.html">What's new</a>
+&nbsp; <a href="whatsnew.html">What's new</a>
 &middot; <a href="install.html">Install</a>
 &middot; <a href="upgrading.html">Upgrading</a>
 <div id="numbers">

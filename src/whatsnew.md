@@ -1,0 +1,110 @@
+# What's new in hledger 2
+
+hledger 2.0 is hledger's biggest-ever update, released on 2026-12-01 after six preview releases during 2026.
+This release was developed with careful, measured AI assistance (why ? please see [hledger 2 and AI](#hledger-2-and-ai) below).
+
+Most hledger 1 users can switch to hledger 2 with no changes (see [Upgrading to hledger 2](upgrading.md)).
+Here are the highlights; for the full list of changes, see the [release notes](relnotes.md).
+
+## Running hledger
+
+- **Speed**: hledger 2 is [2-3x faster](PERFORMANCE.md) than hledger 1.52, and uses up to a third less memory.
+- **Twelve languages**: reports and the UIs can be shown in Brazilian Portuguese, Chinese, English, French,
+  German, Hawaiian, Irish, Italian, Japanese, Russian, Spanish and Ukrainian (see [Languages](/2.0/hledger.html#languages)).
+  Most translations are machine-made and await review by native speakers;
+  reviews and new languages are welcome (see [Translating hledger](TRANSLATING.md)).
+- **Custom commands**: you can define your own [command aliases](/2.0/hledger.html#command-aliases) and scripts in the config file.
+- **Help, repl and run**: [help](/2.0/hledger.html#help) is reorganised, and [repl](/2.0/hledger.html#repl) and [run](/2.0/hledger.html#run) are much more usable.
+
+## Investments
+
+- **Lot tracking**: hledger can track each purchase's cost basis, infer and validate lot movements,
+  and calculate capital gains/losses when you sell
+  (see [Lots and capital gains](/2.0/hledger.html#lots-and-capital-gains)).
+- **Multiple cost basis methods** are supported ([FIFO, LIFO, HIFO, AVERAGE..](/2.0/hledger.html#cost-basis-methods)),
+  configurable per account or across all accounts.
+- **Holdings**: the new [holdings](/2.0/hledger.html#holdings) report shows your investments' performance.
+
+## Charts
+
+Most reports can now be shown as [charts](charts.md), with `--chart`. Charting is built in, with nothing else to install.
+
+- **Viewable everywhere**: the same charts can be viewed in the terminal, as SVG, in HTML reports, and in hledger-web.
+- **Charts follow the report**: they adapt to your options and data, showing subperiods, stacked bars,
+  totals and averages, with accounts coloured by type.
+- **Layout options**: `--chart=grouped` puts bars side by side; `net` shows the net totals;
+  a fixed scale makes separate charts comparable.
+- **Holdings and activity charts**: `holdings` charts each holding's value and gain or loss (or their history, by period),
+  and `activity` charts transactions per week.
+
+## Reporting
+
+- **Simpler viewing**: [`--view`](/2.0/hledger.html#output-destination) opens a report or chart in an appropriate viewer,
+  eg a browser or spreadsheet.
+- **Find anywhere**: [`::TEXT`](/2.0/hledger.html#find-query) is an easy way to match on any field.
+- **Filter by totals**: [`change:` and `balance:`](/2.0/hledger.html#balance-and-change-queries) select report rows by their change or balance,
+  eg `hledger bal expenses change:'>100'`.
+- **Transactions overview**: the new [transactions](/2.0/hledger.html#transactions) (tx) command prints transactions as one line each.
+
+## Getting data in
+
+- **Quick setup**: the new [init](/2.0/hledger.html#init) command creates starter files for a new hledger setup.
+- **Simpler importing**: the new [get](/2.0/hledger.html#get) command fetches new transactions and market prices,
+  and with a conventional `data/`, `rules/`, `prices/` layout, `hledger import` needs no arguments
+  (see [Finding the data](/2.0/hledger.html#finding-the-data)).
+- **More powerful CSV rules**: [merge](/2.0/hledger.html#merge) combines several CSV records into one transaction,
+  [functions](/2.0/hledger.html#functions) transform field values,
+  [`ifs`](/2.0/hledger.html#ifs) tables are easier to write, and amounts can be expressions.
+  CSV or rules files can be included in a journal.
+
+## Journal format
+
+- **Assert rules**: [assert](/2.0/hledger.html#assert-directive) directives declare rules, written as queries,
+  which hledger checks like balance assertions, eg `assert none daily  type:A balance:<0` (no asset account ever goes negative).
+- **Amount expressions**: a posting amount can be an [arithmetic expression](/2.0/hledger.html#amount-expressions), like `($50.20 + $16.54) * 1.05`.
+- **Commodity aliases**: [commodity aliases](/2.0/hledger.html#commodity-aliases) help unify a commodity's symbols/units.
+- **Account aliases**: an [`alias:` tag](/2.0/hledger.html#account-aliases) on an account declaration gives it a shorter alternate name.
+
+## hledger-ui and hledger-web
+
+- **hledger-ui** updates automatically when your files change, shows lot details, and checks assert rules.
+- **hledger-web** has had an extensive overhaul. It now provides all the main hledger reports, with charts,
+  report options, paging, fast keyboard navigation, a dark mode, and security hardening.
+
+## hledger 2 and AI
+
+hledger 2 is the first hledger developed with AI assistance. In brief:
+
+- hledger, hledger-ui and hledger-web do not use AI at runtime.
+
+- hledger developers use AI tools carefully (Level 5-6 on [this scale](https://www.visidata.org/blog/2026/ai/#self-assessed-ai-level-for-contributions)):
+  a human directs, reviews and is responsible for every change, and each commit discloses the model and approximate tokens used.
+  We don't use OpenAI, and don't accept AI-generated code in first-time contributions.
+
+- We track and report our [AI usage](https://github.com/hledgerorg/hledger/tree/main/doc/ai).
+
+- Why: AI assistance made it possible to deliver robust lot and capital gains tracking,
+  a complex feature that was long needed but too big for a part-time community project.
+  It also allowed us to make hledger more secure, more correct, better tested, better documented, and much faster.
+
+- Also: an efficient, reliable tool, built once with AI's help, can save much repeated AI computation
+  by people who would otherwise ask an AI to do accounting calculations.
+  I conjecture that moving AI computation upstream can produce a
+  [net reduction](https://github.com/hledgerorg/hledger/tree/main/doc/ai#offset-scenarios) in overall AI usage.
+
+- hledger's use of AI as a dev tool is an experiment that we can stop at any time;
+  we do not depend on AI to keep moving forward.
+
+Our [AI policy](AI.md) gives more reasoning, rules, and evolving thoughts on the many open questions
+(copyright, social and environmental costs, experience reports, discussions pro and con).
+
+If you prefer to avoid hledger 2, hledger 1 is still a great tool,
+and has had no AI-assisted development up to 1.52.1.
+(hledger-web 1.52.2+ contains a few small but necessary security fixes backported from hledger 2.)
+
+## Next steps
+
+- [Install](install.md) hledger 2
+- [Upgrading to hledger 2](upgrading.md): checking your data and setup, and what might need changing
+- [Release notes](relnotes.md): every change since hledger 1.52
+- [Preview release notes](relnotes199.md): the 1.99.x previews, and 2.0's changes since the last of them
