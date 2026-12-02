@@ -31,6 +31,9 @@ or use a download tool like [eget](https://github.com/zyedidia/eget?tab=readme-o
 Homebrew (Mac, Linux including 64-bit ARM) <!-- chenrui ? --> \
 [![Homebrew](https://repology.org/badge/version-for-repo/homebrew/hledger.svg)](https://formulae.brew.sh/formula/hledger) `brew install hledger`
 
+MacPorts (Mac) \
+[![MacPorts](https://repology.org/badge/version-for-repo/macports/hledger.svg)](https://ports.macports.org/port/hledger/) `sudo port install hledger`
+
 Windows \
 [![Scoop](https://repology.org/badge/version-for-repo/scoop/hledger.svg)](https://scoop.sh/#/apps?q=hledger) `scoop install hledger` \
 [![Winget](https://img.shields.io/badge/Winget_package-1.52.4-e05d44.svg)](https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/hledgerorg/hledger) `winget install -e --id simonmichael.hledger` \
@@ -45,6 +48,9 @@ hledger-ui and hledger-web aren't available via winget yet.
 
 Docker (Linux, Mac, Windows) <!-- adept --> ([more](https://hub.docker.com/search?q=hledger&type=image&sort=updated_at&order=desc)) \
 [![Docker](https://img.shields.io/badge/Docker_image-1.52.4-e05d44.svg)](https://hub.docker.com/r/dastapov/hledger) `docker pull dastapov/hledger`
+
+Termux (Android) \
+[![Termux](https://repology.org/badge/version-for-repo/termux/hledger.svg)](https://github.com/termux/termux-packages/tree/master/packages/hledger) `pkg install hledger hledger-ui`
 
 BSD \
 [![freebsd ports](https://repology.org/badge/version-for-repo/freebsd/hledger.svg)](https://www.freshports.org/search.php?query=hledger) `pkg install hs-hledger hs-hledger-ui hs-hledger-web` \
@@ -75,15 +81,15 @@ Arch \
 
 Debian <!-- Clint --> ([more](https://packages.debian.org/search?searchon=names&keywords=hledger)): \
 [![Debian unstable](https://repology.org/badge/version-for-repo/debian_unstable/hledger.svg)](https://packages.debian.org/unstable/hledger) `apt install hledger hledger-ui hledger-web`\
-[![Debian testing](https://img.shields.io/badge/Debian_testing_package-1.52.1-e05d44.svg)](https://packages.debian.org/testing/hledger)\
-[![Debian stable](https://img.shields.io/badge/Debian_stable_package-1.32.3-e05d44.svg)](https://packages.debian.org/stable/hledger)\
-[![Debian oldstable](https://img.shields.io/badge/Debian_oldstable_package-1.25-e05d44.svg)](https://packages.debian.org/oldstable/hledger)
+[![Debian 14 (testing)](https://repology.org/badge/version-for-repo/debian_14/hledger.svg)](https://packages.debian.org/forky/hledger)\
+[![Debian 13 (stable)](https://repology.org/badge/version-for-repo/debian_13/hledger.svg)](https://packages.debian.org/trixie/hledger)\
+[![Debian 12 (oldstable)](https://repology.org/badge/version-for-repo/debian_12/hledger.svg)](https://packages.debian.org/bookworm/hledger)
 
 Fedora ([more](https://src.fedoraproject.org/rpms/hledger)) \
-![Fedora_45](https://img.shields.io/badge/Fedora_45_package-1.43.2-e05d44.svg) `dnf install hledger`\
-![Fedora_44](https://img.shields.io/badge/Fedora_44_package-1.43.2-e05d44.svg)\
-![Fedora_43](https://img.shields.io/badge/Fedora_43_package-1.40-e05d44.svg)\
-![Fedora_42](https://img.shields.io/badge/Fedora_42_package-1.32.3-e05d44.svg)
+![Fedora_45](https://repology.org/badge/version-for-repo/fedora_45/hledger.svg) `dnf install hledger`\
+![Fedora_44](https://repology.org/badge/version-for-repo/fedora_44/hledger.svg)\
+![Fedora_43](https://repology.org/badge/version-for-repo/fedora_43/hledger.svg)\
+![Fedora_42](https://repology.org/badge/version-for-repo/fedora_42/hledger.svg)
 <!-- ![Fedora_41](https://img.shields.io/badge/Fedora_41_package-1.32.3-e05d44.svg) -->
 <!-- ![Fedora_40](https://img.shields.io/badge/Fedora_40_package-1.30.1-e05d44.svg) -->
 <!-- ![Fedora_39](https://img.shields.io/badge/Fedora_39_package-1.30.1-e05d44.svg)\ -->
@@ -91,6 +97,12 @@ Fedora ([more](https://src.fedoraproject.org/rpms/hledger)) \
 
 Gentoo <!-- ezzie --> \
 [![Gentoo](https://img.shields.io/badge/Gentoo_package-1.52.1-e05d44.svg)](https://gentoo.zugaina.org/Search?search=hledger) `eselect repository enable haskell && emerge hledger hledger-ui hledger-web`
+
+Guix \
+[![GNU Guix](https://repology.org/badge/version-for-repo/gnuguix/hledger.svg)](https://packages.guix.gnu.org/packages/hledger/) `guix install hledger hledger-web`
+
+openSUSE \
+[![openSUSE Tumbleweed](https://repology.org/badge/version-for-repo/opensuse_tumbleweed/hledger.svg)](https://build.opensuse.org/package/show/openSUSE:Factory/hledger) `zypper install hledger hledger-ui`
 
 Raspberry Pi \
 There are no official Linux ARM binaries, but on a 64-bit Pi you can install hledger with Homebrew (above).
@@ -104,7 +116,8 @@ There are also some old unaudited binaries: <!-- nobodyinperson --> \
 [hledger-armhf32-debian.gz](https://github.com/hledgerorg/hledger/releases/tag/1.18)
 
 Ubuntu ([more](https://packages.ubuntu.com/search?suite=all&searchon=names&keywords=hledger)) \
-[![ubuntu_26_04](https://repology.org/badge/version-for-repo/ubuntu_26_04/hledger.svg)](https://packages.ubuntu.com/resolute/hledger) `apt install hledger hledger-ui hledger-web`\
+[![ubuntu_26_10](https://repology.org/badge/version-for-repo/ubuntu_26_10/hledger.svg)](https://packages.ubuntu.com/stonking/hledger) `apt install hledger hledger-ui hledger-web`\
+[![ubuntu_26_04](https://repology.org/badge/version-for-repo/ubuntu_26_04/hledger.svg)](https://packages.ubuntu.com/resolute/hledger)\
 [![ubuntu_25_10](https://repology.org/badge/version-for-repo/ubuntu_25_10/hledger.svg)](https://packages.ubuntu.com/questing/hledger) \
 [![ubuntu_25_04](https://repology.org/badge/version-for-repo/ubuntu_25_04/hledger.svg)](https://packages.ubuntu.com/plucky/hledger) \
 [![ubuntu_24_04](https://repology.org/badge/version-for-repo/ubuntu_24_04/hledger.svg)](https://packages.ubuntu.com/noble/hledger)
