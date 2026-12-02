@@ -52,7 +52,7 @@ $ hledger-web -f examples/bcexample.journal
 
 ![hledger-web's monthly income statement page, with its chart](images/charts-hledger-web.png)
 
-For more, see [Charts](https://hledger.org/dev/hledger.html#charts) in the (dev) manual.
+For more, see [Charts](https://hledger.org/hledger.html#charts) in the manual.
 
 ## Charting tools built for hledger
 
@@ -146,7 +146,7 @@ can visualise large quantities of metadata using [ROOT](https://root.cern).
 
 You can export to Beancount format and then use [Fava](https://fava.pythonanywhere.com), a web UI with many charts.
 See [Beancount output](https://hledger.org/hledger.html#beancount-output)
-or (improved) [Beancount output in 2.x](https://hledger.org/dev/hledger.html#beancount-output).
+or (improved) [Beancount output in hledger 2](https://hledger.org/hledger.html#beancount-output).
 
 ### Ledger chart tools
 

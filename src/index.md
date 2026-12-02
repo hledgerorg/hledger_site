@@ -239,14 +239,14 @@ Save this transaction to the journal ? [y]:
 The get and import commands, with a little configuration, simplify importing from financial institutions.
 
 ```
-$ hledger import --get   # hledger 1.99.3
+$ hledger import --get   # hledger 2
 no /Users/simon/data/getdata script, skipping data fetch
 no /Users/simon/prices/getprices script, skipping prices fetch
 hledger: Error: please specify one or more data files to import from,
 or add .rules files in a rules/ directory next to the journal.
 ```
 ```
-$ hledger import --get   # hledger 1.99.3
+$ hledger import --get   # hledger 2
 cd /Users/simon/finance/2026/data && getdata
 getprices USD EUR 2026-01-01 2026-08-09 >/Users/simon/finance/2026/prices/EUR.prices
 ..

@@ -28,7 +28,7 @@ left for months it will mean spending a lot of time hunting for discrepancies.
    $ hledger aregister assets:checking -e 2026-02-01
    ```
    Or use hledger-ui, which shows a live-updating register while you edit the journal
-   (in versions before 1.99.5, use the `--watch` flag):
+   (in hledger 1, use the `--watch` flag):
    ```cli
    $ hledger-ui --register assets:checking
    ```

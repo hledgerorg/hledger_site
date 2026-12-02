@@ -568,7 +568,7 @@ Related discussion:
 
 ### Can I use arithmetic expressions in journal entries ?
 
-Yes, in hledger 1.99.6+: [Amount expressions](/dev/hledger.md#amount-expressions)
+Yes, in hledger 2: [Amount expressions](https://hledger.org/hledger.html#amount-expressions)
 
 ### How could I record call/put stock options ?
 
@@ -675,7 +675,7 @@ hledger aregister cash cash 'amt:<0'
 
 ### How do I show the full entries for an account's deposits/withdrawals ?
 
-Since hledger 1.43, you can use [any:](https://hledger.org/dev/hledger.html#any-query):
+Since hledger 1.43, you can use [any:](https://hledger.org/hledger.html#any-query):
 ```cli
 hledger print any:'cash amt:>0'
 ```
@@ -799,7 +799,7 @@ This is superseded by...
 
 ### Is there a config file ?
 
-Yes, since hledger-1.40. See [Config files](https://hledger.org/dev/hledger.html#config-files).
+Yes, since hledger-1.40. See [Config files](https://hledger.org/hledger.html#config-files).
 
 ### How can I automatically use a journal file in the current directory ?
 
