@@ -1,10 +1,9 @@
 # Install
 
-The current hledger release is **2.0**. <!-- for setup command: "current hledger release" -->
-See **[What's new in hledger 2](whatsnew.md)**, or the full **[release notes](relnotes.md)**.
+The current hledger release is **2.0**; <!-- comment needed for the setup command: "current hledger release" -->
+see [What's new in hledger 2](whatsnew.md), or the full [release notes](relnotes.md).
 It is highly compatible with hledger 1; see [Upgrading to hledger 2](upgrading.md).
-
-You can install hledger by any of these methods:
+You can install it by any of these methods:
 
 - Install [official binaries](#official-binaries) from Github (quick)
 - Install [packaged binaries](#packaged-binaries) (quick; not always up to date)
