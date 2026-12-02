@@ -36,7 +36,7 @@ MacPorts (Mac) \
 
 Windows \
 [![Scoop](https://repology.org/badge/version-for-repo/scoop/hledger.svg)](https://scoop.sh/#/apps?q=hledger) `scoop install hledger` \
-[![Winget](https://img.shields.io/badge/Winget_package-1.52.4-e05d44.svg)](https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/hledgerorg/hledger) `winget install -e --id simonmichael.hledger` \
+[![Winget](https://img.shields.io/badge/Winget_package-2.0-brightgreen.svg)](https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/hledgerorg/hledger) `winget install -e --id simonmichael.hledger` \
 [![Chocolatey](https://repology.org/badge/version-for-repo/chocolatey/hledger.svg)](https://community.chocolatey.org/packages/hledger) `choco install hledger -y`
 <!--
 https://learn.microsoft.com/en-us/windows/package-manager/winget/#use-winget
@@ -96,7 +96,7 @@ Fedora ([more](https://src.fedoraproject.org/rpms/hledger)) \
 <!-- ![Fedora_38](https://img.shields.io/badge/Fedora_38_package-1.27.1-e05d44.svg)\ -->
 
 Gentoo <!-- ezzie --> \
-[![Gentoo](https://img.shields.io/badge/Gentoo_package-1.52.1-e05d44.svg)](https://gentoo.zugaina.org/Search?search=hledger) `eselect repository enable haskell && emerge hledger hledger-ui hledger-web`
+[![Gentoo](https://img.shields.io/badge/Gentoo_package-1.52.4-e05d44.svg)](https://gentoo.zugaina.org/Search?search=hledger) `eselect repository enable haskell && emerge hledger hledger-ui hledger-web`
 
 Guix \
 [![GNU Guix](https://repology.org/badge/version-for-repo/gnuguix/hledger.svg)](https://packages.guix.gnu.org/packages/hledger/) `guix install hledger hledger-web`
