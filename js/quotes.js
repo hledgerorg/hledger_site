@@ -959,4 +959,14 @@ It looks unassuming at first, but once you dig into it, it turns out to be incre
 You can use it to track things it wasn’t even originally designed for.
 --Marcus Jaschen
 
+It works like a charm and is much faster than previous versions.
+--Christian Andersen
+
+Hledger is an amazing open source accounting tool.
+--Arber X
+
+hledger is a fantastic double-entry bookkeeping CLI tool
+--Adam Wiggins
+
+
 `; const quotes = quotesmd.trim().split('\n\n').map(q => q.replace(/^\*|\*$/g, '').trim());
