@@ -2,9 +2,9 @@
 
 The current stable hledger release is **2.0**. <!-- for setup command: "current hledger release" -->
 
-hledger 1 (1.52.x) is receiving only essential fixes; hledger 2 is strictly better, and highly compatible.
-See the full **[release notes](relnotes.md)** for all releases.
-If you are moving from hledger 1, see [Upgrading to hledger 2](upgrading.md).
+hledger 1 (1.52.x) is stable and receiving only essential fixes;
+hledger 2 is strictly better, highly compatible (see [Upgrading to hledger 2]](upgrading.md)), and uses careful AI-assisted development.
+See the full **[release notes](relnotes.md)** for more details.
 
 You can install hledger by any of these methods:
 
