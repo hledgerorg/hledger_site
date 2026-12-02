@@ -54,7 +54,7 @@ Termux (Android) \
 
 BSD \
 [![freebsd ports](https://repology.org/badge/version-for-repo/freebsd/hledger.svg)](https://www.freshports.org/search.php?query=hledger) `pkg install hs-hledger hs-hledger-ui hs-hledger-web` \
-![openbsd ports](https://repology.org/badge/version-for-repo/openbsd/hledger.svg) `pkg_add hledger`
+[![openbsd ports](https://repology.org/badge/version-for-repo/openbsd/hledger.svg)](https://openports.pl/path/productivity/hledger) `pkg_add hledger`
 
 Nix (Linux, Mac) <!-- maralorn, chvp --> 
 ([Troubleshooting](https://hledger.org/hledger.html#troubleshooting),
@@ -86,10 +86,10 @@ Debian <!-- Clint --> ([more](https://packages.debian.org/search?searchon=names&
 [![Debian 12 (oldstable)](https://repology.org/badge/version-for-repo/debian_12/hledger.svg)](https://packages.debian.org/bookworm/hledger)
 
 Fedora ([more](https://src.fedoraproject.org/rpms/hledger)) \
-![Fedora_45](https://repology.org/badge/version-for-repo/fedora_45/hledger.svg) `dnf install hledger`\
-![Fedora_44](https://repology.org/badge/version-for-repo/fedora_44/hledger.svg)\
-![Fedora_43](https://repology.org/badge/version-for-repo/fedora_43/hledger.svg)\
-![Fedora_42](https://repology.org/badge/version-for-repo/fedora_42/hledger.svg)
+[![Fedora_45](https://repology.org/badge/version-for-repo/fedora_45/hledger.svg)](https://packages.fedoraproject.org/pkgs/hledger/hledger/fedora-45.html) `dnf install hledger`\
+[![Fedora_44](https://repology.org/badge/version-for-repo/fedora_44/hledger.svg)](https://packages.fedoraproject.org/pkgs/hledger/hledger/fedora-44.html)\
+[![Fedora_43](https://repology.org/badge/version-for-repo/fedora_43/hledger.svg)](https://packages.fedoraproject.org/pkgs/hledger/hledger/fedora-43.html)\
+[![Fedora_42](https://repology.org/badge/version-for-repo/fedora_42/hledger.svg)](https://packages.fedoraproject.org/pkgs/hledger/hledger/fedora-42.html)
 <!-- ![Fedora_41](https://img.shields.io/badge/Fedora_41_package-1.32.3-e05d44.svg) -->
 <!-- ![Fedora_40](https://img.shields.io/badge/Fedora_40_package-1.30.1-e05d44.svg) -->
 <!-- ![Fedora_39](https://img.shields.io/badge/Fedora_39_package-1.30.1-e05d44.svg)\ -->
@@ -109,9 +109,9 @@ There are no official Linux ARM binaries, but on a 64-bit Pi you can install hle
 Otherwise use a package above if one is available for your OS,
 or [build from source](#build-from-source).
 There are also some old unaudited binaries: <!-- nobodyinperson --> \
-![Raspberry Pi 32-bit release binaries](https://img.shields.io/badge/Raspberry_Pi_32bit_release_binaries-1.22.1-e05d44.svg)
+[![Raspberry Pi 32-bit release binaries](https://img.shields.io/badge/Raspberry_Pi_32bit_release_binaries-1.22.1-e05d44.svg)](https://github.com/hledgerorg/hledger/releases/tag/1.22.1)
 [hledger-linux-static-arm32v7.zip](https://github.com/hledgerorg/hledger/releases/tag/1.22.1) \
-![Raspberry Pi contributed binaries](https://img.shields.io/badge/Raspberry_Pi_contributed_binaries-1.18.1-e05d44.svg)
+[![Raspberry Pi contributed binaries](https://img.shields.io/badge/Raspberry_Pi_contributed_binaries-1.18.1-e05d44.svg)](https://github.com/hledgerorg/hledger/releases/tag/1.18.1)
 [hledger-aarch64-manjaro.gz](https://github.com/hledgerorg/hledger/releases/tag/1.18.1) ,
 [hledger-armhf32-debian.gz](https://github.com/hledgerorg/hledger/releases/tag/1.18)
 
