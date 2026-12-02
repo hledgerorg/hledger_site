@@ -8,7 +8,7 @@ Here are the highlights; for the full list of changes, see the [release notes](r
 
 ## Running hledger
 
-- **Speed**: hledger 2 is [2-3x faster](PERFORMANCE.md) than hledger 1.52, and uses up to a third less memory.
+- **Speed**: hledger 2 is [2-3x faster](PERFORMANCE.md) than hledger 1, and uses up to a third less memory.
 - **Twelve languages**: reports and the UIs can be shown in Brazilian Portuguese, Chinese, English, French,
   German, Hawaiian, Irish, Italian, Japanese, Russian, Spanish and Ukrainian (see [Languages](/2.0/hledger.html#languages)).
   Reviews and new languages are [welcome](TRANSLATING.md).
