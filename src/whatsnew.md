@@ -116,7 +116,10 @@ and to allow entries to be written with fewer explicit annotations.
 
 ## hledger 2 and AI
 
-hledger 2 is the first hledger developed with AI assistance. In brief:
+<!-- keep synced with AI.md -->
+
+Since 2026, in hledger 2.x, we are exploring ethical and effective use of AI to assist hledger development.
+In brief:
 
 - hledger, hledger-ui and hledger-web do not use AI at runtime.
 - hledger developers use AI tools carefully (Level 5-6 on [this scale](https://www.visidata.org/blog/2026/ai/#self-assessed-ai-level-for-contributions)):
