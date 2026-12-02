@@ -41,6 +41,40 @@ code::first-line {
   font-weight:bold;
 }
 table h2 { margin-top: 0.5em; }
+#banner {
+  --gold: #b8860b;
+  --gold-light: #f2c94c;
+  --warm-bg: #fff7e0;
+  text-align:center;
+  font-size:larger;
+  margin:0 auto 1em;
+  padding:0.4em 1em;
+  max-width:36em;
+  border:4px solid transparent;
+  border-radius:12px;
+  background:
+    linear-gradient(var(--warm-bg), var(--warm-bg)) padding-box,
+    linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-light), var(--gold)) border-box;
+}
+.coal #banner, .navy #banner, .ayu #banner { --gold: #f2c94c; --gold-light: #8a6508; --warm-bg: #2e2614; }
+#numbers {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:0.3em 1.5em;
+  margin-top:0.5em;
+  font-size:smaller;
+}
+#numbers div { line-height:1.2; }
+#numbers b {
+  display:block;
+  font-family:Gabarito, sans-serif;
+  font-weight:normal;
+  font-size:xx-large;
+  font-variant-numeric:tabular-nums;
+  color:var(--gold);
+}
+#numbers a { color:inherit; }
 </style>
 
 <img id="coins" class="responsive-image" src="images/coins2-248.png" alt="hledger logo" />
@@ -52,6 +86,35 @@ table h2 { margin-top: 0.5em; }
 Robust, friendly, fast,<br>plain text accounting.
 </div>
 </div>
+<div id="banner">
+<b>hledger 2 🌋☀️ is here!</b>
+&nbsp; <a href="relnotes.html">What's new</a>
+&middot; <a href="install.html">Install</a>
+&middot; <a href="upgrading.html">Upgrading</a>
+<div id="numbers">
+<div><b>2-3x</b>faster than hledger 1</div>
+<div><b>12</b>languages</div>
+<div><b>204</b><a href="CREDITS.html">contributors</a></div>
+<div><b>17k</b>commits</div>
+<div><b>20</b>years of development</div>
+</div>
+</div>
+<script>
+// Count the banner's numbers up from 0 once, unless reduced motion is preferred.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = Array.from(document.querySelectorAll('#numbers b'));
+  const finals = els.map(b => b.textContent);
+  els.forEach(b => { b.parentElement.style.minWidth = b.parentElement.offsetWidth + 'px'; });
+  const duration = 1200, start = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - t, 3);
+    els.forEach((b, i) => { b.textContent = finals[i].replace(/\d+/g, n => Math.round(n * eased)); });
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
 <div style="display:flex; justify-content:center; align-items:flex-start; flex-wrap:wrap; margin-top:1em;">
 <a  href="/images/cli-green-bs-reg.png" class="highslide" onclick="return hs.expand(this, { captionText:'The hledger command line interface.' })"
 ><img src="images/cli-green-bs-reg.png" width="200"                                                 alt="The hledger command line interface."></a>
