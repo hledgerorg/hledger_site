@@ -117,7 +117,7 @@ table h2 { margin-top: 0.5em; }
     const j = Math.floor(Math.random() * (i + 1));
     [others[i], others[j]] = [others[j], others[i]];
   }
-  const englishMs = 12000, otherMs = 5000, fadeMs = 1500;
+  const englishMs = 10000, otherMs = 10000, fadeMs = 1500;
   let current = english, next = 0;
   function show(span, ms) {
     current.classList.remove('shown');
