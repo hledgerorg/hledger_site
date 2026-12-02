@@ -11,16 +11,19 @@ Here are the highlights; for the full list of changes, see the [release notes](r
 - **Speed**: hledger 2 is [2-3x faster](PERFORMANCE.md) than hledger 1.52, and uses up to a third less memory.
 - **Twelve languages**: reports and the UIs can be shown in Brazilian Portuguese, Chinese, English, French,
   German, Hawaiian, Irish, Italian, Japanese, Russian, Spanish and Ukrainian (see [Languages](/2.0/hledger.html#languages)).
-  Most translations are machine-made and await review by native speakers;
-  reviews and new languages are welcome (see [Translating hledger](TRANSLATING.md)).
+  Reviews and new languages are [welcome](TRANSLATING.md).
 - **Custom commands**: you can define your own [command aliases](/2.0/hledger.html#command-aliases) and scripts in the config file.
 - **Help, repl and run**: [help](/2.0/hledger.html#help) is reorganised, and [repl](/2.0/hledger.html#repl) and [run](/2.0/hledger.html#run) are much more usable.
+- **Clearer errors**: more error messages show a position and an excerpt, in the standard layout which editor add-ons recognise.
+  The Emacs add-ons [flycheck-hledger](https://github.com/DamienCassou/flycheck-hledger)
+  and [flymake-hledger](https://github.com/DamienCassou/flymake-hledger) are updated for hledger 2.
 
 ## Investments
 
 - **Lot tracking**: hledger can track each purchase's cost basis, infer and validate lot movements,
-  and calculate capital gains/losses when you sell
-  (see [Lots and capital gains](/2.0/hledger.html#lots-and-capital-gains)).
+  and calculate capital gains/losses when you sell, including transfers between accounts and short positions.
+  See [Start tracking lots](start-tracking-lots.md) for an introduction,
+  and [Lots and capital gains](/2.0/hledger.html#lots-and-capital-gains) for the details.
 - **Multiple cost basis methods** are supported ([FIFO, LIFO, HIFO, AVERAGE..](/2.0/hledger.html#cost-basis-methods)),
   configurable per account or across all accounts.
 - **Holdings**: the new [holdings](/2.0/hledger.html#holdings) report shows your investments' performance.
@@ -56,6 +59,18 @@ Most reports can now be shown as [charts](charts.md), with `--chart`. Charting i
   [functions](/2.0/hledger.html#functions) transform field values,
   [`ifs`](/2.0/hledger.html#ifs) tables are easier to write, and amounts can be expressions.
   CSV or rules files can be included in a journal.
+- **Easier CSV rules troubleshooting**: errors show the CSV record, hledger field values, and the rules that set them;
+  [`--debug=2`](/2.0/hledger.html#debug-output) shows which if rules matched each record.
+- **Safer writes**: `add`, `import`, and hledger-web's add, edit and upload
+  refuse to save a change that would make the journal unreadable.
+
+## Exporting
+
+- **Tidier, lossless print**: `print` aligns amounts at their decimal marks ([`--layout`](/2.0/hledger.html#print-layout) adjusts this),
+  and [`print --export`](/2.0/hledger.html#print-export-mode) reproduces the whole journal, with its directives and comments,
+  so you can reformat or bulk-rewrite a journal (included files are inlined).
+- **Ledger and Beancount**: the new [ledger](/2.0/hledger.html#ledger-output) output format uses Ledger's lot syntax,
+  and [beancount](/2.0/hledger.html#beancount-output) output is much improved, generating the directives Beancount needs.
 
 ## Journal format
 
@@ -70,6 +85,13 @@ Most reports can now be shown as [charts](charts.md), with `--chart`. Charting i
 - **hledger-ui** updates automatically when your files change, shows lot details, and checks assert rules.
 - **hledger-web** has had an extensive overhaul. It now provides all the main hledger reports, with charts,
   report options, paging, fast keyboard navigation, a dark mode, and security hardening.
+
+## Docs and examples
+
+- **The manual** is [reorganised](/2.0/hledger.html) and easier to navigate,
+  with more getting-started information at the start, and new/rewritten sections.
+- **New examples** include file layouts, lot tracking, and CSV rules for PayPal, Kraken and SimpleFIN
+  (see [examples/](https://github.com/hledgerorg/hledger/tree/main/examples)).
 
 ## hledger 2 and AI
 
