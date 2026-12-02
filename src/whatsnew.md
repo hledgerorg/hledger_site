@@ -9,24 +9,15 @@ Here are the highlights; for the full list of changes, see the [release notes](r
 ## Running hledger
 
 - **Speed**: hledger 2 is [2-3x faster](PERFORMANCE.md) than hledger 1, and uses up to a third less memory.
-- **Twelve languages**: reports and the UIs can be shown in Brazilian Portuguese, Chinese, English, French,
-  German, Hawaiian, Irish, Italian, Japanese, Russian, Spanish and Ukrainian (see [Languages](/2.0/hledger.html#languages)).
-  Reviews and new languages are [welcome](TRANSLATING.md).
-- **Custom commands**: you can define your own [command aliases](/2.0/hledger.html#command-aliases) and scripts in the config file.
-- **Help, repl and run**: [help](/2.0/hledger.html#help) is reorganised, and [repl](/2.0/hledger.html#repl) and [run](/2.0/hledger.html#run) are much more usable.
+- **Robust repl and run**: [repl](/2.0/hledger.html#repl) (fast interactive reports) and
+  [run](/2.0/hledger.html#run) (fast scripted reports from a file or the command line) are much more usable.
+  For example, both handle errors gracefully, and repl reloads changed files automatically.
+- **Better help**: the built-in [help](/2.0/hledger.html#help) is reorganised and more complete.
+- **Quick setup**: the [setup](/2.0/hledger.html#setup) command detects more problems, and
+  the new [init](/2.0/hledger.html#init) command creates journal files to get you started.
 - **Clearer errors**: more error messages show a position and an excerpt, in the standard layout which editor add-ons recognise.
   The Emacs add-ons [flycheck-hledger](https://github.com/DamienCassou/flycheck-hledger)
   and [flymake-hledger](https://github.com/DamienCassou/flymake-hledger) are updated for hledger 2.
-
-## Investments
-
-- **Lot tracking**: hledger can track each purchase's cost basis, infer and validate lot movements,
-  and calculate capital gains/losses when you sell, including transfers between accounts and short positions.
-  See [Start tracking lots](start-tracking-lots.md) for an introduction,
-  and [Lots and capital gains](/2.0/hledger.html#lots-and-capital-gains) for the details.
-- **Multiple cost basis methods** are supported ([FIFO, LIFO, HIFO, AVERAGE..](/2.0/hledger.html#cost-basis-methods)),
-  configurable per account or across all accounts.
-- **Holdings**: the new [holdings](/2.0/hledger.html#holdings) report shows your investments' performance.
 
 ## Charts
 
@@ -49,10 +40,19 @@ Most reports can now be shown as [charts](charts.md), with `--chart`. Charting i
   eg `hledger bal expenses change:'>100'`.
 - **Transactions overview**: the new [transactions](/2.0/hledger.html#transactions) (tx) command prints transactions as one line each.
 
+## Custom commands
+
+- **Command aliases**: you can define your own [command aliases](/2.0/hledger.html#command-aliases) and scripts in the config file -
+  a convenient, portable way to save your favourite hledger commands and reports.
+
+## Translations
+
+- **Twelve languages**: the UIs and reports can now be viewed in Brazilian Portuguese, Chinese, English, French,
+  German, Hawaiian, Irish, Italian, Japanese, Russian, Spanish and Ukrainian (see [Languages](/2.0/hledger.html#languages)).
+  Reviews and new languages are [welcome](TRANSLATING.md).
+
 ## Getting data in
 
-- **Quick setup**: the [setup](/2.0/hledger.html#setup) command detects more problems, and
-  the new [init](/2.0/hledger.html#init) command creates journal files to get you started.
 - **Simpler importing**: the new [get](/2.0/hledger.html#get) command fetches new transactions and market prices,
   and with a conventional `data/`, `rules/`, `prices/` layout, `hledger import` needs no arguments
   (see [Finding the data](/2.0/hledger.html#finding-the-data)).
@@ -64,6 +64,26 @@ Most reports can now be shown as [charts](charts.md), with `--chart`. Charting i
   [`--debug=2`](/2.0/hledger.html#debug-output) shows which if rules matched each record.
 - **Safer writes**: `add`, `import`, and hledger-web's add, edit and upload
   refuse to save a change that would make the journal unreadable.
+
+## Investments
+
+Lot and capital gains tracking is hledger 2's biggest and most advanced new feature.
+It lets you calculate and understand the capital gains or losses you may need to report to tax authorities,
+accurately and privately, without sharing sensitive financial details with third parties.
+The design owes much to the lot tracking of John Wiegley's Ledger and Martin Blais's Beancount.
+It combines and extends their ideas, aiming to be more complete and robust,
+and to allow entries to be written with fewer explicit annotations.
+(Related: these comparative [PTA lot tracking tests](https://joyful.com/PTA+lot+tracking+tests).)
+
+- **Lot tracking**: hledger can track each purchase's cost basis, infer and validate lot movements,
+  including transfers between accounts and short positions, and calculate or check gains/losses when you sell.
+  See [Start tracking lots](start-tracking-lots.md) for an introduction,
+  and [Lots and capital gains](/2.0/hledger.html#lots-and-capital-gains) for the details.
+- **Multiple cost basis methods**: [FIFO, LIFO, HIFO, AVERAGE..](/2.0/hledger.html#cost-basis-methods),
+  applied per account or across all accounts. These can be combined, or applied to different time periods,
+  eg to handle the US's 2025 switch from all-accounts to per-account lot tracking for cryptocurrency (see IRS Rev. Proc. 2024-28).
+  To my knowledge, hledger is currently the only tool that can do this privately and offline.
+- **Holdings**: the new [holdings](/2.0/hledger.html#holdings) report shows your investments' performance.
 
 ## Exporting
 
