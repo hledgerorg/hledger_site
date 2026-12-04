@@ -35,7 +35,7 @@ accounting and a simple, editable file format. hledger is inspired by
 and largely compatible with ledger(1), and largely interconvertible with
 beancount(1).
 
-This manual is for hledger\'s command line interface, version 1.99.6. It
+This manual is for hledger\'s command line interface, version 2.0. It
 also describes the common options, file formats and concepts used by all
 hledger programs. It might accidentally teach you some
 bookkeeping/accounting as well! You don\'t need to know everything in
@@ -405,6 +405,8 @@ And the following general options are common to most hledger commands:
                                 (same as -B)
                                 'transacted': transacted cost/sale amount (@/@@)
                                 only
+                                COMM may be written in double quotes; '""' or an
+                                empty COMM means the no-symbol commodity.
          --lots                 show lot subaccounts and other lot details
       -c --commodity-style=S    Override a commodity's display style.
                                 Eg: -c '.' or -c '1.000,00 EUR'
@@ -505,7 +507,7 @@ aliases). (Since 1.99.4.) Eg:
 ``` conf
 [alias]
 p     = print
-p1    = print --oneline
+p1    = transactions
 rev10 = balance type:R -2 -X$ -p 'every 10 years from 2000'
 ```
 
@@ -694,6 +696,7 @@ will.) You can list all of a command\'s options by running
 **[Maintenance commands](#maintenance-commands)**
 
 - [setup](#setup) - check your hledger installation
+- [init](#init) - create starter journal files
 - [check](#check) - check that your journal is valid
 - [diff](#diff) - compare an account\'s transactions in two journals
 
@@ -1052,6 +1055,13 @@ Features:
   description or amount.
 - If you make a mistake, enter `<` at any prompt to go one step
   backward.
+- Before saving a transaction, add checks that the journal will still be
+  readable with it added, as the next read with the same options will
+  check it (eg balance assertions must pass, lots must be valid, and
+  with `--strict`, the strict checks must pass). If not, it shows the
+  error and goes one step backward, so you can correct the entry. (With
+  a large journal this check may take a moment; it runs while you are
+  deciding whether to save.)
 - Input prompts are displayed in a different colour when the terminal
   supports it.
 
@@ -1184,7 +1194,7 @@ directory. Anything it prints (on stdout or stderr) is shown on stderr,
 as progress output. These are typically bank/brokerage CSV/TSV/SSV
 files, but could be anything that your hledger rules files can read. The
 hledger repo\'s
-[bin/getdata](https://github.com/hledgerorg/hledger/blob/main/bin/getdata)
+[getdata](https://github.com/hledgerorg/hledger/blob/main/hledger/embeddedfiles/file-layouts/default/data/getdata)
 is a stub you can start from, with commented examples.
 
 ###### getprices
@@ -1194,7 +1204,7 @@ currency conversions, and value or gains reports), install a `getprices`
 script in the `prices` directory next to your main journal file.
 
 You can start with the hledger repo\'s
-[bin/getprices](https://github.com/hledgerorg/hledger/blob/main/bin/getprices),
+[getprices](https://github.com/hledgerorg/hledger/blob/main/hledger/embeddedfiles/file-layouts/default/prices/getprices),
 customising it if needed. This script uses
 [pricehist](https://github.com/chrisberkhout/pricehist), so you will
 need to install that python tool also (eg with
@@ -1237,6 +1247,13 @@ common import source.
 The import destination is the default journal file, or another specified
 in the usual way with `$LEDGER_FILE` or `-f/--file`. It should be in
 journal format.
+
+Before writing anything, `import` checks that the journal will still be
+readable with the new transactions added, as the next read with the same
+options will check it (eg balance assertions must pass, lots must be
+valid, and with `--strict`, the strict checks must pass). If not, it
+shows the error and imports nothing (and updates no `.latest` files). A
+dry run does this check too.
 
 Examples:
 
@@ -1553,8 +1570,11 @@ Flags:
      --find                 list the first account matched by the first
                             argument (a case-insensitive infix regexp)
      --directives           show as account directives, for use in journals
-     --locations            also show where accounts were declared
+     --locations            also show where accounts were declared, or first
+                            used
      --types                also show account types when known
+     --show-aliases         also show account aliases declared with alias:
+                            tags
   -l --flat                 list/tree mode: show accounts as a flat list
                             (default)
   -t --tree                 list/tree mode: show accounts as a tree
@@ -1582,9 +1602,18 @@ with `--undeclared` when updating your account declarations to satisfy
 With `--locations`, it also shows the file and line number of each
 account\'s declaration, if any, and the account\'s overall declaration
 order; these may be useful when troubleshooting account display order.
+For an undeclared account, it shows where the account was first used
+(posted to), if anywhere.
 
 With `--types`, it also shows each account\'s type, if it\'s known. (See
 Declaring accounts \> Account types.)
+
+With `--show-aliases`, it also shows each account\'s
+[aliases](#account-aliases), declared with `alias:` tags. (Aliases from
+`alias` directives or `--alias` options are not shown.) Also, account
+names in the query will match aliases too, so eg
+`hledger accounts --show-aliases chk` shows the account(s) with an alias
+containing `chk`.
 
 It shows a flat list by default. With `--tree`, it uses indentation to
 show the account hierarchy. In flat mode you can add `--drop N` to omit
@@ -1745,10 +1774,12 @@ Flags:
                             cache directory, and open it in the system's
                             default viewer for its format (eg a web browser for
                             html). The default format is html.
-     --chart[=SCALE]        show a chart: instead of the table (txt), above
-                            it (html), or as data (csv, tsv, json). SCALE: the
-                            amount that fills the chart (eg 1000 or 1000 USD;
-                            one per commodity), for comparable charts.
+     --chart[=net,SCALE]    show a chart: instead of the table (txt), above
+                            it (html), or as data (csv, tsv, json). net: also
+                            draw the net total (a line, or marks in text
+                            charts). SCALE: the amount that fills the chart (eg
+                            1000 or 1000 USD; one per commodity), for
+                            comparable charts.
 ```
 
 `aregister` shows the overall transactions affecting a particular
@@ -1877,82 +1908,95 @@ goal performance, etc.
 
 ```
 Flags:
-     --sum                  calculation mode: show sum of posting amounts
-                            (default)
-     --valuechange          calculation mode: show total change of value of
-                            period-end historical balances (caused by deposits,
-                            withdrawals, market price fluctuations)
-     --gain                 calculation mode: show capital gain/loss
-                            (historical balance value minus cost basis, or
-                            transacted cost where there is none)
-     --budget[=DESCPAT]     calculation mode: show sum of posting amounts
-                            together with budget goals defined by periodic
-                            transactions. With a DESCPAT argument (must be
-                            separated by = not space),
-                            use only periodic transactions with matching
-                            description
-                            (case insensitive substring match).
-     --count                calculation mode: show the count of postings
-     --change               accumulation mode: accumulate amounts from column
-                            start to column end (in multicolumn reports,
-                            default)
-     --cumulative           accumulation mode: accumulate amounts from report
-                            start (specified by e.g. -b/--begin) to column end
-  -H --historical           accumulation mode: accumulate amounts from
-                            journal start to column end (includes postings
-                            before report start date)
-  -l --flat                 list/tree mode: show accounts as a flat list
-                            (default). Amounts exclude subaccount amounts,
-                            except where the account is depth-clipped.
-  -t --tree                 list/tree mode: show accounts as a tree. Amounts
-                            include subaccount amounts.
-     --drop=N               in list mode, omit N leading account name parts
-     --declared             include non-parent declared accounts (best used
-                            with -E)
-  -A --average              show a row average column (in multicolumn
-                            reports)
-  -T --row-total            show a row total column (in multicolumn reports)
-     --summary-only         display only row summaries (e.g. row total,
-                            average) (in multicolumn reports)
-  -N --no-total             omit the final total row
-     --no-elide             in tree mode, don't squash boring parent
-                            accounts; in list mode, also show parent accounts
-                            (usually zero, hidden without -E)
-     --full-names           in tree mode, show full account names instead of
-                            indented leaf names
-     --format=FORMATSTR     use this custom line format (in simple reports)
-  -S --sort-amount          sort by amount instead of account code/name (in
-                            flat mode). With multiple columns, sorts by the row
-                            total, or by row average if that is displayed.
-  -% --percent              express values in percentage of each column's
-                            total
-  -r --related              show the other accounts transacted with, instead
-     --invert               display all amounts with reversed sign
-     --transpose            switch rows and columns (use vertical time axis);
-                            repeat to cancel
-     --layout=ARG           how to lay out multi-commodity amounts and the
-                            overall table:
-                            'wide[,W]': commodities on same line, up to W wide
-                            'tall'    : commodities on separate lines
-                            'bare'    : commodity symbols in a separate column
-                            'tidy'    : each data field in its own column
-     --base-url=URLPREFIX   in html output, generate links to hledger-web,
-                            with this prefix. (Usually the base url shown by
-                            hledger-web; can also be relative.)
-  -O --output-format=FMT    select the output format. Supported formats:
-                            txt, html, csv, tsv, json, fods, svg.
-  -o --output-file=FILE     write output to FILE. A file extension matching
-                            one of the above formats selects that format.
-     --view                 write output to FILE, or to view.FMT in hledger's
-                            cache directory, and open it in the system's
-                            default viewer for its format (eg a web browser for
-                            html). The default format is html.
-     --chart[=SCALE]        show a chart: instead of the table (txt), above
-                            it (html), or as data (csv, tsv, json). SCALE: the
-                            amount that fills the chart (eg 1000 or 1000 USD;
-                            one per commodity), for comparable charts.
-  -w --width=N              with --chart: draw the chart N characters wide
-                            (default: the terminal width)
+     --sum                     calculation mode: show sum of posting amounts
+                               (default)
+     --valuechange             calculation mode: show total change of value
+                               of period-end historical balances (caused by
+                               deposits, withdrawals, market price
+                               fluctuations)
+     --gain                    calculation mode: show capital gain/loss
+                               (historical balance value minus cost basis, or
+                               transacted cost where there is none)
+     --budget[=DESCPAT]        calculation mode: show sum of posting amounts
+                               together with budget goals defined by periodic
+                               transactions. With a DESCPAT argument (must be
+                               separated by = not space),
+                               use only periodic transactions with matching
+                               description
+                               (case insensitive substring match).
+     --count                   calculation mode: show the count of postings
+     --change                  accumulation mode: accumulate amounts from
+                               column start to column end (in multicolumn
+                               reports, default)
+     --cumulative              accumulation mode: accumulate amounts from
+                               report start (specified by e.g. -b/--begin) to
+                               column end
+  -H --historical              accumulation mode: accumulate amounts from
+                               journal start to column end (includes postings
+                               before report start date)
+  -l --flat                    list/tree mode: show accounts as a flat list
+                               (default). Amounts exclude subaccount amounts,
+                               except where the account is depth-clipped.
+  -t --tree                    list/tree mode: show accounts as a tree.
+                               Amounts include subaccount amounts.
+     --drop=N                  in list mode, omit N leading account name
+                               parts
+     --declared                include non-parent declared accounts (best
+                               used with -E)
+  -A --average                 show a row average column (in multicolumn
+                               reports)
+  -T --row-total               show a row total column (in multicolumn
+                               reports)
+     --summary-only            display only row summaries (e.g. row total,
+                               average) (in multicolumn reports)
+  -N --no-total                omit the final total row
+     --no-elide                in tree mode, don't squash boring parent
+                               accounts; in list mode, also show parent
+                               accounts (usually zero, hidden without -E)
+     --full-names              in tree mode, show full account names instead
+                               of indented leaf names
+     --format=FORMATSTR        use this custom line format (in simple
+                               reports)
+  -S --sort-amount             sort by amount instead of account code/name
+                               (in flat mode). With multiple columns, sorts by
+                               the row total, or by row average if that is
+                               displayed.
+  -% --percent                 express values in percentage of each column's
+                               total
+  -r --related                 show the other accounts transacted with,
+                               instead
+     --invert                  display all amounts with reversed sign
+     --transpose               switch rows and columns (use vertical time
+                               axis); repeat to cancel
+     --layout=ARG              how to lay out multi-commodity amounts and the
+                               overall table:
+                               'wide[,W]': commodities on same line, up to W
+                               wide
+                               'tall'    : commodities on separate lines
+                               'bare'    : commodity symbols in a separate
+                               column
+                               'tidy'    : each data field in its own column
+     --base-url=URLPREFIX      in html output, generate links to hledger-web,
+                               with this prefix. (Usually the base url shown by
+                               hledger-web; can also be relative.)
+  -O --output-format=FMT       select the output format. Supported formats:
+                               txt, html, csv, tsv, json, fods, svg.
+  -o --output-file=FILE        write output to FILE. A file extension
+                               matching one of the above formats selects that
+                               format.
+     --view                    write output to FILE, or to view.FMT in
+                               hledger's cache directory, and open it in the
+                               system's default viewer for its format (eg a web
+                               browser for html). The default format is html.
+     --chart[=KIND,net,SCALE]  show a chart: instead of the table (txt),
+                               above it (html), or as data (csv, tsv, json).
+                               KIND: grouped (a bar per account type, side by
+                               side). net: also draw the net total (a line, or
+                               marks in text charts). SCALE: the amount that
+                               fills the chart (eg 1000 or 1000 USD; one per
+                               commodity), for comparable charts.
+  -w --width=N                 with --chart: draw the chart N characters wide
+                               (default: the terminal width)
 ```
 
 `balance` is one of hledger\'s oldest and most versatile commands, for
@@ -2973,40 +3017,48 @@ Mar  603.32 USD  █████████████████████
 ```
 
 - A multi-period report of balance changes is charted as stacked bars
-  per period, showing the net total as the value (and as a line mark,
-  `┃` in text, when it isn\'t just the end of the bar, eg with amounts
-  of both signs).
+  per period, showing the net total as the value (and with `net`, see
+  below, as a line mark, `┃` in text).
 - A multi-period report of end balances (`--cumulative`, `-H`) is
   charted the same way in text (and as lines in graphical charts).
-- A single-period report is charted as one bar per account.
+- With `--chart=grouped`, the accounts are stacked in a bar for each
+  account type (assets, liabilities, equity, revenues, expenses, then
+  any accounts of unknown type), side by side in each period, so that
+  the types can be compared. Amounts keep their signs (eg liabilities
+  are usually below zero), and end balances are drawn as bars too. In
+  text charts, each period has a row for each type, and one for the
+  total. Without a report interval, the whole report period is charted
+  this way, as one period.
+- A single-period report is charted as one bar per account, with the
+  total below the chart (as a number only, since it belongs to no
+  account\'s bar, even with `net`).
 
 Negative amounts grow left from an axis, positive amounts right. Each
 account has its own colour (when colour is enabled) and fill character;
 fill characters repeat after four accounts. The legend lists the
 accounts visible in the chart (an account too small to fill a character
-cell is left out). When a chart shows accounts of several [account
-types](#account-types) (in any of its panels), they are coloured by
-type, with conventional colours: assets blue, liabilities amber, equity
-violet, revenues green, expenses red; several accounts of one type get
-different shades of its colour. (In terminals which advertise 24-bit
+cell is left out). Accounts are coloured by their [account
+type](#account-types), with conventional colours: assets blue,
+liabilities amber, equity violet, revenues green, expenses red; several
+accounts of one type get different shades of its colour (up to eight;
+beyond that, shades are shared). (In terminals which advertise 24-bit
 colour support, by setting `COLORTERM=truecolor`, these are the same
 exact colours as in SVG charts; otherwise they are the terminal\'s basic
 blue, yellow, magenta, green and red, whose shades depend on its colour
-theme.) When a chart\'s accounts are all of one type, or of unknown
-type, they get distinct colours instead. But when it shows just one
-account (in each panel), there is nothing to tell apart, so the account
-has its type\'s colour, or if its type is unknown, cyan, a colour no
-account type uses. A chart showing just a total (eg with `-0`, or of all
-accounts\' transaction counts) is also cyan. Colours and fill characters
-are chosen by account name, not by position, so an account usually keeps
-its colour in other charts: with or without `-S`, or when you exclude
-other accounts to see more detail. (Not always, since there are only a
-few colours: an account may get a different one when some accounts are
-added or removed.) The chart fills the terminal width, or the width set
-by `-w`/`--width` (except for posting counts, with `--count`, which use
-at most one character per posting). It is drawn with unicode block
-characters, or with ASCII characters if the system\'s text encoding is
-not UTF-8.
+theme.) Accounts of unknown type get distinct colours instead. But when
+it shows just one account (in each panel), there is nothing to tell
+apart, so the account has its type\'s colour, or if its type is unknown,
+cyan, a colour no account type uses. A chart showing just a total (eg
+with `-0`, or of all accounts\' transaction counts) is also cyan.
+Colours and fill characters are chosen by account name, not by position,
+so an account usually keeps its colour in other charts: with or without
+`-S`, or when you exclude other accounts to see more detail. (Not
+always, since there are only a few colours: an account may get a
+different one when some accounts are added or removed.) The chart fills
+the terminal width, or the width set by `-w`/`--width` (except for
+posting counts, with `--count`, which use at most one character per
+posting). It is drawn with unicode block characters, or with ASCII
+characters if the system\'s text encoding is not UTF-8.
 
 There is one chart panel per commodity. You can reduce this by
 converting to one commodity (eg `-X USD`) or selecting some (eg
@@ -3017,13 +3069,19 @@ shown per panel; the smallest are combined into \"other\" series, one
 for each account type (so eg assets and liabilities are never combined),
 and each type keeps at least its largest account. \"other\" series are
 grey, or when coloured by type, a greyed version of their type\'s
-colour. The total is omitted with `-N` or `--percent`.
+colour. The total is omitted with `-N` or `--percent`. Charts draw it
+(as a line or marks) only with `net`, eg `--chart=net` (or
+`--chart=grouped,net`). `net` draws the total where a bar combines
+several amounts; a chart of one account, or with one bar per account,
+does not draw it. (Text charts show it as a number either way.)
 
 In a chart of balance changes per period, `-T`/`--row-total` and
 `-A`/`--average` show the net total\'s total and average per period on a
 line below the chart, eg `Total 11, Average 0.9`; and in graphical
 charts, the average is also drawn as a dashed line across the chart,
-with an entry in the legend.
+with an entry in the legend. In a chart of end balances (eg with `-H`,
+or `bs`), `-A` shows the average of the net total\'s period-end balances
+in the same way (there is no total).
 
 Each chart is scaled to fit its values. To draw charts at a fixed scale
 instead, so that you can compare them (eg this month\'s chart with last
@@ -3034,13 +3092,14 @@ positive values get the rest. Bars that don\'t fit are clipped, with a
 mark at the edge (`▸` or `◂` in text, a small triangle in SVG); lines go
 off the edge. A SCALE with a commodity symbol (eg `--chart='5000 USD'`)
 applies to that commodity\'s panel, and one without, to the others.
-SCALE can follow KIND, and several SCALEs can be given, separated by
-commas (eg `--chart='auto,5000 USD,4000 EUR'`); so a SCALE can\'t
-contain a comma: write it without digit group marks, or with spaces or
-periods (eg `10 000 EUR`). A number like `10.000` is read using that
-commodity\'s decimal mark, as it is shown in the report: eg in a journal
-where EUR is written with a decimal comma, `10.000 EUR` is ten thousand.
-For the same scale in text charts, use the same width too (`-w`).
+SCALE can follow KIND and `net`, and several SCALEs can be given,
+separated by commas (eg `--chart='auto,5000 USD,4000 EUR'`); so a SCALE
+can\'t contain a comma: write it without digit group marks, or with
+spaces or periods (eg `10 000 EUR`). A number like `10.000` is read
+using that commodity\'s decimal mark, as it is shown in the report: eg
+in a journal where EUR is written with a decimal comma, `10.000 EUR` is
+ten thousand. For the same scale in text charts, use the same width too
+(`-w`).
 
 With [SVG output](#svg-output) (`-o FILE.svg` or `-O svg`), `balance`
 always shows a chart, as a graphical image. Time runs along the x axis,
@@ -3061,28 +3120,28 @@ eg to inspect it or chart it with other tools.
 The compound balance commands ([`balancesheet`](#balancesheet),
 [`balancesheetequity`](#balancesheetequity), [`cashflow`](#cashflow),
 [`incomestatement`](#incomestatement)) can show charts in the same ways.
-They chart their sections\' accounts, with the net total as a mark (or
-as a line, with end balances), in one of two layouts:
+They chart their sections\' accounts, with the net total (as a number in
+text charts, and with `net`, as a mark in text charts or a line in SVG
+charts), in one of two layouts:
 
-- **grouped** (the default for changes, eg `incomestatement`\'s, or with
-  `--chart=grouped`): at each period, each section\'s accounts are
-  stacked in a bar of their own, side by side, so that the sections\'
-  sizes can be compared. Amounts are shown as the tables show them, eg
-  expenses as well as revenues are positive. In text charts, each period
-  has a row for each section, showing its total, and a row marking the
-  net total.
+- **diverging** (the default, or with `--chart=diverging`): at each
+  period, all accounts are stacked in one bar, showing each amount as
+  its contribution to the net total: sections that add to it (eg assets,
+  revenues) above zero, and sections that subtract from it (eg
+  liabilities, expenses) below zero. (This is also why an `is` chart
+  draws expenses below zero while `bal` draws them above, as their raw
+  amounts are positive; `bal --invert` gives the same signs.) In text
+  charts, each period is a row showing the net total, the totals of the
+  sections on each side at the ends of the bar (as the report\'s table
+  shows them; headed by the sections\' names), and with `net`, a mark at
+  the net total\'s position.
 
-- **diverging** (the default for end balances, eg `balancesheet`\'s, or
-  with `--chart=diverging`): at each period, all accounts are stacked in
-  one bar, showing each amount as its contribution to the net total:
-  sections that add to it (eg assets, revenues) above zero, and sections
-  that subtract from it (eg liabilities, expenses) below zero. (This is
-  also why a diverging `is` chart draws expenses below zero while `bal`
-  draws them above, as their raw amounts are positive; `bal --invert`
-  gives the same signs.) In text charts, each period is a row showing
-  the net total, the totals of the sections on each side at the ends of
-  the bar (as the report\'s table shows them; headed by the sections\'
-  names), and a mark at the net total\'s position.
+- **grouped** (with `--chart=grouped`): at each period, each section\'s
+  accounts are stacked in a bar of their own, side by side, so that the
+  sections\' sizes can be compared. Amounts are shown as the tables show
+  them, eg expenses as well as revenues are positive. In text charts,
+  each period has a row for each section, showing its total, and a row
+  showing the net total (and with `net`, marking it).
 
 Contra amounts - those with the opposite sign to their section\'s usual
 sign, like a refund recorded as a negative expense, or a contra account
@@ -3157,68 +3216,78 @@ with normal positive sign, as in conventional financial statements.
 
 ```
 Flags:
-     --sum                  calculation mode: show sum of posting amounts
-                            (default)
-     --valuechange          calculation mode: show total change of value of
-                            period-end historical balances (caused by deposits,
-                            withdrawals, market price fluctuations)
-     --gain                 calculation mode: show unrealised capital
-                            gain/loss (historical balance value minus cost
-                            basis)
-     --count                calculation mode: show the count of postings
-     --change               accumulation mode: accumulate amounts from column
-                            start to column end (in multicolumn reports)
-     --cumulative           accumulation mode: accumulate amounts from report
-                            start (specified by e.g. -b/--begin) to column end
-  -H --historical           accumulation mode: accumulate amounts from
-                            journal start to column end (includes postings
-                            before report start date) (default)
-  -l --flat                 list/tree mode: show accounts as a flat list
-                            (default). Amounts exclude subaccount amounts,
-                            except where the account is depth-clipped.
-  -t --tree                 list/tree mode: show accounts as a tree. Amounts
-                            include subaccount amounts.
-     --drop=N               in list mode, omit N leading account name parts
-     --declared             include non-parent declared accounts (best used
-                            with -E)
-  -A --average              show a row average column (in multicolumn
-                            reports)
-  -T --row-total            show a row total column (in multicolumn reports)
-     --summary-only         display only row summaries (e.g. row total,
-                            average) (in multicolumn reports)
-  -N --no-total             omit the final total row
-     --no-elide             in tree mode, don't squash boring parent
-                            accounts; in list mode, also show parent accounts
-                            (usually zero, hidden without -E)
-     --full-names           in tree mode, show full account names instead of
-                            indented leaf names
-     --format=FORMATSTR     use this custom line format (in simple reports)
-  -S --sort-amount          sort by amount instead of account code/name
-  -% --percent              express values in percentage of each column's
-                            total
-     --layout=ARG           how to show multi-commodity amounts:
-                            'wide[,WIDTH]': all commodities on one line
-                            'tall'        : each commodity on a new line
-                            'bare'        : bare numbers, symbols in a column
-     --base-url=URLPREFIX   in html output, generate hyperlinks to
-                            hledger-web, with this prefix. (Usually the base
-                            url shown by hledger-web; can also be relative.)
-  -O --output-format=FMT    select the output format. Supported formats:
-                            txt, html, csv, tsv, json, svg.
-  -o --output-file=FILE     write output to FILE. A file extension matching
-                            one of the above formats selects that format.
-     --view                 write output to FILE, or to view.FMT in hledger's
-                            cache directory, and open it in the system's
-                            default viewer for its format (eg a web browser for
-                            html). The default format is html.
-     --chart[=KIND,SCALE]   show a chart: instead of the table (txt), above
-                            it (html), or as data (csv, tsv, json). KIND:
-                            grouped (sections side by side) or diverging (above
-                            and below zero). SCALE: the amount that fills the
-                            chart (eg 1000 or 1000 USD; one per commodity), for
-                            comparable charts.
-  -w --width=N              with --chart: draw the chart N characters wide
-                            (default: the terminal width)
+     --sum                     calculation mode: show sum of posting amounts
+                               (default)
+     --valuechange             calculation mode: show total change of value
+                               of period-end historical balances (caused by
+                               deposits, withdrawals, market price
+                               fluctuations)
+     --gain                    calculation mode: show unrealised capital
+                               gain/loss (historical balance value minus cost
+                               basis)
+     --count                   calculation mode: show the count of postings
+     --change                  accumulation mode: accumulate amounts from
+                               column start to column end (in multicolumn
+                               reports)
+     --cumulative              accumulation mode: accumulate amounts from
+                               report start (specified by e.g. -b/--begin) to
+                               column end
+  -H --historical              accumulation mode: accumulate amounts from
+                               journal start to column end (includes postings
+                               before report start date) (default)
+  -l --flat                    list/tree mode: show accounts as a flat list
+                               (default). Amounts exclude subaccount amounts,
+                               except where the account is depth-clipped.
+  -t --tree                    list/tree mode: show accounts as a tree.
+                               Amounts include subaccount amounts.
+     --drop=N                  in list mode, omit N leading account name
+                               parts
+     --declared                include non-parent declared accounts (best
+                               used with -E)
+  -A --average                 show a row average column (in multicolumn
+                               reports)
+  -T --row-total               show a row total column (in multicolumn
+                               reports)
+     --summary-only            display only row summaries (e.g. row total,
+                               average) (in multicolumn reports)
+  -N --no-total                omit the final total row
+     --no-elide                in tree mode, don't squash boring parent
+                               accounts; in list mode, also show parent
+                               accounts (usually zero, hidden without -E)
+     --full-names              in tree mode, show full account names instead
+                               of indented leaf names
+     --format=FORMATSTR        use this custom line format (in simple
+                               reports)
+  -S --sort-amount             sort by amount instead of account code/name
+  -% --percent                 express values in percentage of each column's
+                               total
+     --layout=ARG              how to show multi-commodity amounts:
+                               'wide[,WIDTH]': all commodities on one line
+                               'tall'        : each commodity on a new line
+                               'bare'        : bare numbers, symbols in a
+                               column
+     --base-url=URLPREFIX      in html output, generate hyperlinks to
+                               hledger-web, with this prefix. (Usually the base
+                               url shown by hledger-web; can also be relative.)
+  -O --output-format=FMT       select the output format. Supported formats:
+                               txt, html, csv, tsv, json, svg.
+  -o --output-file=FILE        write output to FILE. A file extension
+                               matching one of the above formats selects that
+                               format.
+     --view                    write output to FILE, or to view.FMT in
+                               hledger's cache directory, and open it in the
+                               system's default viewer for its format (eg a web
+                               browser for html). The default format is html.
+     --chart[=KIND,net,SCALE]  show a chart: instead of the table (txt),
+                               above it (html), or as data (csv, tsv, json).
+                               KIND: diverging (sections above and below zero;
+                               the default) or grouped (sections side by side).
+                               net: also draw the net total (a line, or marks
+                               in text charts). SCALE: the amount that fills
+                               the chart (eg 1000 or 1000 USD; one per
+                               commodity), for comparable charts.
+  -w --width=N                 with --chart: draw the chart N characters wide
+                               (default: the terminal width)
 ```
 
 This command displays a [balance
@@ -3279,68 +3348,78 @@ financial statements.
 
 ```
 Flags:
-     --sum                  calculation mode: show sum of posting amounts
-                            (default)
-     --valuechange          calculation mode: show total change of value of
-                            period-end historical balances (caused by deposits,
-                            withdrawals, market price fluctuations)
-     --gain                 calculation mode: show unrealised capital
-                            gain/loss (historical balance value minus cost
-                            basis)
-     --count                calculation mode: show the count of postings
-     --change               accumulation mode: accumulate amounts from column
-                            start to column end (in multicolumn reports)
-     --cumulative           accumulation mode: accumulate amounts from report
-                            start (specified by e.g. -b/--begin) to column end
-  -H --historical           accumulation mode: accumulate amounts from
-                            journal start to column end (includes postings
-                            before report start date) (default)
-  -l --flat                 list/tree mode: show accounts as a flat list
-                            (default). Amounts exclude subaccount amounts,
-                            except where the account is depth-clipped.
-  -t --tree                 list/tree mode: show accounts as a tree. Amounts
-                            include subaccount amounts.
-     --drop=N               in list mode, omit N leading account name parts
-     --declared             include non-parent declared accounts (best used
-                            with -E)
-  -A --average              show a row average column (in multicolumn
-                            reports)
-  -T --row-total            show a row total column (in multicolumn reports)
-     --summary-only         display only row summaries (e.g. row total,
-                            average) (in multicolumn reports)
-  -N --no-total             omit the final total row
-     --no-elide             in tree mode, don't squash boring parent
-                            accounts; in list mode, also show parent accounts
-                            (usually zero, hidden without -E)
-     --full-names           in tree mode, show full account names instead of
-                            indented leaf names
-     --format=FORMATSTR     use this custom line format (in simple reports)
-  -S --sort-amount          sort by amount instead of account code/name
-  -% --percent              express values in percentage of each column's
-                            total
-     --layout=ARG           how to show multi-commodity amounts:
-                            'wide[,WIDTH]': all commodities on one line
-                            'tall'        : each commodity on a new line
-                            'bare'        : bare numbers, symbols in a column
-     --base-url=URLPREFIX   in html output, generate hyperlinks to
-                            hledger-web, with this prefix. (Usually the base
-                            url shown by hledger-web; can also be relative.)
-  -O --output-format=FMT    select the output format. Supported formats:
-                            txt, html, csv, tsv, json, svg.
-  -o --output-file=FILE     write output to FILE. A file extension matching
-                            one of the above formats selects that format.
-     --view                 write output to FILE, or to view.FMT in hledger's
-                            cache directory, and open it in the system's
-                            default viewer for its format (eg a web browser for
-                            html). The default format is html.
-     --chart[=KIND,SCALE]   show a chart: instead of the table (txt), above
-                            it (html), or as data (csv, tsv, json). KIND:
-                            grouped (sections side by side) or diverging (above
-                            and below zero). SCALE: the amount that fills the
-                            chart (eg 1000 or 1000 USD; one per commodity), for
-                            comparable charts.
-  -w --width=N              with --chart: draw the chart N characters wide
-                            (default: the terminal width)
+     --sum                     calculation mode: show sum of posting amounts
+                               (default)
+     --valuechange             calculation mode: show total change of value
+                               of period-end historical balances (caused by
+                               deposits, withdrawals, market price
+                               fluctuations)
+     --gain                    calculation mode: show unrealised capital
+                               gain/loss (historical balance value minus cost
+                               basis)
+     --count                   calculation mode: show the count of postings
+     --change                  accumulation mode: accumulate amounts from
+                               column start to column end (in multicolumn
+                               reports)
+     --cumulative              accumulation mode: accumulate amounts from
+                               report start (specified by e.g. -b/--begin) to
+                               column end
+  -H --historical              accumulation mode: accumulate amounts from
+                               journal start to column end (includes postings
+                               before report start date) (default)
+  -l --flat                    list/tree mode: show accounts as a flat list
+                               (default). Amounts exclude subaccount amounts,
+                               except where the account is depth-clipped.
+  -t --tree                    list/tree mode: show accounts as a tree.
+                               Amounts include subaccount amounts.
+     --drop=N                  in list mode, omit N leading account name
+                               parts
+     --declared                include non-parent declared accounts (best
+                               used with -E)
+  -A --average                 show a row average column (in multicolumn
+                               reports)
+  -T --row-total               show a row total column (in multicolumn
+                               reports)
+     --summary-only            display only row summaries (e.g. row total,
+                               average) (in multicolumn reports)
+  -N --no-total                omit the final total row
+     --no-elide                in tree mode, don't squash boring parent
+                               accounts; in list mode, also show parent
+                               accounts (usually zero, hidden without -E)
+     --full-names              in tree mode, show full account names instead
+                               of indented leaf names
+     --format=FORMATSTR        use this custom line format (in simple
+                               reports)
+  -S --sort-amount             sort by amount instead of account code/name
+  -% --percent                 express values in percentage of each column's
+                               total
+     --layout=ARG              how to show multi-commodity amounts:
+                               'wide[,WIDTH]': all commodities on one line
+                               'tall'        : each commodity on a new line
+                               'bare'        : bare numbers, symbols in a
+                               column
+     --base-url=URLPREFIX      in html output, generate hyperlinks to
+                               hledger-web, with this prefix. (Usually the base
+                               url shown by hledger-web; can also be relative.)
+  -O --output-format=FMT       select the output format. Supported formats:
+                               txt, html, csv, tsv, json, svg.
+  -o --output-file=FILE        write output to FILE. A file extension
+                               matching one of the above formats selects that
+                               format.
+     --view                    write output to FILE, or to view.FMT in
+                               hledger's cache directory, and open it in the
+                               system's default viewer for its format (eg a web
+                               browser for html). The default format is html.
+     --chart[=KIND,net,SCALE]  show a chart: instead of the table (txt),
+                               above it (html), or as data (csv, tsv, json).
+                               KIND: diverging (sections above and below zero;
+                               the default) or grouped (sections side by side).
+                               net: also draw the net total (a line, or marks
+                               in text charts). SCALE: the amount that fills
+                               the chart (eg 1000 or 1000 USD; one per
+                               commodity), for comparable charts.
+  -w --width=N                 with --chart: draw the chart N characters wide
+                               (default: the terminal width)
 ```
 
 This report shows accounts declared with the `Asset`, `Cash`,
@@ -3411,69 +3490,78 @@ financial statements.
 
 ```
 Flags:
-     --sum                  calculation mode: show sum of posting amounts
-                            (default)
-     --valuechange          calculation mode: show total change of value of
-                            period-end historical balances (caused by deposits,
-                            withdrawals, market price fluctuations)
-     --gain                 calculation mode: show unrealised capital
-                            gain/loss (historical balance value minus cost
-                            basis)
-     --count                calculation mode: show the count of postings
-     --change               accumulation mode: accumulate amounts from column
-                            start to column end (in multicolumn reports)
-                            (default)
-     --cumulative           accumulation mode: accumulate amounts from report
-                            start (specified by e.g. -b/--begin) to column end
-  -H --historical           accumulation mode: accumulate amounts from
-                            journal start to column end (includes postings
-                            before report start date)
-  -l --flat                 list/tree mode: show accounts as a flat list
-                            (default). Amounts exclude subaccount amounts,
-                            except where the account is depth-clipped.
-  -t --tree                 list/tree mode: show accounts as a tree. Amounts
-                            include subaccount amounts.
-     --drop=N               in list mode, omit N leading account name parts
-     --declared             include non-parent declared accounts (best used
-                            with -E)
-  -A --average              show a row average column (in multicolumn
-                            reports)
-  -T --row-total            show a row total column (in multicolumn reports)
-     --summary-only         display only row summaries (e.g. row total,
-                            average) (in multicolumn reports)
-  -N --no-total             omit the final total row
-     --no-elide             in tree mode, don't squash boring parent
-                            accounts; in list mode, also show parent accounts
-                            (usually zero, hidden without -E)
-     --full-names           in tree mode, show full account names instead of
-                            indented leaf names
-     --format=FORMATSTR     use this custom line format (in simple reports)
-  -S --sort-amount          sort by amount instead of account code/name
-  -% --percent              express values in percentage of each column's
-                            total
-     --layout=ARG           how to show multi-commodity amounts:
-                            'wide[,WIDTH]': all commodities on one line
-                            'tall'        : each commodity on a new line
-                            'bare'        : bare numbers, symbols in a column
-     --base-url=URLPREFIX   in html output, generate hyperlinks to
-                            hledger-web, with this prefix. (Usually the base
-                            url shown by hledger-web; can also be relative.)
-  -O --output-format=FMT    select the output format. Supported formats:
-                            txt, html, csv, tsv, json, svg.
-  -o --output-file=FILE     write output to FILE. A file extension matching
-                            one of the above formats selects that format.
-     --view                 write output to FILE, or to view.FMT in hledger's
-                            cache directory, and open it in the system's
-                            default viewer for its format (eg a web browser for
-                            html). The default format is html.
-     --chart[=KIND,SCALE]   show a chart: instead of the table (txt), above
-                            it (html), or as data (csv, tsv, json). KIND:
-                            grouped (sections side by side) or diverging (above
-                            and below zero). SCALE: the amount that fills the
-                            chart (eg 1000 or 1000 USD; one per commodity), for
-                            comparable charts.
-  -w --width=N              with --chart: draw the chart N characters wide
-                            (default: the terminal width)
+     --sum                     calculation mode: show sum of posting amounts
+                               (default)
+     --valuechange             calculation mode: show total change of value
+                               of period-end historical balances (caused by
+                               deposits, withdrawals, market price
+                               fluctuations)
+     --gain                    calculation mode: show unrealised capital
+                               gain/loss (historical balance value minus cost
+                               basis)
+     --count                   calculation mode: show the count of postings
+     --change                  accumulation mode: accumulate amounts from
+                               column start to column end (in multicolumn
+                               reports) (default)
+     --cumulative              accumulation mode: accumulate amounts from
+                               report start (specified by e.g. -b/--begin) to
+                               column end
+  -H --historical              accumulation mode: accumulate amounts from
+                               journal start to column end (includes postings
+                               before report start date)
+  -l --flat                    list/tree mode: show accounts as a flat list
+                               (default). Amounts exclude subaccount amounts,
+                               except where the account is depth-clipped.
+  -t --tree                    list/tree mode: show accounts as a tree.
+                               Amounts include subaccount amounts.
+     --drop=N                  in list mode, omit N leading account name
+                               parts
+     --declared                include non-parent declared accounts (best
+                               used with -E)
+  -A --average                 show a row average column (in multicolumn
+                               reports)
+  -T --row-total               show a row total column (in multicolumn
+                               reports)
+     --summary-only            display only row summaries (e.g. row total,
+                               average) (in multicolumn reports)
+  -N --no-total                omit the final total row
+     --no-elide                in tree mode, don't squash boring parent
+                               accounts; in list mode, also show parent
+                               accounts (usually zero, hidden without -E)
+     --full-names              in tree mode, show full account names instead
+                               of indented leaf names
+     --format=FORMATSTR        use this custom line format (in simple
+                               reports)
+  -S --sort-amount             sort by amount instead of account code/name
+  -% --percent                 express values in percentage of each column's
+                               total
+     --layout=ARG              how to show multi-commodity amounts:
+                               'wide[,WIDTH]': all commodities on one line
+                               'tall'        : each commodity on a new line
+                               'bare'        : bare numbers, symbols in a
+                               column
+     --base-url=URLPREFIX      in html output, generate hyperlinks to
+                               hledger-web, with this prefix. (Usually the base
+                               url shown by hledger-web; can also be relative.)
+  -O --output-format=FMT       select the output format. Supported formats:
+                               txt, html, csv, tsv, json, svg.
+  -o --output-file=FILE        write output to FILE. A file extension
+                               matching one of the above formats selects that
+                               format.
+     --view                    write output to FILE, or to view.FMT in
+                               hledger's cache directory, and open it in the
+                               system's default viewer for its format (eg a web
+                               browser for html). The default format is html.
+     --chart[=KIND,net,SCALE]  show a chart: instead of the table (txt),
+                               above it (html), or as data (csv, tsv, json).
+                               KIND: diverging (sections above and below zero;
+                               the default) or grouped (sections side by side).
+                               net: also draw the net total (a line, or marks
+                               in text charts). SCALE: the amount that fills
+                               the chart (eg 1000 or 1000 USD; one per
+                               commodity), for comparable charts.
+  -w --width=N                 with --chart: draw the chart N characters wide
+                               (default: the terminal width)
 ```
 
 This report shows accounts declared with the `Cash` type (see [account
@@ -3648,13 +3736,52 @@ Person A
 
 #### files
 
-List all input files used by the journal(s). With a REGEX argument, only
-file names matching the regular expression (case sensitive) are shown.
+List all input files used by the journal(s), in the order they were
+read. This includes the files used to read CSV data: each CSV file is
+followed by its rules file and any rules files that includes, and each
+rules file is followed by any rules files it includes and the data file
+it read (if any). With a REGEX argument, only file names matching the
+regular expression (case sensitive) are shown.
+
+To find the files, hledger reads them only as far as needed, without
+processing their data. So this command works even when the journal has
+errors, such as unbalanced entries or failing balance assertions (but
+not syntax errors), and it does not run `source` commands. If an
+included file does not exist (or an include\'s glob pattern matches no
+files), it is omitted from the list, with a warning; this is not an
+error. (This helps tools which generate included files, and need to find
+them before they exist.) If a rules file\'s `source` pattern matches
+several files, only the one it would read is shown.
+
+With `-t/--tree`, the files are shown as a tree: each included file is
+indented below the file that includes it, and shown with its path
+relative to that file\'s directory (for a file included by name, the
+path as written in the include directive). The files used to read a CSV
+or rules file are shown one level below it, in the same way. A file
+included more than once appears at each place it is included. With a
+REGEX argument (which is matched against full paths), the files
+including a matched file are also shown.
 
 ```
 Flags:
-no command-specific flags
+  -l --flat                 list/tree mode: show files as a flat list
+                            (default)
+  -t --tree                 list/tree mode: show files as a tree, indenting
+                            included files below the file that includes them
+  -O --output-format=FMT    select the output format. Supported formats:
+                            txt, json.
+  -o --output-file=FILE     write output to FILE. A file extension matching
+                            one of the above formats selects that format.
 ```
+
+With `-O json`, the files are listed as JSON, for use by other tools.
+Each file is an object with these fields: `path` (the file\'s path, or
+`-` for standard input), `depth` (0 for a main file, 1 for a file it
+includes or uses, and so on), `parent` (the path of the file that
+included or used this one, or null for a main file), and `exists` (false
+for a missing included file, or an include\'s glob pattern which matched
+nothing). `--tree` does not affect JSON output, and a REGEX argument
+selects just the matching files.
 
 Examples:
 
@@ -3667,6 +3794,35 @@ $ hledger -f main.journal files
 ```
 $ hledger -f main.journal files 2024
 /home/user/finance/2024.journal
+```
+
+```
+$ hledger -f main.journal files --tree
+/home/user/finance/main.journal
+  2024.journal
+  2025.journal
+    prices/2025.prices
+  checking.rules
+    common.rules
+    data/checking.csv
+```
+
+```
+$ hledger -f main.journal files -O json checking
+[
+  {
+    "depth": 1,
+    "exists": true,
+    "parent": "/home/user/finance/main.journal",
+    "path": "/home/user/finance/checking.rules"
+  },
+  {
+    "depth": 2,
+    "exists": true,
+    "parent": "/home/user/finance/checking.rules",
+    "path": "/home/user/finance/data/checking.csv"
+  }
+]
 ```
 
 #### holdings
@@ -3687,9 +3843,16 @@ Flags:
                             indented leaf names
      --drop=N               omit N leading account name parts; in tree mode,
                             remove the first N levels
-  -S --sort-amount          sort by value (or cost) instead of account name,
-                            largest first
+  -S --sort-amount          sort by value (or with -B, cost) instead of
+                            account name, largest first
   -N --no-total             omit the final total row
+     --change               show gains during the report period, or with a
+                            report interval, during each period (default with a
+                            start date and no interval)
+     --cumulative           with a report interval, show gains from the
+                            report start date to each period's end
+  -H --historical           show gains since acquisition, ignoring the report
+                            start date (default with a report interval)
      --round=TYPE           how much rounding or padding should be done when
                             displaying amounts ?
                             none - show original decimal digits
@@ -3697,10 +3860,12 @@ Flags:
                                    to match precision
                             hard - round amounts to precision (default)
                             all  - also round cost amounts to precision
-     --chart[=SCALE]        show a chart: instead of the table (txt), above
-                            it (html), or as data (csv, tsv, json). SCALE: the
-                            amount that fills the chart (eg 1000 or 1000 USD;
-                            one per commodity), for comparable charts.
+     --chart[=net,SCALE]    show a chart: instead of the table (txt), above
+                            it (html), or as data (csv, tsv, json). net: also
+                            draw the net total (a line, or marks in text
+                            charts). SCALE: the amount that fills the chart (eg
+                            1000 or 1000 USD; one per commodity), for
+                            comparable charts.
   -w --width=N              with --chart: draw the chart N characters wide
                             (default: the terminal width)
   -O --output-format=FMT    select the output format. Supported formats:
@@ -3755,39 +3920,85 @@ The columns show:
 - the unit market price on the report date (Unit price)
 - the total cost basis (Total cost)
 - the total market value (Total value)
-- the percentage of the portfolio\'s total value (Weight)
+- the percentage of the portfolio\'s total value (Weight). A holding
+  with no market price has no Weight and isn\'t counted in that total,
+  so the others\' weights are a little overstated. No weights are shown
+  if the holdings are valued in more than one commodity.
 - the unrealised gain and gain percent (UGain, UGain%)
 - the realised gain from disposals so far (RGain)
 - and the annualised rate of return, as of the report end date (XIRR,
   calculated from the holding\'s dated cashflows and current value, like
-  roi\'s IRR; it includes realised gains).
+  roi\'s IRR; it includes realised gains). Lots received without a
+  transacted cost (eg transferred from another account) count as
+  invested at their cost basis on their acquisition date.
 
-Fully disposed commodities and accounts are not shown, unless you add
-`-E/--empty`. (But the totals row\'s RGain and XIRR always include
-them.)
+Fully disposed commodities and accounts (\"closed positions\") are not
+shown, unless you add `-E/--empty`. But the totals row\'s RGain and XIRR
+always include them, so those columns may not add up to their totals; a
+note below the table then says how many closed positions are not shown.
 
 To see a commodity\'s performance, a market price should be declared for
 it (as of the report end date). Market prices come from [P
 directives](#p-directive) or (with `--infer-market-prices`) from
-transacted prices, as usual. Each lot is valued in its cost commodity.
-In a multi-currency portfolio, aggregated values may contain multiple
-currencies; use `-X COMM` for a single-currency view.
+transacted prices, as usual. Each lot is valued in its cost commodity. A
+holding with no market price has no value or gains; the totals\' Total
+value, UGain, UGain% and XIRR are then those of the other holdings, and
+a note below the table names the excluded ones. (With a report interval,
+the periods whose totals exclude some are starred; and a period\'s gains
+exclude the holdings with no market price at either its start or its
+end, so that they compare the same holdings.) In a multi-currency
+portfolio, aggregated values may contain multiple currencies; use
+`-X COMM` for a single-currency view.
 
 With `-V`, `-X COMM` or `--value` ([Valuation](#valuation)), holdings
 are valued in the default or given valuation commodity instead, and the
 cost columns are also converted to it (at the valuation date, so percent
 gain is unaffected). Cashflows are not converted, however, so the XIRR
 column is left blank for holdings whose cashflows are in a different
-commodity. `--value=then` is not supported, and `-B/--cost` has no
-effect.
+commodity. `--value=then` is not supported, and `-B/--cost` doesn\'t
+change the report\'s figures (but see sorting and `balance:` below).
+
+`-S/--sort-amount` sorts the lines by their Total value, largest first,
+wherever their account. Holdings with no market price come after the
+priced ones, sorted by their Total cost. In tree mode, sibling accounts
+are sorted likewise by their subtree\'s totals, as shown on their
+headings (an account sorts with the unpriced ones only when none of its
+holdings has a market price), and the holdings under each account as in
+list mode. With `-B`, everything is sorted by Total cost. Values in
+different commodities are compared by their numbers alone; to compare
+them properly, convert them to one commodity with `-X COMM`.
 
 Amounts are displayed with their commodity\'s display precision.
 `--round` can select another rounding strategy. The percent columns
 (Weight, UGain%, XIRR) are shown with the display style configured for
-the `%` commodity (eg by `-c '0.00 %'`).
+the `%` commodity (eg by `-c '0.00 %'`). With [colour](#colour) enabled,
+the gain columns (UGain, UGain%, RGain, XIRR) show gains in green and
+losses in red.
 
-Query arguments and report flags like `--depth`, `-S/--sort-amount`,
-`--title` etc. work as usual.
+Query arguments and report flags like `--depth`, `--title` etc. work as
+usual. [`balance:` and `change:`](#balance-and-change-queries) query
+terms test each line (one commodity in one account). A line has two
+amounts, its units and its Total value, and the term\'s commodity symbol
+selects which is tested:
+
+- `holdings balance:'>100'` - holdings of more than 100 units (with no
+  symbol, units are tested)
+- `holdings balance:'>100 AAPL'` - holdings of more than 100 AAPL
+- `holdings balance:'>$1000'` - holdings worth more than \$1000. Lines
+  with no market price have no value, and don\'t match.
+- `holdings -B balance:'>$1000'` - holdings which cost more than \$1000
+  (with `-B`, Total cost is tested instead of Total value)
+
+`change:` tests the line\'s change in units during the report period (so
+it needs a start date, eg `-b`), or with the value\'s commodity symbol,
+the value of that change at the valuation date. Unlike in other reports,
+`-V`/`-X` don\'t change which amount is tested; to test the value, write
+its commodity symbol. But as in other reports, `-B` tests cost: the
+line\'s Total cost, or the cost of its change, instead of their value.
+The totals and tree mode\'s account headings then cover just the lines
+shown. But Weight is still each line\'s share of all the holdings,
+including the hidden ones (so the total Weight shows what share the
+lines shown make up).
 
 With `-t/--tree`, holdings are grouped into account sections: an account
 with subaccounts or several commodities becomes a heading row, showing
@@ -3807,24 +4018,86 @@ heading records. With `-O json`, a JSON array of holding objects is
 produced. In both, the cost and value fields are named `unitcost`,
 `unitprice`, `totalcost` and `totalvalue`.
 
+##### Gains during a period
+
+Normally the gain columns show each holding\'s gains since it was
+acquired. With a report start date (eg `-b`, `-p`, or `date:`), they
+show the gains during the report period instead, and the report title
+says so (eg \"gains in 2026-11\"):
+
+```
+$ hledger holdings -p today           # today's gains
+$ hledger holdings -p thisyear        # this year's gains so far
+$ hledger holdings -b 2026-10-01      # gains since a date (until today)
+$ hledger holdings -p 2026-q3         # gains in a past period (the report shows holdings at its end)
+```
+
+The units, cost, price, value and Weight columns are unchanged; they
+show holdings as of the report end date. But:
+
+- UGain is the change in unrealised gain during the period: the
+  unrealised gain at the end, minus that on the day before the start
+  date. (Note that selling realises gains: UGain decreases and RGain
+  increases.)
+- UGain% is that as a percentage of the holding\'s value on the day
+  before the start date, plus the net cost added since.
+- RGain is the realised gain from disposals during the period.
+- XIRR is the annualised rate of return for the period, counting the
+  value on the day before the start date as invested then. For a short
+  period this can be a very large number (or blank, when too large to
+  calculate); UGain% shows the period\'s un-annualised gain.
+
+The start date is the first day of the period, so gains are measured
+from the previous day\'s closing prices: `-p today` shows today\'s gains
+(today\'s market prices compared with the latest ones before today), and
+`-b yesterday` shows yesterday\'s and today\'s. This way consecutive
+periods\' gains add up, and a month\'s gains start from the previous
+month\'s last prices, as in a broker\'s statement. If a market price is
+missing at the start or the end, the gains depending on it are left
+blank. With `-E`, holdings fully disposed during the period are shown
+too.
+
+A report start date before your first acquisition gives the same gains
+as no start date. `-H/--historical` shows the gains since acquisition
+despite a start date. (With a report interval, gains are since
+acquisition unless you ask otherwise; see below.)
+
 ##### Holdings over time
 
 With a [report interval](#report-intervals) (eg `-M`, `-Q`, `-Y`),
 holdings shows how your holdings changed: their totals at the end of
 each period, each computed as on that date (eg valued at its market
-prices, with realised gains and XIRR up to then). List/tree mode and
-`--lots` make no difference to these totals, and are ignored. With
-`-O csv`, `tsv` or `json`, there is one record per period end.
+prices). When the holdings are all of one commodity (eg with a `cur:`
+query), their Units, Avg cost and Unit price are shown too.
+
+The gain columns\' period is selected as in other periodic reports
+([accumulation mode](#accumulation-mode)):
+
+- `-H/--historical` (the default): gains since acquisition, up to each
+  period\'s end
+- `--change`: gains during each period, as in a single-date report of
+  that period ([above](#gains-during-a-period)); these add up: the
+  periods\' UGain and RGain sum to those of the whole report period
+- `--cumulative`: gains from the report start date up to each period\'s
+  end.
+
+With no end date, the periods continue up to today, even after your last
+transaction (since values change with market prices), and the current
+period\'s row shows today\'s holdings, like the report without an
+interval. List/tree mode and `--lots` make no difference to these
+totals, and are ignored. With `-O csv`, `tsv` or `json`, there is one
+record per period end, whose `unpriced` field lists the commodities
+excluded from its totals for having no market price.
 
 ```
 $ hledger holdings -M -e 2026-04-01
-Holdings at period ends, 2026-01-31..2026-03-31
+Monthly holdings, 2026-01-31..2026-03-31
 
-            || Total cost  Total value  UGain  UGain%  RGain     XIRR 
-============++========================================================
- 2026-01-31 ||       $100         $120    $20   20.0%          820.5% 
- 2026-02-28 ||        $60          $90    $30   50.0%    $20  1566.4% 
- 2026-03-31 ||        $60          $54    $-6  -10.0%    $20   108.0% 
+            ||  Units  Avg cost  Unit price  Total cost  Total value  UGain  UGain%  RGain     XIRR 
+============++======================================================================================
+ 2026-01-31 || 10 AAA       $10         $12        $100         $120    $20   20.0%          820.5% 
+ 2026-02-28 ||  6 AAA       $10         $15         $60          $90    $30   50.0%    $20  1566.4% 
+ 2026-03-31 ||  6 AAA       $10          $9         $60          $54    $-6  -10.0%    $20   108.0% 
 ```
 
 ##### Holdings charts
@@ -3833,19 +4106,30 @@ With `--chart`, holdings are shown as a chart: a bar for each holding
 (or lot, with `--lots`), labelled by account and commodity. A holding\'s
 bar shows its cost basis, and its unrealised gain stacked on top,
 reaching its market value (which is shown); or if it has lost value, the
-part of its cost basis it is still worth, and the part lost (hatched),
-reaching its cost basis. When some holding has lost value, the market
-values are also marked across the bars (`┃` in text). In graphical
-charts these are coloured like assets (blue), revenues (green) and
-expenses (red). Each bar\'s unrealised gain percent is shown after its
-value (in graphical charts, above the bar, since the axis shows the
-values). A holding without a market price is shown as its cost basis, in
-grey. There is a chart panel for each commodity the holdings are valued
-in; use `-X COMM` to see them all in one. With a report interval, there
-is a bar for each period end instead, showing all the holdings then:
-their total cost basis, and their net unrealised gain or loss. With [SVG
-output](#svg-output) (eg `-o holdings.svg`, or `--view`) it is a
-graphical chart, and with HTML output it is shown above the report\'s
+part of its cost basis it is still worth, reaching its market value, and
+the part lost beyond it (hatched). So the solid part of a bar always
+reaches the market value. In graphical charts these are coloured like
+assets (blue), revenues (green) and expenses (red). Each bar\'s
+unrealised gain percent is shown after its value, in green if positive
+or red if negative. Graphical charts show it instead of the value (which
+the axis shows), at the right of the bars, which are horizontal so that
+there is room for all of them. With a report interval, each period\'s
+gain percent is above its bar, when there is room for them all. A
+holding without a market price is shown as its cost basis, in grey.
+There is a chart panel for each commodity the holdings are valued in;
+use `-X COMM` to see them all in one. With a report interval, there is a
+bar for each period end instead, showing all the holdings then: their
+total cost basis, and their net unrealised gain or loss (with
+`--chart=net`, also their value: in graphical charts, a line joining the
+periods, like other reports\' totals). With `--change` or
+`--cumulative`, the bars show the gains the table shows instead:
+realised gains, and unrealised gains (hatched, since they are not yet
+final), with losses below zero, and with `--chart=net`, the net gain (in
+graphical charts, a line joining the periods, like other reports\'
+totals). As in the table, the periods whose values and gains exclude
+holdings with no market price are starred, with a note below the chart.
+With [SVG output](#svg-output) (eg `-o holdings.svg`, or `--view`) it is
+a graphical chart, and with HTML output it is shown above the report\'s
 table. See [Charts](#charts) for more.
 
 ```
@@ -3854,11 +4138,10 @@ Holdings on 2024-12-31
 
 USD
 █ Cost  ▒ Unrealised gain  ╱ Unrealised loss  ▓ No market price
-┃ Value
 
-assets:broker AAPL  2,500.00 USD  +66.7%  █████████████████▒▒▒▒▒▒▒▒▒▒┃
+assets:broker AAPL  2,500.00 USD  +66.7%  █████████████████▒▒▒▒▒▒▒▒▒▒▒
 assets:broker NEW                         ▓
-assets:broker XYZ     450.00 USD  -40.0%  ████┃╱╱╱
+assets:broker XYZ     450.00 USD  -40.0%  █████╱╱╱
 ```
 
 #### incomestatement
@@ -3871,69 +4154,78 @@ financial statements.
 
 ```
 Flags:
-     --sum                  calculation mode: show sum of posting amounts
-                            (default)
-     --valuechange          calculation mode: show total change of value of
-                            period-end historical balances (caused by deposits,
-                            withdrawals, market price fluctuations)
-     --gain                 calculation mode: show unrealised capital
-                            gain/loss (historical balance value minus cost
-                            basis)
-     --count                calculation mode: show the count of postings
-     --change               accumulation mode: accumulate amounts from column
-                            start to column end (in multicolumn reports)
-                            (default)
-     --cumulative           accumulation mode: accumulate amounts from report
-                            start (specified by e.g. -b/--begin) to column end
-  -H --historical           accumulation mode: accumulate amounts from
-                            journal start to column end (includes postings
-                            before report start date)
-  -l --flat                 list/tree mode: show accounts as a flat list
-                            (default). Amounts exclude subaccount amounts,
-                            except where the account is depth-clipped.
-  -t --tree                 list/tree mode: show accounts as a tree. Amounts
-                            include subaccount amounts.
-     --drop=N               in list mode, omit N leading account name parts
-     --declared             include non-parent declared accounts (best used
-                            with -E)
-  -A --average              show a row average column (in multicolumn
-                            reports)
-  -T --row-total            show a row total column (in multicolumn reports)
-     --summary-only         display only row summaries (e.g. row total,
-                            average) (in multicolumn reports)
-  -N --no-total             omit the final total row
-     --no-elide             in tree mode, don't squash boring parent
-                            accounts; in list mode, also show parent accounts
-                            (usually zero, hidden without -E)
-     --full-names           in tree mode, show full account names instead of
-                            indented leaf names
-     --format=FORMATSTR     use this custom line format (in simple reports)
-  -S --sort-amount          sort by amount instead of account code/name
-  -% --percent              express values in percentage of each column's
-                            total
-     --layout=ARG           how to show multi-commodity amounts:
-                            'wide[,WIDTH]': all commodities on one line
-                            'tall'        : each commodity on a new line
-                            'bare'        : bare numbers, symbols in a column
-     --base-url=URLPREFIX   in html output, generate hyperlinks to
-                            hledger-web, with this prefix. (Usually the base
-                            url shown by hledger-web; can also be relative.)
-  -O --output-format=FMT    select the output format. Supported formats:
-                            txt, html, csv, tsv, json, svg.
-  -o --output-file=FILE     write output to FILE. A file extension matching
-                            one of the above formats selects that format.
-     --view                 write output to FILE, or to view.FMT in hledger's
-                            cache directory, and open it in the system's
-                            default viewer for its format (eg a web browser for
-                            html). The default format is html.
-     --chart[=KIND,SCALE]   show a chart: instead of the table (txt), above
-                            it (html), or as data (csv, tsv, json). KIND:
-                            grouped (sections side by side) or diverging (above
-                            and below zero). SCALE: the amount that fills the
-                            chart (eg 1000 or 1000 USD; one per commodity), for
-                            comparable charts.
-  -w --width=N              with --chart: draw the chart N characters wide
-                            (default: the terminal width)
+     --sum                     calculation mode: show sum of posting amounts
+                               (default)
+     --valuechange             calculation mode: show total change of value
+                               of period-end historical balances (caused by
+                               deposits, withdrawals, market price
+                               fluctuations)
+     --gain                    calculation mode: show unrealised capital
+                               gain/loss (historical balance value minus cost
+                               basis)
+     --count                   calculation mode: show the count of postings
+     --change                  accumulation mode: accumulate amounts from
+                               column start to column end (in multicolumn
+                               reports) (default)
+     --cumulative              accumulation mode: accumulate amounts from
+                               report start (specified by e.g. -b/--begin) to
+                               column end
+  -H --historical              accumulation mode: accumulate amounts from
+                               journal start to column end (includes postings
+                               before report start date)
+  -l --flat                    list/tree mode: show accounts as a flat list
+                               (default). Amounts exclude subaccount amounts,
+                               except where the account is depth-clipped.
+  -t --tree                    list/tree mode: show accounts as a tree.
+                               Amounts include subaccount amounts.
+     --drop=N                  in list mode, omit N leading account name
+                               parts
+     --declared                include non-parent declared accounts (best
+                               used with -E)
+  -A --average                 show a row average column (in multicolumn
+                               reports)
+  -T --row-total               show a row total column (in multicolumn
+                               reports)
+     --summary-only            display only row summaries (e.g. row total,
+                               average) (in multicolumn reports)
+  -N --no-total                omit the final total row
+     --no-elide                in tree mode, don't squash boring parent
+                               accounts; in list mode, also show parent
+                               accounts (usually zero, hidden without -E)
+     --full-names              in tree mode, show full account names instead
+                               of indented leaf names
+     --format=FORMATSTR        use this custom line format (in simple
+                               reports)
+  -S --sort-amount             sort by amount instead of account code/name
+  -% --percent                 express values in percentage of each column's
+                               total
+     --layout=ARG              how to show multi-commodity amounts:
+                               'wide[,WIDTH]': all commodities on one line
+                               'tall'        : each commodity on a new line
+                               'bare'        : bare numbers, symbols in a
+                               column
+     --base-url=URLPREFIX      in html output, generate hyperlinks to
+                               hledger-web, with this prefix. (Usually the base
+                               url shown by hledger-web; can also be relative.)
+  -O --output-format=FMT       select the output format. Supported formats:
+                               txt, html, csv, tsv, json, svg.
+  -o --output-file=FILE        write output to FILE. A file extension
+                               matching one of the above formats selects that
+                               format.
+     --view                    write output to FILE, or to view.FMT in
+                               hledger's cache directory, and open it in the
+                               system's default viewer for its format (eg a web
+                               browser for html). The default format is html.
+     --chart[=KIND,net,SCALE]  show a chart: instead of the table (txt),
+                               above it (html), or as data (csv, tsv, json).
+                               KIND: diverging (sections above and below zero;
+                               the default) or grouped (sections side by side).
+                               net: also draw the net total (a line, or marks
+                               in text charts). SCALE: the amount that fills
+                               the chart (eg 1000 or 1000 USD; one per
+                               commodity), for comparable charts.
+  -w --width=N                 with --chart: draw the chart N characters wide
+                               (default: the terminal width)
 ```
 
 This command displays an [income
@@ -4084,7 +4376,7 @@ price](hledger.md#finding-market-price).
 Price amounts are always displayed with their full precision, except for
 reverse prices which are limited to 8 decimal digits.
 
-Prices can be filtered by a date:, cur: or amt: query.
+Prices can be filtered by a date:, cur:, amt: or find: query.
 
 Generally if you run this command with \--infer-market-prices
 \--show-reverse \--show-aliases, it will show the same prices used
@@ -4127,8 +4419,8 @@ naturally with [getprices](#getprices). Only prices declared with P
 directives are counted; prices inferred with `--show-reverse` or
 `--infer-market-prices` are ignored.
 
-Queries (`cur:`, `date:`, `amt:`) can be used to narrow the prices that
-are summarised.
+Queries (`cur:`, `date:`, `amt:`, `find:`) can be used to narrow the
+prices that are summarised.
 
 #### print
 
@@ -4514,10 +4806,12 @@ Flags:
                             cache directory, and open it in the system's
                             default viewer for its format (eg a web browser for
                             html). The default format is html.
-     --chart[=SCALE]        show a chart: instead of the table (txt), above
-                            it (html), or as data (csv, tsv, json). SCALE: the
-                            amount that fills the chart (eg 1000 or 1000 USD;
-                            one per commodity), for comparable charts.
+     --chart[=net,SCALE]    show a chart: instead of the table (txt), above
+                            it (html), or as data (csv, tsv, json). net: also
+                            draw the net total (a line, or marks in text
+                            charts). SCALE: the amount that fills the chart (eg
+                            1000 or 1000 USD; one per commodity), for
+                            comparable charts.
 ```
 
 The register command displays matched postings, across all accounts, in
@@ -4540,6 +4834,10 @@ $ hledger register checking
 ```
 
 With `--date2`, it shows and sorts by secondary date instead.
+
+Postings with a zero amount (including amounts inferred from a balance
+assignment) are not shown by default; use the `--empty`/`-E` flag to see
+them.
 
 For performance reasons, column widths are chosen based on the first
 1000 lines; this means unusually wide values in later lines can cause
@@ -4597,8 +4895,9 @@ $ hledger register --monthly income
 2008/06                 income:gifts                           $-1          $-2
 ```
 
-Periods with no activity, and summary postings with a zero amount, are
-not shown by default; use the `--empty`/`-E` flag to see them:
+Here too, periods with no activity, and summary postings with a zero
+amount, are not shown by default; use the `--empty`/`-E` flag to see
+them:
 
 ```
 $ hledger register --monthly income -E
@@ -4683,9 +4982,10 @@ account type\'s colour (starting from its balance before the report
 period, with `-H`), at most eight of them, the smallest combined into
 \"other\". A text chart has a row per posting, with the accounts\'
 running totals stacked. With a report interval, it is each account\'s
-amount in each period, as stacked bars, with the period\'s total. With
-`--chart -O csv` (or tsv or json) it shows the chart\'s data. See also
-[Balance charts](#balance-charts).
+amount in each period, as stacked bars, with the period\'s total. Charts
+draw the overall running total (with several accounts) or the periods\'
+totals only with `--chart=net`. With `--chart -O csv` (or tsv or json)
+it shows the chart\'s data. See also [Balance charts](#balance-charts).
 
 #### roi
 
@@ -4720,23 +5020,50 @@ Price directives will be taken into account if you supply appropriate
 `--cost` or `--value` flags (see [Value
 reporting](https://hledger.org/hledger.html#value-reporting)).
 
-Note, in some cases this report can fail, for these reasons:
+Some special cases of IRR have no solution in the usual sense, and are
+reported as:
 
-- Error (NotBracketed): No solution for Internal Rate of Return (IRR).
-  Possible causes: IRR is huge (\>1000000%), balance of investment
-  becomes negative at some point in time.
-- Error (SearchFailed): Failed to find solution for Internal Rate of
-  Return (IRR). Either search does not converge to a solution, or
-  converges too slowly.
-- Error: Cannot compute the time-weighted return for DATES (PART): the
+- 0%, when there are no cash flows, or when they all fall on the same
+  day and add up to zero (nothing is gained or lost, and no time passes)
+- -100%, when money is put in, but nothing comes out of the investment
+  or is left in it (all of it is lost). A total loss is -100% however
+  long the money was invested, even for a day. (But a partial loss
+  within one day is an error, below, since its annual rate depends on
+  how much time passes.)
+
+In some cases a rate of return can\'t be computed. Then its cell in the
+report shows `error`, the rest of the report is still shown, and the
+reasons (each with its period) are printed after it as a warning. The
+reasons can be:
+
+- No solution for Internal Rate of Return (IRR). Possible causes: IRR is
+  huge (\>1000000%), balance of investment becomes negative at some
+  point in time.
+- No solution for Internal Rate of Return (IRR), because money only came
+  out of the investment in that period (or is still in it at the end),
+  and none was put in (counting its value at the start as put in), so
+  the IRR is infinite.
+- No solution for Internal Rate of Return (IRR), because all of a
+  period\'s cash flows (including the values at its start and end) fall
+  on the same day, so no time passes for the gain or loss to happen in.
+- Failed to find solution for Internal Rate of Return (IRR). Either
+  search does not converge to a solution, or converges too slowly.
+- Cannot compute the time-weighted return for DATES (PART): the
   investment\'s value at the start (\...) plus deposits (\...) is
   negative. Possible cause: the balance of the investment becomes
   negative, eg more is sold than is held (a short position).
+
+And in some cases the whole report can\'t be produced:
+
 - Error: Could not value the investment on DATE: no market price \... is
   known for COMMODITY on or before that date. A holding has no market
   price, and none of the investment\'s transactions on or before that
   date records a price for buying or selling it. Add a P directive for
   it, or record the price of its purchase.
+- Error: Period \... has multiple commodities: \... The investment, its
+  cash flows or its profit and loss are in more than one commodity. Use
+  \--value to convert them to one (eg
+  `--value=end,$ --infer-market-prices`).
 
 Examples:
 
@@ -4847,8 +5174,11 @@ in the example below would be classifed as:
 If your journal records [lots](#lots-and-capital-gains), each disposal
 transaction has a realised gain posting, by default to `revenues:gain`.
 Make sure `--pnl` matches that account, eg `--pnl revenues:gain`, so
-realised gains are counted as profit rather than as cash flows out of
-the investment.
+realised gains are counted as profit. Cash flows are measured at the
+investment postings\' cost, which for lots is their cost basis, so
+without `--pnl` a sale is a withdrawal of its cost basis only, and its
+gain is not counted at all: IRR and TWR will understate the return (eg
+showing 0% for a buy and a sale at a profit).
 
 ##### IRR and TWR explained
 
@@ -4982,14 +5312,16 @@ reports, or in a spreadsheet:
 
 The values can be checked with `hledger balance`: the value at the end
 of a day D is the investment\'s historical balance at the end of that
-day, valued then. For example, with `--value=then,$`:
+day, valued then. For example, if you ran `roi --value=then,$`, check
+the value at the end of day D with:
 
 ```
 $ hledger balance --historical --value=end,$ -e D+1 INVESTMENTQUERY
 ```
 
-(where `D+1` is the day after D). Holdings which have no market price
-are the exception, as `roi` values them at the price of their latest
+(where `D+1` is the day after D; `--value=end` values at the end of the
+report period, which is day D). Holdings which have no market price are
+the exception, as `roi` values them at the price of their latest
 purchase or sale.
 
 **When each matters**
@@ -5221,6 +5553,81 @@ journal
   ...
 ```
 
+#### init
+
+Create starter files for a new hledger setup, or add missing ones to an
+existing setup.
+
+```
+Flags:
+     --layout=LAYOUT       which file layout to write: simple, default, years
+                           (default: default)
+     --dry-run             just show the files that would be created
+```
+
+With no argument, or a directory argument, `init` writes a set of files
+in that directory (the current directory by default), creating it if
+needed. Which files depends on the layout chosen with `--layout`. Note,
+these are just to help you get started; you can always change the file
+layout to suit your needs.
+
+**simple**:
+
+Just one file. Good if you want simplicity and manual data entry.
+
+- `main.journal` - the journal file, with optional declarations
+
+**default** (the default):
+
+Declarations are kept separate; subdirectories and starter scripts for
+data-fetching are provided. This is a good maintainable layout that
+hledger commands understand well.
+
+- `main.journal` - the main journal file, with a few example
+  transactions
+- `accounts.journal`, `commodities.journal`, `payees.journal` -
+  declarations
+- `data/` - downloaded CSV files go here, with `data/getdata`, a starter
+  script for [get](#get)
+- `prices/` - market prices go here, with `prices/getprices`, a starter
+  script for [get](#get)
+- `rules/` - CSV rules files go here
+- an example CSV file and rules file
+
+**years**:
+
+Like default, but each year has its own journal file. This gives you a
+choice of loading all years or one year at a time (see [close](#close)).
+It makes life a little more complicated, but it is worthwhile if you
+have enough data that a single file becomes slow on your machine; or if
+you want to compartmentalise the data for other reasons.
+
+- `YEAR.journal` (eg `2026.journal`) - this year\'s journal, with a few
+  example transactions.
+- `all.journal` - includes all the year journals, for multi-year reports
+- the same declaration files, directories and examples as default
+
+With a journal file argument (a path ending with `.journal`, `.j`,
+`.hledger` or `.ledger`), you\'ll get the simple layout, written to that
+file.
+
+Files that already exist are never changed; they are skipped, with a
+warning. So you can run `init` again to add missing files. After writing
+the files, it suggests some next steps.
+
+These and other file layouts can also be seen in the hledger repo\'s
+[examples/file-layouts](https://github.com/hledgerorg/hledger/tree/main/examples/file-layouts)
+directory.
+
+Examples:
+
+```
+$ hledger init --dry-run       # show what would be created in the current directory
+$ hledger init ~/finance       # create a standard setup in ~/finance
+$ hledger init --layout years ~/finance  # create a setup with a journal per year in ~/finance
+$ hledger init 2026.journal    # create a single journal file
+```
+
 #### check
 
 Check that your data is valid, using hledger\'s built-in correctness
@@ -5241,6 +5648,7 @@ output and a zero exit code if all is well. Eg:
 hledger check                      # run default checks
 hledger check -s                   # run default and strict checks
 hledger check ordereddates payees  # run default checks and two others
+hledger check 'assert none daily  type:A balance:<0'  # run default checks and a custom rule
 ```
 
 If you are an Emacs user, you can also configure flycheck-hledger to run
@@ -5264,14 +5672,18 @@ commands:
   converting amounts to cost. This ensures that each transaction\'s
   journal entry is well formed.
 
-- **assertions** - all balance assertions in the journal are passing.
-  [Balance assertions](#balance-assertions) are a strong defense against
-  errors, catching many problems. This check is on by default, but if it
+- **assertions** - all balance assertions and assert directives in the
+  journal are passing. [Balance assertions](#balance-assertions) are a
+  strong defense against errors, catching many problems; [assert
+  directives](#assert-directive) check standing rules, like \"no asset
+  account is ever negative\". This check is on by default, but if it
   gets in your way, you can disable it temporarily with `-I` or
   `--ignore-assertions`, or as a default by adding that flag to your
   config file. If you put it in your config file, you can override that
-  with `-s`/`--strict` or `hledger check lots`. When a journal has both
-  kinds of problem, lot errors are reported before assertion failures.
+  with `-s`/`--strict` or `hledger check assertions`. When a journal has
+  both kinds of problem, lot errors are reported before assertion
+  failures, and balance assertion failures before assert directive
+  failures.
 
 - **lots** - all [lot](#lots-and-capital-gains) entries are valid.
   Checks lot posting classifications, lot movements, that an acquisition
@@ -5324,10 +5736,10 @@ command:
   too strict.
 
 - **ordereddates** - within each file, transactions must be ordered by
-  date. This is a simple and effective error catcher. It\'s not included
-  in strict mode, but you can add it by running
-  `hledger check -s ordereddates`. If enabled, this check is performed
-  before balance assertions.
+  date. (Forecast transactions are not checked.) This is a simple and
+  effective error catcher. It\'s not included in strict mode, but you
+  can add it by running `hledger check -s ordereddates`. If enabled,
+  this check is performed before balance assertions.
 
 - **recentassertions** - all accounts with balance assertions must have
   one that\'s within the 7 days before their latest posting. This will
@@ -5344,6 +5756,25 @@ command:
   each account can be matched by a unique short name, easier to remember
   and to type.
 
+##### Assert rules
+
+You can also check custom rules, written like [assert
+directives](#assert-directive). Give each one as a single quoted
+argument, written exactly as the directive would be written in the
+journal. Eg:
+
+```
+hledger check 'assert none daily  type:A balance:<0'
+hledger check 'assert some monthly  income:salary' 'assert none  assets:oldbank date:2025-'
+```
+
+This is a convenient way to try out a rule before adding it to the
+journal, or to check rules you don\'t want to keep there. Unlike assert
+directives, these rules check all of the data files read, combined (not
+each file tree separately), and they are checked even with `-I`. They
+are checked after any other checks requested. (A plain `assert`
+argument, with nothing after it, is short for the `assertions` check.)
+
 ##### Custom checks
 
 You can build your own custom checks with [add-on command
@@ -5353,9 +5784,6 @@ Scripting](scripting.html). Here are some examples from
 
 - **hledger-check-tagfiles** - all tag values containing `/` exist as
   file paths
-
-- **hledger-check-fancyassertions** - more complex balance assertions
-  are passing
 
 #### diff
 
@@ -6335,7 +6763,8 @@ food\" or \"money borrowed from Frank\".
 
 Account names are flexible. They may be capitalised or not; they may
 contain letters, numbers, punctuation, symbols, or single spaces; they
-may be in any language.
+may be in any language. Their parts, separated by `:`, can\'t be empty;
+so an account name can\'t begin or end with `:`, or contain `::`.
 
 Typically we use the five traditional accounting categories as the
 starting point for account names. In english they are:
@@ -6665,6 +7094,9 @@ cleaning up old entries. You can disable them temporarily with the `-I`
 or `--ignore-assertions` flag, which can be useful for troubleshooting
 or for reading Ledger files. (Note: this flag currently does not disable
 balance assignments, described below).
+
+To check rules which should hold at all times, such as \"no asset
+account is ever negative\", see [assert directives](#assert-directive).
 
 ##### Assertions and ordering
 
@@ -7004,7 +7436,7 @@ They are explained elsewhere, but here\'s a quick reference:
                                and which have an equivalent cost posting in the transaction
      ptype                  -- appears on lot postings, with their type (acquire, dispose, etc.)
      feesplit-posting       -- appears on fee parts split off a lot transfer posting
-     lotsplit-posting       -- appears on extra parts of a posting split across several lots
+     lotsplit-posting       -- appears on the parts of a posting split across several lots (with --lots)
      lot-parent-assertion   -- appears on postings carrying a balance assertion moved
                                from a posting that was split across several lots
 
@@ -7067,8 +7499,8 @@ When you read several file trees (with several `-f` options), hledger
 reads and processes each one separately, then combines them. So one file
 tree can\'t change how another\'s entries are read: account and
 commodity aliases, decimal marks, transaction balancing, balance
-assertions, auto postings, forecast transactions and lot tracking all
-work within each file tree.
+assertions and assert directives, auto postings, forecast transactions
+and lot tracking all work within each file tree.
 
 But a few declarations reach all file trees (\"all files\" in the table
 below):
@@ -7115,8 +7547,11 @@ types, and market prices.
 | **[`=`](#auto-postings)** | Generates extra postings (after matched postings), with [`--auto`](#auto-postings). (Does not see sibling files: [#1212](https://github.com/hledgerorg/hledger/issues/1212).) | file tree |
 | **[`~`](#periodic-transactions)** | Generates future transactions (after latest transaction in file tree, by default), with [`--forecast`](#--forecast). | file tree |
 | **[`~`](#periodic-transactions)** | Generates budget goals and actual/goal percentages, with [`balance --budget`](#budget-report). | all files |
+|  | <br>**Checks data:** |  |
+| **[`assert`](#assert-directive)** | Declares a [standing rule](#assert-directive), a query that must match no rows or some rows, checked like balance assertions. | file tree |
 |  | <br>**File reading (legacy/deprecated):** |  |
 | [`apply account`](#apply-account-directive) | Prepends a common parent account to all following account names, until `end apply account`. | rest of file + subfiles |
+| [`apply year`](#apply-year-directive) | Sets a default year for following yearless dates, until `end apply year`. | rest of file + subfiles |
 | [`D`](#d-directive) | Sets a default commodity for following no-symbol amounts. Also sets its parsing decimal mark (overridden by `commodity` or `decimal-mark`) and display style (overridden by `commodity`). | rest of file + subfiles |
 | [`Y`](#y-directive) | Sets a default year for following yearless dates. | rest of file + subfiles |
 | [other](#other-ledger-directives) | These other Ledger directives are accepted but ignored. |  |
@@ -7199,7 +7634,10 @@ name or its leading components, exactly and case sensitively;
 
 To declare multiple aliases, add more `alias:` tags. A Ledger-style
 `alias` subdirective, indented below the account directive, is also
-accepted, and treated as an `alias:` tag.
+accepted, and treated as an `alias:` tag. To list the accounts with
+their aliases, run `hledger accounts --show-aliases`; to find the
+account(s) with a certain alias, run
+`hledger accounts --show-aliases ALIAS`.
 
 An alias affects the entries which follow it, in the current file and
 any files it includes (see [directive scopes](#directive-scopes)), until
@@ -7653,6 +8091,195 @@ accounts command, eg something like:
 $ hledger accounts --types -1 --alias assets=bassetts
 ```
 
+#### `assert` directive
+
+In addition to the point-in-time [balance
+assertions](#balance-assertions) in transaction entries, you can use
+`assert` directives to declare more general **journal assertions**.
+These are special [queries](#queries) asserting that certain report
+results do or do not exist at specified times. Like balance assertions,
+hledger checks these each time it reads the journal, unless you use
+`--ignore-assertions` or `-I`. You can declare conditions or goals that
+you want to be upheld, and whenever hledger reads the journal, if any
+rule is broken, it will report an error. Think \"guard rails for your
+finances\". (Note, a rule is only as good as its query, so test your new
+rules.)
+
+The syntax is:
+
+    assert (none|some)[ PERIODEXPR][  QUERY]
+
+Ie, the `assert` keyword followed by `none` or `some`, then an optional
+period expression specifying when to check the assertion, then a
+two-or-more-spaces delimiter and a query specifying which postings or
+report rows to look for. The query is written as on the command line,
+with quotes around terms containing spaces. A `;` comment can follow.
+
+A rule with a report interval can be followed by indented `skip` lines,
+each naming a date or period whose checks should be skipped, with an
+optional comment (useful for recording the reason). These skip checks,
+not data: postings in a skipped period still count in later balances. As
+usual, a range\'s end date is exclusive. Eg:
+
+```
+assert none daily  type:A balance:<0       ; no asset account is ever negative
+  skip 2026-03-04..2026-03-08              ; transfer delayed by the bank holiday
+  skip 2026-05                             ; moving house
+```
+
+A check is skipped if a date in a `skip` line is among the dates it
+examines. For a rule with a `balance:` term and no `change:` term, that
+is the period\'s last day (where its balance is tested); for other
+rules, it\'s any day in the period.
+
+Here are some examples. (Aligning is optional; just remember to put at
+least two spaces before each query.):
+
+```
+assert none                                                                                ; no postings exist
+assert some                                                                                ; some postings exist
+
+; journal maintenance
+assert some                         desc:'opening balances'                                ; the journal has an opening balances entry
+assert none                         assets:oldbank date:2025-                              ; nothing is posted to a closed account
+assert some                         assets:checking date:'-7 days..'                       ; bank data has been imported/added recently
+
+; income
+assert some monthly to this month   income:salary                                          ; there's a salary transaction in each past month
+assert none monthly to this month   income:salary change:<2000                             ; at least this much was earned in each past month
+assert none monthly to this month   income:salary change:>-2000                            ; a more careful signed test, handling contrabalances & sign typos
+assert some monthly to this month   desc:invoice any:'receivable amt:>0'                   ; an invoice was sent in each past month
+assert some monthly to this month   desc:'payment for.*invoice'                            ; an invoice payment was received in each past month
+assert none                         assets:receivable balance:>15000                       ; unpaid invoices are less than this, currently
+
+; assets
+assert none daily                   type:A balance:<0                                      ; no asset account is ever negative (at end of day), in any commodity
+assert none daily                   assets:savings balance:<+10000                         ; savings never drop below this much
+assert some                         assets:savings balance:>=+20000                        ; savings hold at least this much, currently
+assert some monthly to this month   not:tag:clopen assets:investments depth:2 change:>300  ; at least this much was invested in each past month (ignoring closing/opening entries)
+
+; assets and liabilities
+assert some                         taxes type:AL depth:0 balance:>0                       ; estimated tax savings exceed estimated tax due, currently
+
+; liabilities
+assert some monthly to this month   liabilities:card amt:>0 any:'assets amt:<0'            ; a credit card payment was made in each past month
+assert none monthly                 liabilities:card balance:<-3000                        ; no month ends with more than this much owed on the credit card
+assert none                         liabilities:card balance:<-500                         ; current credit card balance is less than this
+
+; expenses
+assert none                         expenses:misc amt:>+10                                 ; no single misc expense is larger than this (in any currency)
+assert none monthly                 expenses:dining change:>+$300                          ; no month has more than this much $ dining expense
+assert none monthly                 expenses:dining depth:2 change:>+$300                  ; the same, but include subaccounts like expenses:dining:fine
+```
+
+Most query terms, like `desc:`, `acct:`, or `amt:`, select postings.
+[`balance:` and `change:`](#balance-and-change-queries) terms instead
+test the balance or change of the accounts those postings are in.
+
+##### How assert rules work
+
+Assert rules are checked whenever the journal is read: by every command,
+and by hledger-ui and hledger-web when they reload (unless disabled with
+`-I`/`--ignore-assertions`, eg while you work on a failing rule). This
+happens after the journal is fully processed (after auto postings,
+transaction balancing, balance assertions and lot calculation), so rules
+see generated postings and lot subaccounts, and [forecast
+transactions](#forecasting) when `--forecast` is used. Rules are checked
+in the order they were read, and the first rule that fails stops
+reading, with an error.
+
+Their scope is the [file tree](#directive-scopes): an assert rule sees
+all entries in the main file and its included files, before and after
+it, but not entries read by other `-f` options. To check some extra
+rules without adding them to the journal, give them to the
+[check](#check) command as quoted arguments: eg
+`hledger check 'assert none daily  type:A balance:<0'`.
+
+Each rule is checked as if by a [balance report](#balance),
+`hledger bal -E QUERY`, in four steps:
+
+1.  **Select postings.** The query\'s ordinary terms select and prepare
+    postings as `balance` would: costs are ignored (amounts are summed
+    in their original commodities), and `depth:` clips account names,
+    merging subaccounts into their parent. `date:` terms don\'t select
+    postings; they limit the report period, like `-b`/`-e`.
+2.  **Calculate report rows.** The selected postings are summed by
+    account. Each row has the account\'s change during the period, and
+    its balance at the end of the period (including all earlier
+    postings, like `bal -H`). The rows are the accounts with selected
+    postings in the period, plus, when the query has a `balance:` term,
+    accounts with only earlier postings (their change is zero but their
+    balance may not be).
+3.  **Filter rows.** `change:` terms test each row\'s change, and
+    `balance:` terms test its end balance; a query can have both.
+    Without these terms every row matches, so the rule is simply about
+    whether any postings were selected.
+4.  **Test.** `none` passes if no row matches, and `some` passes if at
+    least one does.
+
+These steps are done at one or more checkpoints, in date order:
+
+- With no period expression, there is one checkpoint, covering the whole
+  journal (or the `date:` terms\' span). So `balance:` tests the
+  balances at the end of the journal, and `change:` tests the total
+  change.
+- With a [period expression](#period-expressions), each of its periods
+  is a checkpoint, and the rule must pass at every one. The periods are
+  those `bal` would show with that report interval and
+  `-b START -e END`. Eg `daily` checks each day\'s end balances or
+  changes; `monthly from 2024` checks each month from 2024 on.
+- A period with no rows passes a `none` rule and fails a `some` rule.
+- Relative dates in the period expression and query are resolved from
+  today\'s date, so a rule like
+  `assert some  assets:checking date:'-7 days..'` can start failing just
+  because time passes.
+- Daily is the smallest checking interval (`assert` does not check after
+  every transaction).
+
+So you can check \"no asset account is ever negative (at end of day)\"
+with `assert none daily  type:A balance:<0`. Without `daily`, only the
+final balances would be checked.
+
+When a rule fails, the error shows the rule, every period in which it
+failed, and up to 10 of the rows (or postings) which matched in those
+periods. Only the first failing rule is reported; others may be failing
+too.
+
+These assertions have a cost: each rule makes reading the journal
+slightly slower. Rules matching few postings cost less, and `balance:`
+rules checked daily across many accounts cost more.
+
+##### Tips for writing assert rules
+
+- **`none` gives more useful errors.** When you have a choice, prefer
+  `none`, because when it fails it shows the offending rows, whereas a
+  failing `some` rule can only say nothing matched.
+- **For more precise amount tests, add a sign and/or commodity.** A
+  plain number, as in `balance:>100`, ignores sign, and matches if any
+  commodity\'s amount does. Often that is enough, but if you want to
+  handle contrabalances or sign typos, add a sign: `balance:>+100`. And
+  to limit the test to one commodity, add its symbol, as in
+  `balance:<-$5000`, or add a `cur:` term.
+- **Subaccounts are not included by default.** Each row\'s amount is the
+  account\'s own exclusive change or balance (like `=` in a balance
+  assertion). To include subaccount balances, limit the depth: eg
+  `expenses:dining depth:2` folds `expenses:dining`\'s subaccounts into
+  it. (To fold just some accounts, use `depth:REGEX=N`.)
+- **`depth:0` folds all matched accounts into one row.** This lets you
+  test two accounts of opposite sign against each other. Eg \"savings
+  always cover the credit card debt\" is
+  `assert none daily  acct:'^(assets:savings|liabilities:card)' depth:0 balance:<0`.
+- **`date:` terms combine with the period expression\'s span.** Eg
+  `assert none monthly  assets date:2026- balance:<0` means the same as
+  `assert none monthly from 2026  assets balance:<0`. `to thismonth` is
+  useful for \"every past month\" rules, excluding the current
+  incomplete month.
+- **Avoid `not:date:` in rules with a `balance:` term.** It does not
+  skip that date\'s check, it removes that date\'s postings from all
+  later balances. Use `skip` lines instead.
+- **Account names are matched after [account aliases](#account-aliases)
+  have been applied**, as in reports.
+
 #### `comment` directive
 
 A line containing just `comment` causes all following lines to be
@@ -7755,97 +8382,107 @@ be queryable but won\'t be shown in `print` output, even with
 
 ##### Commodity aliases
 
-An `alias:` tag on a commodity directive declares an alias (an alternate
-symbol) for the commodity. You can add more `alias:` tags to declare
-more aliases. Symbols containing spaces or other special characters
-should be enclosed in double quotes. Here USD has three aliases:
+An `alias:` tag on a commodity directive declares another symbol/name
+for that commodity. You can add several (quoting any that contain spaces
+or other special characters, [as usual](#commodity)):
 
 ```
 commodity USD 1.00    ; alias: $, alias: US$, alias: "us dollars"
 ```
 
 When hledger reads the journal, amounts written with an alias are
-converted to the commodity. So they combine with it in reports, and a
-transaction can balance across them. This is useful eg if your bank
-data, manual entries and downloaded market prices use different symbols
-for the same currency. Choose the symbol you want to see in reports as
-the commodity.
+converted to the canonical commodity. So they combine with it in
+reports, and a transaction can balance across them. This helps when, eg,
+your bank data, manual entries and downloaded market prices use
+different symbols for the same currency. Declare the symbol you want
+reports to show, and the others as its aliases.
 
-Commodity aliases and [`P` market prices](#p-directive) both allow
-converting between commodity symbols. When should you use one or the
+Some details:
+
+- `print` shows amounts as they were written; `print -x` shows them
+  converted to the canonical commodity.
+- [`cur:`](#cur-query) queries match the canonical symbol, not the
+  aliases (with the above declaration, `$5` would be matched by
+  `cur:USD`, and not by `cur:'\$'`).
+- An alias can\'t have aliases of its own, and the same alias can\'t be
+  declared on two different commodities.
+
+###### Commodity units
+
+A commodity alias can also specify a quantity. Amounts written with the
+alias are divided by this quantity (and their unit costs and market
+prices are multiplied by it). This is useful for expressing
+differently-sized units of a commodity. Eg:
+
+```
+commodity 1.00 hrs  ; alias: 60 min
+commodity $1.00     ; alias: 0.001 K, alias: 0.000001 M
+```
+
+(Avoid decimal commas here, which would end the tag\'s value; use `.`,
+or exponential notation, `alias: 1E-6 M`.)
+
+You can report in any of these units, eg with `-X min` or `-X M`
+(valuation, described later).
+
+Note, these units keep the symbol placement they were declared with, but
+inherit the canonical commodity\'s number format and
+display/transaction-balancing precisions. If you want them to have a
+different display style, eg more decimals to make small quantities
+visible, give them a `commodity` directive too:
+
+```
+commodity $1.00      ; alias: 0.001 K, alias: 0.000001 M
+commodity 1.000 K
+commodity 1.000000 M
+```
+
+When the conversion gives a repeating decimal (like 1/60 hour per
+minute), it is stored internally at maximum precision (255 decimals, see
+[Amount arithmetic](#amount-arithmetic)). To keep costs and balance
+assertions exact, a unit cost on such an amount is replaced by the exact
+total cost (`10 min @ $1` becomes `0.1666... hrs @@ $10`), and [balance
+assertions](#balance-assertions) add up the alias amounts before
+converting them (so three `10 min` amounts satisfy a `= 0.5 hrs`
+assertion).
+
+###### Commodity aliases or market prices?
+
+Both let you convert between symbols. When should you use one or the
 other ?
 
-- Use an alias when two symbols are the same thing in different names or
-  units (like `$` and `USD`, or `megabytes` and `kilobytes`); amounts
-  written with an alias are converted automatically to the commodity\'s
-  canonical symbol.
-- Use a P directive when they are different things with an exchange
-  rate, even a fixed rate (like AI tokens and kWh); amounts with these
-  commodities are converted only on request, by
-  [valuation](#value-reporting).
+Use a commodity alias when the symbols mean the same thing in different
+names or units (`$` and `USD`, `min` and `hrs`). The conversion happens
+always and automatically.
 
-`print` still shows the amounts as they were written; `print -x` shows
-them converted, in the commodity\'s display style. In queries,
-[`cur:`](#cur-query) matches amounts written with an alias as the
-commodity, not the alias. Aliases are accepted by
-`hledger check commodities`.
+Use a [`P` directive](#p-directive) when they are different things with
+an exchange rate, even a fixed one. The conversion happens only when you
+ask for it.
 
-An alias can also have a quantity, for a unit of a different size. This
-is the number of alias units equal to one unit of the commodity. Amounts
-written with the alias are divided by it, and their unit costs and
-market prices are multiplied by it. The converted amounts get the
-commodity\'s display precision (or more, if needed to show an exactly
-converted amount fully), which is also how they count in [transaction
-balancing](#how-balancing-is-checked). Eg, here a kilobuck is 1000
-dollars and an hour is 60 minutes:
+###### Commodity alias scope
 
-```
-commodity USD 1.00    ; alias: 0.001 kilobucks
-commodity h 1.00      ; alias: 60 min
-```
+Commodity aliases (with or without a quantity) work in two ways, with
+different scopes:
 
-The quantity is used exactly as written. If converting to the commodity
-needs a repeating decimal (like 1/60 hours per minute), each converted
-amount is rounded at the 255th decimal place (see [Amount
-arithmetic](#amount-arithmetic)), far beyond the displayed decimal
-places. hledger keeps this from affecting costs and balance assertions:
-an amount\'s unit cost is replaced by its total cost, which stays exact
-(`10 min @ $1` becomes `0.1666... h @@ $10`), and [balance
-assertions](#balance-assertions) add up the amounts written in the alias
-before converting them (so eg three `10 min` amounts satisfy a `= 0.5 h`
-assertion). If your journal uses decimal commas, remember that a comma
-ends a tag\'s value; you can write a fractional quantity with an
-exponent instead, eg `alias: 1E-3 kilobucks`.
-
-You can also show amounts in an alias, with `-X`, eg `-X min` or
-`-X kilobucks`. An alias is displayed with its commodity\'s number
-format (precision, decimal mark and digit groups), and with its symbol
-placed as in the amounts written with it (or as its commodity\'s, if
-there are none). To give an alias a different display style, add a
-`commodity` directive for it too:
-
-```
-commodity USD 1.00    ; alias: 0.001 kilobucks
-commodity 1.000 kilobucks
-```
-
-An alias can\'t have aliases of its own, and if the same alias is
-declared on two different commodities, hledger reports an error.
-
-To use the same commodity aliases with several journals, put the
-`commodity` directives in a file which they
-[`include`](#include-directive). (Aliases convert only the amounts in
-their own [file tree](#directive-scopes), so a file added with an extra
-`-f` option won\'t convert the other files\' amounts. Its aliases can
-still be used for [valuation](#finding-market-price), eg with `-X`.)
+- When hledger reads the journal, they convert the amounts written with
+  them, in their own [file tree](#directive-scopes) only (before or
+  after the directive). A file read with another `-f` option is a
+  separate file tree, so its amounts are not converted. To share aliases
+  between journals, put the `commodity` directives in a file which they
+  all [`include`](#include-directive) (or which includes them all).
+- With `-X`, they also act as fixed exchange rates in all file trees, as
+  a last resort when market prices can\'t do the conversion (see
+  [Finding market price](#finding-market-price)). Eg `-X USD` can
+  convert `$` amounts in another file tree that didn\'t declare that
+  alias.
 
 ##### Commodity error checking
 
 In [strict mode](#strict-mode) (`-s`/`--strict`) (or when you run
 `hledger check commodities`), hledger will report an error if an
-undeclared commodity symbol is used. (With one exception: zero amounts
-are always allowed to have no commodity symbol.) It works like [account
-error checking](#account-error-checking) (described above).
+undeclared commodity symbol is used (aliases count as declared).
+There\'s one exception: zero amounts are always allowed to have no
+commodity symbol.
 
 #### `decimal-mark` directive
 
@@ -7949,6 +8586,9 @@ with one exception: `**` does search non-top-level dot directories. If
 this causes problems, make your glob pattern more specific (eg
 `**.journal` instead of `**`).
 
+To see all the files being read, and which file includes each one, run
+`hledger files --tree`.
+
 If you are using many, or deeply nested, include files, and have an
 error that\'s hard to pinpoint: a good troubleshooting command is
 `hledger files --debug=6` (or 7).
@@ -7995,7 +8635,7 @@ reporting](#value-reporting).
 `payee PAYEE NAME`
 
 This directive can be used to declare a limited set of payees which may
-appear in [transaction descriptions](#descriptions). The [\"payees\"
+appear in [transaction descriptions](#description-1). The [\"payees\"
 check](#check) will report an error if any transaction refers to a payee
 that has not been declared. (This is quite a strict check, and not often
 used.)
@@ -8276,7 +8916,7 @@ decide if you want to use them.
 
 ##### Amount expressions
 
-*Since 1.99.6; experimental*
+AKA \"inline math\". *Since 1.99.6*
 
 A posting amount can also be a simple arithmetic expression, which
 hledger calculates when reading the journal. This saves doing sums by
@@ -8298,7 +8938,7 @@ hand, and records how an amount was arrived at:
 ```
 
 Downsides: Complicates standard bookkeeping notation; could obscure a
-posting\'s true amount. Likely to prevent other apps from reading your
+posting\'s true amount. Makes it harder for other apps to read your
 journal.
 
 ###### Amount expression syntax
@@ -8312,13 +8952,20 @@ journal.
 - `+` and `-` need amounts in the same commodity. You can write the
   commodity just once, since a plain number takes the other side\'s
   commodity: `$10 + 5` is \$15.
-- `*` needs a plain number on one side, eg `$800.00 * 0.05` or
-  `3 * $4.99`. `/` needs a plain number on the right, eg `$100.00 / 3`.
+- `*` and `/` need a plain number on at least one side, eg
+  `$800.00 * 0.05`, `3 * $4.99` or `$100.00 / 3`. The result is in the
+  other side\'s commodity. So a plain number divided by an amount is in
+  that amount\'s commodity, as in Ledger; this is handy for inverting an
+  exchange rate: `1 / 1.25 EUR` is 0.80 EUR.
 - A cost, lot annotation or balance assertion can follow an expression,
   and applies to its result: `10 EUR + 5 EUR @ $1.10` is 15 EUR, costing
   \$1.10 each.
-- Expressions can be used only in posting amounts, not in costs, balance
-  assertions, directives, or auto posting rule multipliers (`*AMT`).
+- A [cost](#costs) can be an expression too, eg `1 GBP @ (1 / 1.14 EUR)`
+  or `3 AAPL @@ $450 + $5`.
+- Expressions can be used only in posting amounts (in journal format, or
+  in [CSV rules](#amount-field)) and transacted costs, not in cost basis
+  annotations, balance assertions, directives, or auto posting rule
+  multipliers (`*AMT`).
 
 ###### Amount expression rounding
 
@@ -8345,6 +8992,12 @@ So:
   directive](#d-directive), if any, as usual. It is then like any other
   plain number after a `D` directive, whose decimal places count: after
   `D $1,000.00`, `5 / 2` is \$2.50.
+
+A cost calculated with `*` or `/` is not rounded, since a rounded rate
+could be far off (`$10 / 1.14` would be \$9). hledger keeps it exact,
+and shows it with all its decimal places, or 8 if it\'s a repeating
+decimal (more if written), eg `1 GBP @ $10 / 1.14` prints as
+`1 GBP @ $8.77192982`.
 
 The rounded amount is what hledger stores (see also [Where hledger
 divides](#where-hledger-divides)). So a split that doesn\'t divide
@@ -8547,6 +9200,9 @@ is equivalent to:
     home:cash          $-10
 ```
 
+(If the parent account name ends with a colon (`apply account home:`),
+it is ignored, as in Ledger.)
+
 `account` directives are also affected, and so is any `include`d
 content.
 
@@ -8566,9 +9222,9 @@ portable, and less trustworthy in an audit.
 
 `Y YEAR`
 
-or (deprecated backward-compatible forms):
+or (deprecated backward-compatible form):
 
-`year YEAR` `apply year YEAR`
+`year YEAR`
 
 The space is optional. This sets a default year to be used for
 subsequent dates which don\'t specify a year. Eg:
@@ -8597,6 +9253,33 @@ trustworthy in an audit. Such dates can get separated from their
 corresponding Y directive, eg when evaluating a region of the journal in
 your editor. A missing Y directive makes reports dependent on today\'s
 date.
+
+##### `apply year` directive
+
+`apply year YEAR` sets a default year like [`Y`](#y-directive), but only
+until a matching `end apply year` directive (or the end of the current
+file). `end apply year` restores the default year that was in effect
+before the matching `apply year`. These blocks can be nested, as in
+Ledger (which also lets a bare `end` or `end apply` close them; hledger
+requires `end apply year`). Eg:
+
+```
+Y 2009
+
+apply year 2010
+1/31   ; 2010-01-31
+  expenses  1
+  assets
+end apply year
+
+2/28   ; 2009-02-28
+  expenses  1
+  assets
+```
+
+An `end apply year` with no matching `apply year` is an error. (Before
+hledger 2, `apply year` worked like `Y`, and `end apply year` was
+ignored.)
 
 ##### Secondary dates
 
@@ -8680,14 +9363,12 @@ reports may differ from Ledger\'s if you use these.
 ```
 apply fixed COMM AMT
 apply tag   TAG
-assert      EXPR
 bucket / A  ACCT
 capture     ACCT REGEX
 check       EXPR
 define      VAR=EXPR
 end apply fixed
 end apply tag
-end apply year
 end tag
 eval / expr EXPR
 python
@@ -8696,6 +9377,10 @@ tag         NAME
 value       EXPR
 --command-line-flags
 ```
+
+Ledger\'s `assert EXPR` directive is not supported: `assert` is
+hledger\'s [assert directive](#assert-directive), which has a different
+syntax, so a Ledger-style `assert` line is an error.
 
 See also <https://hledger.org/ledger.html> for a detailed hledger/Ledger
 syntax comparison.
@@ -8850,6 +9535,10 @@ source ./Checking1.csv
 
 If the file does not exist, it is just considered empty, without raising
 an error.
+
+A rules file (and any included rules file) can have only one `source`
+rule. To read several data files, use a rules file for each; they can
+[include](#include) their common rules.
 
 The file path is resolved this way:
 
@@ -9364,11 +10053,11 @@ comment month:%{substr(%date, 1, 7)}
 comment card:%{substr(%card, -4)}
 ```
 
-Function arguments can be CSV field references (`%desc`, `%3`), [hledger
-field names](#referencing-other-fields) (`comment`), match group
-references (`\1`), double-quoted text (`"misc"`), numbers, or other
-function calls. Use `\"` for a double quote inside double-quoted text.
-Each expression\'s result has outer whitespace removed, like other
+Function arguments can be CSV field references (`%summary` or `%3`),
+[hledger field names](#referencing-other-fields) (`comment`), match
+group references (`\1`), double-quoted text (`"misc"`), numbers, or
+other function calls. Use `\"` for a double quote inside double-quoted
+text. Each expression\'s result has outer whitespace removed, like other
 interpolated values.
 
 | function | result |
@@ -9604,6 +10293,10 @@ different situations.
 If the CSV numbers have digit group marks (like `1,000.00`), see
 [`decimal-mark`](#decimal-mark).
 
+An amount value can be an [amount expression](#amount-expressions), eg
+`amount1 %price + %fee` (see [Amount signs](#amount-signs) for how this
+interacts with sign handling).
+
 ###### Setting amounts
 
 Which amount fields to use depends on how the CSV shows amounts:
@@ -9686,6 +10379,12 @@ such as COST in `amount1  AMT @ COST`):
   that is removed, making it an empty value. `"+"` or `"-"` or `"()"`
   becomes `""`.
 
+These rules don\'t apply to a value containing an arithmetic operator
+(`*`, `/`, or a `+` or `-` which is not a leading sign or an exponent
+sign as in `1e-5`), which is read as an [amount
+expression](#amount-expressions) instead. In an expression, parentheses
+group rather than negate: `-(%price + %fee)` is minus the sum.
+
 To set an amount to its absolute value, ie discard its sign, use the
 [`abs`](#functions) function, eg `amount1 %{abs(%amt)}`.
 
@@ -9718,12 +10417,26 @@ add a `commodity` directive to specify them.
 
 ##### currency field
 
-`currency` sets a currency symbol, to be prepended to all postings\'
-amounts. You can use this if the CSV amounts do not have a currency
-symbol, eg if it is in a separate column.
+`currency` sets a default commodity symbol, to be used for any posting
+(or balance) amounts which don\'t have one. You can use this if the CSV
+amounts do not have a currency symbol, eg if it is in a separate column.
+(You can also set the symbol within an amount assignment, like
+`amount %amt USD`, but sometimes it\'s more convenient to set it this
+way.) The value can be:
 
-`currencyN` prepends a currency symbol to just the Nth posting\'s
-amount.
+- a commodity symbol, like `USD` or `$` or `"Some Fund"`; this is placed
+  on the left of the number, with no space (`USD5`).
+- or a dummy amount with that symbol, like `1 USD` or `USD 1` or `1USD`,
+  showing the symbol\'s position and spacing to use. (The amount\'s
+  number style, if any, like `1.000,00 EUR`, is also used as a default
+  [display style](#commodity-display-style) for that commodity.)
+
+Note the symbol\'s placement and display style don\'t matter much when
+using `import`, since that command applies the journal\'s existing
+commodity styles to the new entries (see [Amount decimal
+places](#amount-decimal-places)).
+
+`currencyN` does the same for just the Nth posting\'s amount.
 
 ###### Setting currency/commodity
 
@@ -9753,9 +10466,9 @@ If the currency is provided as a separate CSV field:
 2023-01-01,foo,USD,123.00
 ```
 
-You can assign that to the `currency` pseudo-field, which has the
-special effect of prepending itself to every amount in the transaction
-(on the left, with no separating space):
+You can name that field `currency`; this is a special rule, which sets
+the commodity of every amount in the transaction which doesn\'t have one
+(placing the symbol on the left, with no separating space):
 
 ```
 fields date,description,currency,amount
@@ -9767,13 +10480,13 @@ fields date,description,currency,amount
     income:unknown        USD-123.00
 ```
 
-Or, you can use a field assignment to construct the amount yourself,
-with more control. Eg to put the symbol on the right, and separated by a
-space:
+To put the symbol on the right, separated by a space, give the
+`currency` rule a dummy amount showing that:
 
 ```
 fields date,description,cur,amt
-amount %amt %cur
+currency 1 %cur
+amount %amt
 ```
 
 ```
@@ -9782,8 +10495,8 @@ amount %amt %cur
     income:unknown         -123.00 USD
 ```
 
-Note we used a temporary field name (`cur`) that is not `currency` -
-that would trigger the prepending effect, which we don\'t want here.
+Or, you can use a field assignment to construct the amount yourself:
+`amount %amt %cur`.
 
 ##### balance field
 
@@ -9918,9 +10631,10 @@ When using these, there\'s two things to be aware of:
     hledger field name here (see [CSV fields and hledger
     fields](#csv-fields-and-hledger-fields)).
 
-You can also prefix a matcher with `!` to negate it. Eg `! whole foods`,
-`! %3 whole foods`, `!%description whole foods` will match if \"whole
-foods\" is NOT present.
+You can also prefix a matcher line with `!` to negate it (at the start
+of the line; you can\'t negate individual terms within the line). Eg
+`! whole foods`, `! %3 whole foods`, `!%description whole foods` will
+match if \"whole foods\" is NOT present.
 
 The pattern is, as usual in hledger, a POSIX extended regular expression
 that also supports GNU word boundaries (`\b`, `\B`, `\<`, `\>`) and
@@ -10297,6 +11011,7 @@ A number of other tools and workflows, hledger-specific and otherwise,
 exist for converting, deduplicating, classifying and managing CSV data.
 See:
 
+- <https://hledger.org/workflows.html#comparing-csv-workflows>
 - <https://hledger.org/doc.html#setups-and-workflows>
 - <https://plaintextaccounting.org> -\> data import/conversion
 
@@ -10330,9 +11045,9 @@ understand which of these steps is failing:
 2.  Top level rules (`date-format`, `fields`, `newest-first`, `skip`
     etc) are read, top to bottom. \"Top level rules\" means
     non-conditional rules. If a rule occurs more than once, the last one
-    wins; except for the `skip` rule, where the first one wins. A rule
-    written after an `include` would override the same rule in the
-    included file.
+    wins; except for the `skip` rule, where the first one wins, and the
+    `source` rule, which may occur only once. A rule written after an
+    `include` would override the same rule in the included file.
 
 3.  The CSV file is read as text. Any non-ascii characters will be
     decoded using the text encoding specified by the `encoding` rule,
@@ -11092,6 +11807,8 @@ overview of hledger\'s queries:
   `cur:USD`\
   `cur:\\$`\
   `amt:'>0'`\
+  `change:'>100'`, `balance:'<0'` (match report rows or entries by their
+  change or balance, see below)\
   `acct:groceries` (but `acct:` is the default, so we usually don\'t
   bother writing it)\
 
@@ -11152,17 +11869,122 @@ This is the default query type, so we usually don\'t bother writing the
 
 ##### amt: query
 
-**`amt:N, amt:'<N', amt:'<=N', amt:'>N', amt:'>=N'`**\
-Match postings with a single-commodity amount equal to, less than, or
-greater than N. (Postings with multi-commodity amounts are not tested
-and will always match.) `amt:` needs quotes to hide the less
-than/greater than sign from the command line shell.
+**`amt:N, amt:'<N', amt:'<=N', amt:'>N', amt:'>=N'`**, optionally with a
+commodity symbol, eg `amt:'>$100'` or `amt:'>100 EUR'`\
+Match postings with an amount equal to, less than, or greater than N.
+`amt:` needs quotes to hide the less than/greater than sign from the
+command line shell.
 
 The comparison has two modes: if N is preceded by a + or - sign (or is
 0), the two signed numbers are compared. Otherwise, the absolute
 magnitudes are compared, ignoring sign.
 
+If N has a commodity symbol (before or after the number, quoted with `"`
+if needed), only amounts in that commodity are compared; a posting with
+none doesn\'t match. Otherwise, amounts in any commodity are compared. A
+posting whose amount has several commodities matches if any one of them
+does.
+
 Keep in mind that `amt:` matches posting amounts, not account balances.
+To match accounts, or periods, by their change or balance, use
+[`change:` or `balance:`](#balance-and-change-queries).
+
+##### balance: and change: queries
+
+**`change:N, change:'<N', change:'<=N', change:'>N', change:'>=N'`**,
+**`balance:N, balance:'<N', balance:'<=N', balance:'>N', balance:'>=N'`**,
+optionally with a commodity symbol, eg `change:'>$100'` or
+`balance:'<0 EUR'`\
+Match report rows (or entries) by their summed amounts: `change:` by the
+row\'s change, the sum of its postings; `balance:` by the row\'s
+balance, the sum of all its postings up to the end of its period. Unlike
+`amt:`, which tests each posting before postings are added up, these
+test the amounts a report shows after adding them up. Eg:
+
+```
+$ hledger bal expenses change:'>100'    # expense accounts which changed by more than 100
+$ hledger bal assets balance:'<0'       # asset accounts with a negative balance
+$ hledger reg gifts -M change:'>100'    # months with more than 100 in gift expenses
+$ hledger areg checking balance:'<0'    # the transactions after which checking was overdrawn
+$ hledger print not:change:0            # entries with a tolerated imbalance or unbalanced virtual postings
+```
+
+The comparison works as with [`amt:`](#amt-query): signed if N has a +
+or - sign (or is 0), otherwise by absolute magnitude. Like `amt:`, these
+test amounts\' real signs, not the signs they are displayed with (after
+`--invert`, or the sign normalisation in `balancesheet`,
+`incomestatement` etc.); so `incomestatement change:'<-1000'` finds the
+large revenues. If N has a commodity symbol, only that commodity\'s part
+of the amount is compared, and an amount with none of it doesn\'t match.
+An amount with several commodities matches if any one of them does.
+
+`balance:` always means the actual balance, from the start of the
+journal (or of the postings matched by the other query terms), whether
+or not the report is a historical (`-H`) one. So the amounts a report
+shows are not always the ones tested; `-H` shows balances. A date span
+(`date:2026`, `-p`, `-b`/`-e`) sets the report period and does not limit
+the balance, as with `-H`. But query terms which exclude postings also
+exclude them from the balance; this includes `not:date:` and date terms
+combined with OR.
+
+What is tested depends on the kind of item being matched:
+
+- In balance reports (`balance`, `balancesheet`, `incomestatement`,
+  etc.), each account\'s own change over the report period, or its own
+  balance at the end of the report period, as shown in list mode
+  (without or with `-H`). In a multi-period report, the change is the
+  row\'s Total column, and the balance is the last column\'s (with
+  `-H`). Accounts which don\'t match are left out, as if excluded by an
+  account query. So in tree mode, a parent account is shown if it has
+  matching subaccounts, with a balance including just those; and the
+  report\'s totals and percentages include just the matching accounts.
+  To test parent accounts\' subaccount-inclusive amounts instead, limit
+  the depth, eg `bal -1 change:'>100'`. An account matched by `balance:`
+  is shown even if it had no postings in the report period.
+
+- In budget reports (`balance --budget`), rows are hidden if their
+  actual change or balance (including subaccounts) doesn\'t match. The
+  other rows, and the totals, are unchanged, since budget goals are
+  often set on parent accounts.
+
+- In `register`, `change:` tests each posting\'s amount, or with a
+  report interval, each period\'s amount; `balance:` tests the running
+  total after it (the actual balance, even without `-H`).
+
+- In `aregister`, `change:` tests each transaction\'s change to the
+  account; `balance:` tests the account\'s balance after it.
+
+- In `print` (and `descriptions`, `notes` and `codes`), both test each
+  entry\'s sum of postings (an entry has no balance), converted to cost
+  as in [transaction balancing](#transaction-balancing), including any
+  unbalanced virtual postings. Since an entry\'s real postings must
+  balance, this will be zero, or a small [tolerated
+  imbalance](#accumulated-imbalances), plus the amount of any unbalanced
+  virtual postings. (To find large transactions, use `amt:` instead, eg
+  `print amt:'>1000'`.)
+
+- In `holdings`, each line (one commodity in one account) has two
+  amounts, its units and its market value. `balance:` tests the units,
+  or with a commodity symbol, whichever of them is in that commodity (so
+  `balance:'>$1000'` tests the value). `change:` likewise tests the
+  change in units during the report period, or its value. Unlike in
+  other reports, `-V`/`-X` don\'t change which amount is tested; to test
+  the value, write its commodity symbol. With `-B`, the cost is tested
+  instead of the value (eg `holdings -B balance:'>$1000'`). The totals
+  cover just the lines shown, but Weight is still relative to all the
+  holdings.
+
+- Other commands ignore these terms.
+
+In registers, hidden rows still count in the running total or balance,
+which is the account\'s real one. (Unlike `amt:`, which excludes the
+postings themselves, so they don\'t count.)
+
+`change:` and `balance:` can be combined with other query terms only by
+AND, and negated with `not:`. They can\'t be used inside OR, a negated
+group, `any:` or `all:`. As with other query terms which aren\'t OR\'d,
+multiple terms must all match, so `change:'>100' change:'<500'` selects
+a range, and `change:'>100' balance:'<0'` requires both.
 
 ##### code: query
 
@@ -11222,16 +12044,20 @@ expression. See [Depth](#depth) for detailed rules.
 ##### find: query
 
 **`find:REGEX`**, or **`::REGEX`**\
-Match if any visible text field contains this case insensitive regular
+Match if any text field contains this case insensitive regular
 expression: the account name, the amount (as it would be displayed), the
-comment, and the transaction\'s description, code and comment. In other
-words, the text you would see in `print` output. Tags are searched as
-part of the comment text, so hidden tags and tags inherited from account
-declarations are not matched (use `tag:` for those). Or, if REGEX is
-also a valid [period expression](#period-expressions), match if the date
-is within that period. So `::amazon` finds \"amazon\" anywhere, and
-`::2024` finds \"2024\" in any field or a date in 2024. Unlike `date:`,
-this does not set the report period.
+comment, the transaction\'s description, code and comment, or the name
+or value of any tag. Tags include [hidden tags](#tag-names) and tags
+inherited from [account](#account-tags) and [commodity](#commodity-tags)
+declarations, so a match may come from a tag not shown in `print`
+output. Eg `::dispose` finds lot disposals, which have a hidden
+`ptype: dispose` tag. To see why something matched,
+`print --verbose-tags` shows the hidden tags; for inherited tags, check
+the account or commodity directive. Or, if REGEX is also a valid [period
+expression](#period-expressions), match if the date is within that
+period. So `::amazon` finds \"amazon\" anywhere, and `::2024` finds
+\"2024\" in any field or a date in 2024. Unlike `date:`, this does not
+set the report period.
 
 Multiple `find:` terms must all match, like the words of a search. Eg
 `::amazon ::2024` shows things matching both. (In a
@@ -11408,7 +12234,12 @@ rewritten postings, but `acct:^checking` does not.
 When amounts are converted to other commodities in
 [cost](#cost-reporting) or [value](#value-reporting) reports, `cur:` and
 `amt:` match the old commodity symbol and the old amount quantity, not
-the new ones.
+the new ones. `change:` and `balance:` match the converted amounts,
+except in `print` (see [balance: and change:
+queries](#balance-and-change-queries)). (With `-B` and no `--lots`, a
+sale from several [lots](#lots-and-capital-gains) may be left out by
+`cur:` or `amt:`, since it is matched as converted to cost; add `--lots`
+to match it as written.)
 
 ### Depth
 
@@ -11637,12 +12468,13 @@ places.
 
 Non-terminating decimals can arise only where hledger divides. (Journal
 amounts are written as finite decimals, and [amount
-expressions](#amount-expressions) round their results.) Here\'s when
-that happens:
+expressions](#amount-expressions) round their results, except in costs.)
+Here\'s when that happens:
 
 | When | What is divided | Visible effect |
 |---------------------------|-------------|--------------------------------|
 | Dividing in an [amount expression](#amount-expressions) (`$100.00 / 3`) | amount / number | None: the result is rounded to the entry\'s decimal places for that commodity when the journal is read, so it is exactly what `print` shows. A split that doesn\'t divide evenly makes the transaction unbalanced, unless one amount is left blank. |
+| Dividing in a [cost](#costs) expression (`@ 1 / 1.14 EUR`) | amount / number, or number / amount | None in calculations: the cost is kept exact. `print` shows a repeating decimal with 8 decimal places (more if written), so text copied from it is slightly rounded. |
 | Converting a lot\'s total [cost](#costs) (`@@`) or total [cost basis](#cost-basis) (`{{ }}`) to a unit cost | total cost / quantity | None in calculations: gains use the unrounded unit cost. Lot names and `print` show it with up to 8 decimal places (more if the cost commodity\'s display style has more), so text copied from them is slightly rounded; see [Cost basis precision](#cost-basis-precision). |
 | Inferring market prices from costs, with [`--infer-market-prices`](#--infer-market-prices-market-prices-from-transactions) | total cost / quantity | None |
 | Using a [reverse market price](#finding-market-price) | 1 / price | None |
@@ -11797,6 +12629,11 @@ Some notes:
   arithmetic](#amount-arithmetic)).
 - The imbalance account need not be declared, even in [strict
   mode](#strict-mode).
+- To list the entries with an imbalance, without generating postings,
+  you can use `hledger print not:change:0` (see [change:
+  query](#balance-and-change-queries)). (This also lists entries with
+  unbalanced virtual postings; `not:change:0 change:'<1'` would list
+  only the small imbalances.)
 - If you use this flag with [`import`](#import), the imbalance postings
   will be added to your journal too.
 
@@ -12570,6 +13407,11 @@ part: a comma, then the target commodity\'s symbol. Eg:
 this commodity, deducing [market prices](#p-directive) as described
 above.
 
+The symbol may be written in double quotes, as in a journal. To select
+the [no-symbol commodity](#commodity), write it as `""`, or leave the
+symbol empty: **`--value=now,'""'`**, **`--value=now,`**, **`-X '""'`**
+and **`-X ''`** all work.
+
 #### Valuation examples
 
 Here are some quick examples of `-V`:
@@ -13107,6 +13949,14 @@ combinations of these (see [Other lot events](#other-lot-events) below).
 These are described for lots in asset accounts; in liability accounts,
 which hold [short positions](#short-positions), the signs are reversed.
 
+Lots are calculated in date order, and entries on the same date in the
+order they are read (an included file is read at the point where it is
+included). So an entry which takes lots out of an account must come
+after the entries that put them there, even on the same date; hledger
+doesn\'t reorder entries to make lots available. When this goes wrong,
+the \"no lots available\" error names a later entry on the same date
+which would have supplied the lots, if there is one.
+
 ##### Acquire
 
 A positive lot posting in an asset account creates a new lot.
@@ -13121,13 +13971,19 @@ The asset posting\'s cost is the lot\'s cost basis; hledger balances the
 transaction and calculates gains with it. It can be written as a cost
 basis annotation (`{UNITCOST}` or `{{TOTALCOST}}`) or as a transacted
 cost (`@ UNITCOST` or `@@ TOTALCOST`); in an acquisition these mean the
-same thing. Usually you write just one and the other is inferred; if
-both are written, they must agree (at the precision you wrote the basis
-with; the exact transacted cost is then used as the basis). (The total
-cost forms are useful when the unit cost is non-terminating.) The cost
-can also be inferred from a lot subaccount name, or, for a lotful
-commodity, from the transaction\'s other postings - so even a bare
-positive posting (no `{}` or `@`) can be an acquire.
+same thing. (Note, `@` alone makes a lot posting only if the commodity
+is [declared lotful](#lotful-commodities) or the account is named like a
+lot subaccount; otherwise it is just a conversion and creates no lot. To
+make it an acquisition, adding just `{}` would be enough, eg
+`10 ETSY {} @ $50`.) Usually you write just one and the other is
+inferred; if both are written, they must agree (at the precision you
+wrote the basis with; the exact transacted cost is then used as the
+basis; see also [Basis and transacted cost must
+agree](#basis-and-transacted-cost-must-agree)). (The total cost forms
+are useful when the unit cost is non-terminating.) The cost can also be
+inferred from a lot subaccount name, or, for a lotful commodity, from
+the transaction\'s other postings - so even a bare positive posting (no
+`{}` or `@`) can be an acquire.
 
 The other postings show what funded the basis, such as:
 
@@ -13150,20 +14006,69 @@ Other cases with a basis differing from what was paid include
 inheritance (stepped-up basis), stock options and RSUs, and wash sales;
 see <https://en.wikipedia.org/wiki/Cost_basis>. Recording them this way
 keeps the accounting equation balanced and shows where the basis came
-from. (Writing `{}` and `@` with different amounts is not allowed: in
-hledger `@` means what you paid, and so does the basis in an
-acquisition; and a typo in either would silently miscalculate gains.)
+from.
 
-A note for people familiar with Ledger\'s or Beancount\'s lot tracking:
-the syntax is similar in all three apps, and so is the balancing: when a
-`{}` cost basis is written, all three balance the transaction and
-calculate gains with it. The difference is in `@`. Ledger and Beancount
-allow an `@` price alongside `{}` which is different; it does not affect
-balancing, it is informational for the user and records a market price
-(in Beancount, this requires the implicit_prices plugin). In hledger,
-`@` always means the transacted cost, what you actually paid, so in an
-acquisition it must agree with `{}`; to declare a different market price
-on that day, use a [`P` directive](#p-directive) instead.
+###### Basis and transacted cost must agree
+
+In an acquisition, if both a cost basis (`{}`) and a transacted cost
+(`@`) are written, they must be the same. (Ledger and Beancount allow
+them to differ; hledger reports an error.) This is because:
+
+- In hledger, `@` has one consistent meaning: the transacted cost, what
+  was actually exchanged. It\'s what transactions balance with (except
+  for lot disposals, which balance with the cost basis; see
+  [Gains](#gains)). Market prices are recorded with `P` directives, and
+  cost basis with `{}` annotations. (hledger may infer the `{}` from `@`
+  in a lot acquisition, as `print -a` will show.)
+
+- If `@` and `{}` could differ, the difference would have no proper
+  place. If the entry balanced with `@` while gains were calculated from
+  `{}`, the difference would be unaccounted for: it would be neither
+  gain nor income, and cost reports (eg `bse -B`) would be off by it. If
+  it balanced with `{}` instead (as in Ledger and Beancount), `@` would
+  need a second meaning, an informational market price.
+
+- Real cases where the basis differs from what was paid (gifts,
+  inheritance, RSUs..) don\'t need it. They are better recorded as shown
+  above, with the difference funded by a separate posting, recording
+  where it came from.
+
+- It catches mistakes. Otherwise, a typo in either amount would silently
+  miscalculate gains.
+
+So, if you have such entries (eg from Ledger or Beancount), you can
+rewrite them depending on what was intended:
+
+- If `@` was meant as a market price (the usual Ledger and Beancount
+  meaning), drop it, and record the price with a [`P`
+  directive](#p-directive). Eg, this Ledger entry, which balances with
+  the basis, and records a market price of 1.30 USD:
+
+  ```
+  2026-01-01 buy
+      assets:test               10.00 EUR {1.23 USD} @ 1.30 USD
+      assets:bank
+  ```
+
+  can be written for hledger like this:
+
+  ```
+  P 2026-01-01 EUR 1.30 USD
+
+  2026-01-01 buy
+      assets:test               10.00 EUR {1.23 USD}
+      assets:bank
+  ```
+
+- If the basis really differs from what you paid, write the same amount
+  in both (or just one of them), and record the difference with a
+  separate posting, as in the gift example above.
+
+- If they differ only by rounding, write the basis with more decimal
+  places, or use the total cost forms.
+
+- To load an old journal without errors (and without lot tracking), use
+  `-I`/`--ignore-lots`.
 
 ###### Capitalising fees
 
@@ -13233,6 +14138,35 @@ out of the transfer matching. Eg:
     expenses:fees   -0.001 ETH
     assets:broker2   0.001 ETH {$0}
 ```
+
+###### Transfers recorded in two entries
+
+A transfer between your own accounts is sometimes recorded twice, once
+from each account\'s statement, the two entries meeting in a clearing
+account:
+
+```
+2026-01-03 send to wallet A                 ; from wallet B's statement
+    assets:wallet B       -0.11 ETH
+    assets:transfers       0.10 ETH
+    expenses:fees          0.01 ETH
+
+2026-01-03 receive from wallet B            ; from wallet A's statement
+    assets:transfers      -0.10 ETH
+    assets:wallet A        0.10 ETH
+```
+
+The receiving entry takes the lots out of the clearing account, so the
+sending entry must be read first (see [Lot movements](#lot-movements)).
+When each statement is imported into its own file, this depends on the
+order the files are included in. Some ways to make it reliable:
+
+- Record the transfer as one entry, from one statement, and drop it from
+  the other (eg with a [`skip`](#skip) rule in that account\'s CSV
+  rules). This is the most accurate model of a single event, and
+  doesn\'t depend on order.
+- Include the sending account\'s files before the receiving account\'s.
+  This stops working if, on some date, transfers go both ways.
 
 ##### Dispose
 
@@ -13749,11 +14683,14 @@ wrong:
   Check which lots were selected (`print -a`) and the amounts.
 - \"cost basis \... differs from its transacted cost\" means an
   acquisition wrote both a `{}` basis and an `@` cost which don\'t
-  agree. Write just one of them. If the basis really differs from what
-  was paid, adjust your entry (see [Acquire](#acquire)).
+  agree. Write just one of them, or see [Basis and transacted cost must
+  agree](#basis-and-transacted-cost-must-agree) for other fixes.
 - \"no \... lots available for disposal\" means a sale from an account
   holding none of the commodity. If it is a short sale, record it in a
-  liability account (see [Short positions](#short-positions)).
+  liability account (see [Short positions](#short-positions)). If the
+  purchases were written with just an `@` cost (common in Ledger
+  journals), they did not create lots; declare the commodity
+  [lotful](#lotful-commodities).
 - For more detail, `--debug=5` (eg `hledger check --debug=5`) traces lot
   processing step by step. It\'s verbose, and mostly useful for advanced
   troubleshooting or bug reports.
@@ -14424,8 +15361,9 @@ chart; with [HTML output](#html-output) it is shown with the report\'s
 table collapsed below it; and with CSV, TSV or JSON output you get the
 chart\'s data. To see a graphical chart quickly, add
 [`--view`](#output-destination), eg `hledger is -M --chart --view`.
-`--chart` also accepts a chart kind and a fixed scale, eg to compare
-charts. For the details, see [Balance charts](#balance-charts),
+`--chart` also accepts a chart kind, `net` (to draw the net total, which
+charts leave out by default), and a fixed scale, eg to compare charts.
+For the details, see [Balance charts](#balance-charts),
 [aregister](#aregister), [Register charts](#register-charts) and
 [Holdings charts](#holdings-charts).
 
@@ -14902,8 +15840,7 @@ If using version control, don\'t forget to `git add` the new file.
 
 ### hledger 1 and hledger 2
 
-hledger 2 (the 1.99.x previews, and 2.0 when released) reads hledger 1
-data, and most hledger 1 journals work unchanged. hledger 1 (1.52.x)
+hledger 2 reads hledger 1 data, and most hledger 1 journals work unchanged. hledger 1 (1.52.x)
 continues to receive essential fixes, and both can be installed side by
 side (eg by renaming the hledger 1 executable to `hledger1`).
 

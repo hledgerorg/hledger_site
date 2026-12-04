@@ -954,5 +954,38 @@ I've spent many years trying to perfect the way I budget and manage my money. I'
 though I don't know Haskell, the quality of the code and project layout for hledger seemed more sensible and easy to follow, and the author seems to be able to implement changes/fixes more quickly and with less guesswork
 --gumnos
 
+I’m glad software like hledger exists.
+It looks unassuming at first, but once you dig into it, it turns out to be incredibly powerful.
+You can use it to track things it wasn’t even originally designed for.
+--Marcus Jaschen
+
+
+
+It works like a charm and is much faster than previous versions.
+--Christian Andersen
+
+Hledger is an amazing open source accounting tool.
+--Arber X
+
+hledger is a fantastic double-entry bookkeeping CLI tool
+--Adam Wiggins
+
+I was excited for this because of two things: commodity aliases, and config aliases — aliases in general. But… since getting my hands on it, holdings has held me captive!
+Thank you Simon and team! This is a fantastic release
+--Igbanam
+
+ついにhledger 2.0がリリースされました！今年の締めくくりとして最高のニュース。開発陣には心の底から感謝。
+1.5系から大きく進化。特にlotの導入が嬉しい。投資評価にも十分使える。
+hledger 2.0 has finally been released! The best news to wrap up the year. My deepest thanks to the development team.
+A major evolution from the 1.5 series. I'm especially happy about the introduction of lots. It's fully usable for investment valuation too.
+--どっぴい 3Mr3E4g2fIorMuh
+
+I've been exploring hledger-web 2.0, and I'm really impressed with how much it has evolved, especially the new Holdings report. Congrats!!👏
+--tuquito
+
+When I tried ledger, I liked it so much it turned into an obsession. Transactions weren't closing and I started chasing after cents.
+It got to the point I talking to my banks about all the little discrepancies.
+--matheusmoreira
+
 
 `; const quotes = quotesmd.trim().split('\n\n').map(q => q.replace(/^\*|\*$/g, '').trim());

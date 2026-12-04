@@ -1,15 +1,9 @@
 # Install
 
-The current stable hledger release is **1.52.4**. <!-- for setup command: "current hledger release" --> \
-The current preview release is **1.99.6** (2.0 preview 6).
-
-Both versions are suitable for daily use. hledger 1 is receiving only essential fixes;
-the hledger 2 previews are strictly better, highly compatible,
-and by using the latest you help make the final 2.0 release (coming later this year) better.
-See the full **[release notes](relnotes.md)** for all releases.
-If you are moving from hledger 1, see [Upgrading to hledger 2](upgrading.md).
-
-You can install hledger by any of these methods:
+The current hledger release is **2.0**; <!-- comment needed for the setup command: "current hledger release" -->
+see [What's new in hledger 2](whatsnew.md), or the full [release notes](relnotes.md).
+It is highly compatible with hledger 1; see [Upgrading to hledger 2](upgrading.md).
+You can install it by any of these methods:
 
 - Install [official binaries](#official-binaries) from Github (quick)
 - Install [packaged binaries](#packaged-binaries) (quick; not always up to date)
@@ -27,27 +21,23 @@ or copy-paste the install command from [Get hledger installed](get-hledger-insta
 or use a download tool like [eget](https://github.com/zyedidia/eget?tab=readme-ov-file#how-to-get-eget):
 <!-- ([![RSS](images/rss.png) RSS feed](https://github.com/hledgerorg/hledger/releases.atom)). -->
 
-[![hledger release binaries](https://img.shields.io/badge/hledger_release_binaries-1.52.4-brightgreen.svg)][release binaries]
-`eget hledgerorg/hledger --all`\
-[![hledger preview binaries](https://img.shields.io/badge/hledger_preview_binaries-1.99.6-brightgreen.svg)][preview binaries]
-`eget hledgerorg/hledger --all --pre-release`
+[![hledger release binaries](https://img.shields.io/badge/hledger_release_binaries-2.0-brightgreen.svg)][release binaries]
+`eget hledgerorg/hledger --all`
 
-[release binaries]: https://github.com/hledgerorg/hledger/releases/tag/1.52.4
-[preview binaries]: https://github.com/hledgerorg/hledger/releases/tag/1.99.6
+[release binaries]: https://github.com/hledgerorg/hledger/releases/tag/2.0
 
 ## Packaged binaries
 
-**Note:** the version badges below are temporarily static (last updated 2026-09-20),
-because repology.org, which normally provides live badges, is offline
-([details](https://github.com/repology/repology-rs/issues/560)).
-
 Homebrew (Mac, Linux including 64-bit ARM) <!-- chenrui ? --> \
-[![Homebrew](https://img.shields.io/badge/Homebrew_package-1.52.4-brightgreen.svg)](https://formulae.brew.sh/formula/hledger) `brew install hledger` <!-- repology: https://repology.org/badge/version-for-repo/homebrew/hledger.svg -->
+[![Homebrew](https://repology.org/badge/version-for-repo/homebrew/hledger.svg?header=Homebrew)](https://formulae.brew.sh/formula/hledger) `brew install hledger`
+
+MacPorts (Mac) \
+[![MacPorts](https://repology.org/badge/version-for-repo/macports/hledger.svg?header=MacPorts)](https://ports.macports.org/port/hledger/) `sudo port install hledger`
 
 Windows \
-[![Scoop](https://img.shields.io/badge/Scoop_package-1.52.4-brightgreen.svg)](https://scoop.sh/#/apps?q=hledger) `scoop install hledger` <!-- repology: https://repology.org/badge/version-for-repo/scoop/hledger.svg --> \
-[![Winget](https://img.shields.io/badge/Winget_package-1.52.4-brightgreen.svg)](https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/hledgerorg/hledger) `winget install -e --id simonmichael.hledger` \
-[![Chocolatey](https://img.shields.io/badge/Chocolatey_package-1.52.4-brightgreen.svg)](https://community.chocolatey.org/packages/hledger) `choco install hledger -y` <!-- repology: https://repology.org/badge/version-for-repo/chocolatey/hledger.svg -->
+[![Scoop](https://repology.org/badge/version-for-repo/scoop/hledger.svg?header=Scoop)](https://scoop.sh/#/apps?q=hledger) `scoop install hledger` \
+[![Winget](https://img.shields.io/badge/Winget-2.0-brightgreen.svg)](https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/hledgerorg/hledger) `winget install -e --id simonmichael.hledger` \
+[![Chocolatey](https://repology.org/badge/version-for-repo/chocolatey/hledger.svg?header=Chocolatey)](https://community.chocolatey.org/packages/hledger) `choco install hledger -y`
 <!--
 https://learn.microsoft.com/en-us/windows/package-manager/winget/#use-winget
 https://github.com/microsoft/winget-cli/issues/210: Some users have reported isssues with the client not being on their PATH 
@@ -57,79 +47,89 @@ hledger-ui and hledger-web aren't available via winget yet.
 -->
 
 Docker (Linux, Mac, Windows) <!-- adept --> ([more](https://hub.docker.com/search?q=hledger&type=image&sort=updated_at&order=desc)) \
-[![Docker](https://img.shields.io/badge/Docker_image-1.52.4-brightgreen.svg)](https://hub.docker.com/r/dastapov/hledger) `docker pull dastapov/hledger`
+[![Docker](https://img.shields.io/badge/Docker-1.52.4-e05d44.svg)](https://hub.docker.com/r/dastapov/hledger) `docker pull dastapov/hledger`
+
+Termux (Android) \
+[![Termux](https://repology.org/badge/version-for-repo/termux/hledger.svg?header=Termux)](https://github.com/termux/termux-packages/tree/master/packages/hledger) `pkg install hledger hledger-ui`
 
 BSD \
-[![freebsd ports](https://img.shields.io/badge/freebsd_ports_package-1.52.4-brightgreen.svg)](https://www.freshports.org/search.php?query=hledger) `pkg install hs-hledger hs-hledger-ui hs-hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/freebsd/hledger.svg --> \
-![openbsd ports](https://img.shields.io/badge/openbsd_ports_package-1.52.1-e05d44.svg) `pkg_add hledger` <!-- repology: https://repology.org/badge/version-for-repo/openbsd/hledger.svg -->
+[![freebsd ports](https://repology.org/badge/version-for-repo/freebsd/hledger.svg?header=FreeBSD)](https://www.freshports.org/search.php?query=hledger) `pkg install hs-hledger hs-hledger-ui hs-hledger-web` \
+[![openbsd ports](https://repology.org/badge/version-for-repo/openbsd/hledger.svg?header=OpenBSD)](https://openports.pl/path/productivity/hledger) `pkg_add hledger`
 
 Nix (Linux, Mac) <!-- maralorn, chvp --> 
 ([Troubleshooting](https://hledger.org/hledger.html#troubleshooting),
 [#1030](https://github.com/hledgerorg/hledger/issues/1030),
 [#1033](https://github.com/hledgerorg/hledger/issues/1033),
 [#2089](https://github.com/hledgerorg/hledger/issues/2089)) \
-[![Nix](https://img.shields.io/badge/Nix_package-1.52-e05d44.svg)](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=hledger) <!-- repology: https://repology.org/badge/version-for-repo/nix_unstable/hledger.svg -->
+[![Nix](https://repology.org/badge/version-for-repo/nix_unstable/hledger.svg?header=nixpkgs%20unstable)](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=hledger)
 `nix-shell -p hledger hledger-ui hledger-web` 
 
 GNU/Linux
 
 Alpine <!-- dhruvin --> \
-[![Alpine edge](https://img.shields.io/badge/Alpine_edge_package-1.52-e05d44.svg)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=edge) `doas apk add hledger hledger-ui hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/alpine_edge/hledger.svg -->\
-[![Alpine 3.24](https://img.shields.io/badge/Alpine_3.24_package-1.52-e05d44.svg)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.24) <!-- repology: https://repology.org/badge/version-for-repo/alpine_3_24/hledger.svg -->\
-[![Alpine 3.23](https://img.shields.io/badge/Alpine_3.23_package-1.50.1-e05d44.svg)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.23) <!-- repology: https://repology.org/badge/version-for-repo/alpine_3_23/hledger.svg -->\
-[![Alpine 3.22](https://img.shields.io/badge/Alpine_3.22_package-1.42.2-e05d44.svg)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.22) <!-- repology: https://repology.org/badge/version-for-repo/alpine_3_22/hledger.svg -->\
-[![Alpine 3.21](https://img.shields.io/badge/Alpine_3.21_package-1.40-e05d44.svg)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.21) <!-- repology: https://repology.org/badge/version-for-repo/alpine_3_21/hledger.svg -->
-<!-- [![Alpine 3.20](https://repology.org/badge/version-for-repo/alpine_3_20/hledger.svg)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.20)\ -->
-<!-- [![Alpine 3.19](https://repology.org/badge/version-for-repo/alpine_3_19/hledger.svg)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.19)\ -->
-<!-- [![Alpine 3.18](https://repology.org/badge/version-for-repo/alpine_3_18/hledger.svg)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.18)\ -->
+[![Alpine edge](https://repology.org/badge/version-for-repo/alpine_edge/hledger.svg?header=Alpine%20Linux%20Edge)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=edge) `doas apk add hledger hledger-ui hledger-web`\
+[![Alpine 3.24](https://repology.org/badge/version-for-repo/alpine_3_24/hledger.svg?header=Alpine%20Linux%203.24)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.24)\
+[![Alpine 3.23](https://repology.org/badge/version-for-repo/alpine_3_23/hledger.svg?header=Alpine%20Linux%203.23)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.23)\
+[![Alpine 3.22](https://repology.org/badge/version-for-repo/alpine_3_22/hledger.svg?header=Alpine%20Linux%203.22)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.22)\
+[![Alpine 3.21](https://repology.org/badge/version-for-repo/alpine_3_21/hledger.svg?header=Alpine%20Linux%203.21)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.21)
+<!-- [![Alpine 3.20](https://repology.org/badge/version-for-repo/alpine_3_20/hledger.svg?header=Alpine%20Linux%203.20)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.20)\ -->
+<!-- [![Alpine 3.19](https://repology.org/badge/version-for-repo/alpine_3_19/hledger.svg?header=Alpine%20Linux%203.19)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.19)\ -->
+<!-- [![Alpine 3.18](https://repology.org/badge/version-for-repo/alpine_3_18/hledger.svg?header=Alpine%20Linux%203.18)](https://pkgs.alpinelinux.org/packages?name=hledger*&branch=v3.18)\ -->
 
 Arch \
-[![Arch](https://img.shields.io/badge/Arch_package-1.52.4-brightgreen.svg)](https://archlinux.org/packages/extra/x86_64/hledger/) `pacman -Sy hledger hledger-ui hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/arch/hledger.svg -->
+[![Arch](https://repology.org/badge/version-for-repo/arch/hledger.svg?header=Arch%20Linux)](https://archlinux.org/packages/extra/x86_64/hledger/) `pacman -Sy hledger hledger-ui hledger-web`
 
 Debian <!-- Clint --> ([more](https://packages.debian.org/search?searchon=names&keywords=hledger)): \
-[![Debian unstable](https://img.shields.io/badge/Debian_unstable_package-1.52.1-e05d44.svg)](https://packages.debian.org/unstable/hledger) `apt install hledger hledger-ui hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/debian_unstable/hledger.svg -->\
-[![Debian testing](https://img.shields.io/badge/Debian_testing_package-1.52.1-e05d44.svg)](https://packages.debian.org/testing/hledger)\
-[![Debian stable](https://img.shields.io/badge/Debian_stable_package-1.32.3-e05d44.svg)](https://packages.debian.org/stable/hledger)\
-[![Debian oldstable](https://img.shields.io/badge/Debian_oldstable_package-1.25-e05d44.svg)](https://packages.debian.org/oldstable/hledger)
+[![Debian unstable](https://repology.org/badge/version-for-repo/debian_unstable/hledger.svg?header=Debian%20Unstable)](https://packages.debian.org/unstable/hledger) `apt install hledger hledger-ui hledger-web`\
+[![Debian 14 (testing)](https://repology.org/badge/version-for-repo/debian_14/hledger.svg?header=Debian%2014)](https://packages.debian.org/forky/hledger)\
+[![Debian 13 (stable)](https://repology.org/badge/version-for-repo/debian_13/hledger.svg?header=Debian%2013)](https://packages.debian.org/trixie/hledger)\
+[![Debian 12 (oldstable)](https://repology.org/badge/version-for-repo/debian_12/hledger.svg?header=Debian%2012)](https://packages.debian.org/bookworm/hledger)
 
 Fedora ([more](https://src.fedoraproject.org/rpms/hledger)) \
-![Fedora_45](https://img.shields.io/badge/Fedora_45_package-1.43.2-e05d44.svg) `dnf install hledger`\
-![Fedora_44](https://img.shields.io/badge/Fedora_44_package-1.43.2-e05d44.svg)\
-![Fedora_43](https://img.shields.io/badge/Fedora_43_package-1.40-e05d44.svg)\
-![Fedora_42](https://img.shields.io/badge/Fedora_42_package-1.32.3-e05d44.svg)
+[![Fedora_45](https://repology.org/badge/version-for-repo/fedora_45/hledger.svg?header=Fedora%2045)](https://packages.fedoraproject.org/pkgs/hledger/hledger/fedora-45.html) `dnf install hledger`\
+[![Fedora_44](https://repology.org/badge/version-for-repo/fedora_44/hledger.svg?header=Fedora%2044)](https://packages.fedoraproject.org/pkgs/hledger/hledger/fedora-44.html)\
+[![Fedora_43](https://repology.org/badge/version-for-repo/fedora_43/hledger.svg?header=Fedora%2043)](https://packages.fedoraproject.org/pkgs/hledger/hledger/fedora-43.html)\
+[![Fedora_42](https://repology.org/badge/version-for-repo/fedora_42/hledger.svg?header=Fedora%2042)](https://packages.fedoraproject.org/pkgs/hledger/hledger/fedora-42.html)
 <!-- ![Fedora_41](https://img.shields.io/badge/Fedora_41_package-1.32.3-e05d44.svg) -->
 <!-- ![Fedora_40](https://img.shields.io/badge/Fedora_40_package-1.30.1-e05d44.svg) -->
 <!-- ![Fedora_39](https://img.shields.io/badge/Fedora_39_package-1.30.1-e05d44.svg)\ -->
 <!-- ![Fedora_38](https://img.shields.io/badge/Fedora_38_package-1.27.1-e05d44.svg)\ -->
 
 Gentoo <!-- ezzie --> \
-[![Gentoo](https://img.shields.io/badge/Gentoo_package-1.52.1-e05d44.svg)](https://gentoo.zugaina.org/Search?search=hledger) `eselect repository enable haskell && emerge hledger hledger-ui hledger-web`
+[![Gentoo](https://img.shields.io/badge/Gentoo-1.52.4-e05d44.svg)](https://gentoo.zugaina.org/Search?search=hledger) `eselect repository enable haskell && emerge hledger hledger-ui hledger-web`
+
+Guix \
+[![GNU Guix](https://repology.org/badge/version-for-repo/gnuguix/hledger.svg?header=GNU%20Guix)](https://packages.guix.gnu.org/packages/hledger/) `guix install hledger hledger-web`
+
+openSUSE \
+[![openSUSE Tumbleweed](https://repology.org/badge/version-for-repo/opensuse_tumbleweed/hledger.svg?header=openSUSE%20Tumbleweed)](https://build.opensuse.org/package/show/openSUSE:Factory/hledger) `zypper install hledger hledger-ui`
 
 Raspberry Pi \
 There are no official Linux ARM binaries, but on a 64-bit Pi you can install hledger with Homebrew (above).
 Otherwise use a package above if one is available for your OS,
 or [build from source](#build-from-source).
 There are also some old unaudited binaries: <!-- nobodyinperson --> \
-![Raspberry Pi 32-bit release binaries](https://img.shields.io/badge/Raspberry_Pi_32bit_release_binaries-1.22.1-e05d44.svg)
+[![Raspberry Pi 32-bit release binaries](https://img.shields.io/badge/Raspberry_Pi_32bit_release_binaries-1.22.1-e05d44.svg)](https://github.com/hledgerorg/hledger/releases/tag/1.22.1)
 [hledger-linux-static-arm32v7.zip](https://github.com/hledgerorg/hledger/releases/tag/1.22.1) \
-![Raspberry Pi contributed binaries](https://img.shields.io/badge/Raspberry_Pi_contributed_binaries-1.18.1-e05d44.svg)
+[![Raspberry Pi contributed binaries](https://img.shields.io/badge/Raspberry_Pi_contributed_binaries-1.18.1-e05d44.svg)](https://github.com/hledgerorg/hledger/releases/tag/1.18.1)
 [hledger-aarch64-manjaro.gz](https://github.com/hledgerorg/hledger/releases/tag/1.18.1) ,
 [hledger-armhf32-debian.gz](https://github.com/hledgerorg/hledger/releases/tag/1.18)
 
 Ubuntu ([more](https://packages.ubuntu.com/search?suite=all&searchon=names&keywords=hledger)) \
-[![ubuntu_26_04](https://img.shields.io/badge/ubuntu_26_04_package-1.50.3-e05d44.svg)](https://packages.ubuntu.com/resolute/hledger) `apt install hledger hledger-ui hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/ubuntu_26_04/hledger.svg -->\
-[![ubuntu_25_10](https://img.shields.io/badge/ubuntu_25_10_package-1.32.3-e05d44.svg)](https://packages.ubuntu.com/questing/hledger) <!-- repology: https://repology.org/badge/version-for-repo/ubuntu_25_10/hledger.svg --> \
-[![ubuntu_25_04](https://img.shields.io/badge/ubuntu_25_04_package-1.32.3-e05d44.svg)](https://packages.ubuntu.com/plucky/hledger) <!-- repology: https://repology.org/badge/version-for-repo/ubuntu_25_04/hledger.svg --> \
-[![ubuntu_24_04](https://img.shields.io/badge/ubuntu_24_04_package-1.30.1-e05d44.svg)](https://packages.ubuntu.com/noble/hledger)  <!-- repology: https://repology.org/badge/version-for-repo/ubuntu_24_04/hledger.svg -->
-<!-- [![ubuntu_22_04](https://repology.org/badge/version-for-repo/ubuntu_22_04/hledger.svg)](https://packages.ubuntu.com/jammy/hledger) -->
-<!-- [![ubuntu_20_04](https://repology.org/badge/version-for-repo/ubuntu_20_04/hledger.svg)](https://packages.ubuntu.com/focal/hledger) -->
-<!-- [![ubuntu_18_04](https://repology.org/badge/version-for-repo/ubuntu_18_04/hledger.svg)](https://packages.ubuntu.com/bionic/hledger)\ -->
+[![ubuntu_26_10](https://repology.org/badge/version-for-repo/ubuntu_26_10/hledger.svg?header=Ubuntu%2026.10)](https://packages.ubuntu.com/stonking/hledger) `apt install hledger hledger-ui hledger-web`\
+[![ubuntu_26_04](https://repology.org/badge/version-for-repo/ubuntu_26_04/hledger.svg?header=Ubuntu%2026.04)](https://packages.ubuntu.com/resolute/hledger)\
+[![ubuntu_25_10](https://repology.org/badge/version-for-repo/ubuntu_25_10/hledger.svg?header=Ubuntu%2025.10)](https://packages.ubuntu.com/questing/hledger) \
+[![ubuntu_25_04](https://repology.org/badge/version-for-repo/ubuntu_25_04/hledger.svg?header=Ubuntu%2025.04)](https://packages.ubuntu.com/plucky/hledger) \
+[![ubuntu_24_04](https://repology.org/badge/version-for-repo/ubuntu_24_04/hledger.svg?header=Ubuntu%2024.04)](https://packages.ubuntu.com/noble/hledger)
+<!-- [![ubuntu_22_04](https://repology.org/badge/version-for-repo/ubuntu_22_04/hledger.svg?header=Ubuntu%2022.04)](https://packages.ubuntu.com/jammy/hledger) -->
+<!-- [![ubuntu_20_04](https://repology.org/badge/version-for-repo/ubuntu_20_04/hledger.svg?header=Ubuntu%2020.04)](https://packages.ubuntu.com/focal/hledger) -->
+<!-- [![ubuntu_18_04](https://repology.org/badge/version-for-repo/ubuntu_18_04/hledger.svg?header=Ubuntu%2018.04)](https://packages.ubuntu.com/bionic/hledger)\ -->
 
 Void \
-[![Void Linux x86_64](https://img.shields.io/badge/Void_Linux_x86_64_package-1.52.1-e05d44.svg)](https://voidlinux.org/packages/?q=hledger) `xbps-install -S hledger hledger-ui hledger-web` <!-- repology: https://repology.org/badge/version-for-repo/void_x86_64/hledger.svg -->
+[![Void Linux x86_64](https://repology.org/badge/version-for-repo/void_x86_64/hledger.svg?header=Void%20Linux%20x86_64)](https://voidlinux.org/packages/?q=hledger) `xbps-install -S hledger hledger-ui hledger-web`
 
 Sandstorm (web) \
-[![Sandstorm](https://img.shields.io/badge/Sandstorm_app-1.31-e05d44.svg)](https://apps.sandstorm.io/search?term=hledger)
+[![Sandstorm](https://img.shields.io/badge/Sandstorm-1.31-e05d44.svg)](https://apps.sandstorm.io/search?term=hledger)
 [HLedger Web sandstorm app](https://apps.sandstorm.io/app/8x12h6p0x0nrzk73hfq6zh2jxtgyzzcty7qsatkg7jfg2mzw5n90)
 <!-- jacob weisz -->
 
@@ -364,7 +364,7 @@ Get the [hledger source code](https://github.com/hledgerorg/hledger/commits/main
 
     git clone https://github.com/hledgerorg/hledger
     cd hledger
-    git checkout 1.52.4   # switch to the latest release tag (optional)
+    git checkout 2.0   # switch to the latest release tag (optional)
 
 Then build and install with stack:
 
@@ -403,7 +403,7 @@ Get the hledger source:
 
     git clone https://github.com/hledgerorg/hledger
     cd hledger
-    git checkout 1.52.4   # switch to the latest release tag (optional)
+    git checkout 2.0   # switch to the latest release tag (optional)
 
 Build and install hledger:
 

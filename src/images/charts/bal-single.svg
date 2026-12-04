@@ -1,13 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="hledger-chart" width="880" height="800.4" viewBox="0 0 880 800.4" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" class="hledger-chart" width="880" height="852.4" viewBox="0 0 880 852.4" role="img">
 <style>.hledger-chart{max-width:100%;height:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
 .hledger-chart .title{font-size:17px;font-weight:600}
 .hledger-chart .heading{font-size:15px;font-weight:600}
 .hledger-chart .value,.hledger-chart .tick{font-variant-numeric:tabular-nums}
+.hledger-chart .vlabel{font-size:12px}
 .hledger-chart .grid,.hledger-chart .axis{stroke-width:1}
 .hledger-chart .line{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .hledger-chart .mark{stroke-width:2.5}
 .hledger-chart .average{stroke-width:2;stroke-dasharray:5 4}
 .hledger-chart .hit,.hledger-chart .plot{fill:transparent}
+.hledger-chart .hit-line{fill:none;stroke:transparent;stroke-width:8;stroke-linecap:round}
 .hledger-chart .hatch{stroke-width:2.5}
 .hledger-chart .bg{fill:#fcfcfb}
 .hledger-chart .title{fill:#0b0b0b}
@@ -15,6 +17,7 @@
 .hledger-chart .label{fill:#52514e}
 .hledger-chart .value{fill:#52514e}
 .hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
 .hledger-chart .grid{stroke:#e1e0d9}
 .hledger-chart .axis{stroke:#c3c2b7}
 .hledger-chart .line.total{stroke:#0b0b0b}
@@ -30,6 +33,14 @@
 .hledger-chart .line.ta2{stroke:#7faee6}
 .hledger-chart .fill.ta3{fill:#b4d0f1}
 .hledger-chart .line.ta3{stroke:#b4d0f1}
+.hledger-chart .fill.ta4{fill:#2466b6}
+.hledger-chart .line.ta4{stroke:#2466b6}
+.hledger-chart .fill.ta5{fill:#5593de}
+.hledger-chart .line.ta5{stroke:#5593de}
+.hledger-chart .fill.ta6{fill:#174276}
+.hledger-chart .line.ta6{stroke:#174276}
+.hledger-chart .fill.ta7{fill:#d4e4f7}
+.hledger-chart .line.ta7{stroke:#d4e4f7}
 .hledger-chart .fill.tl0{fill:#eda100}
 .hledger-chart .line.tl0{stroke:#eda100}
 .hledger-chart .fill.tl1{fill:#a67100}
@@ -38,6 +49,14 @@
 .hledger-chart .line.tl2{stroke:#f4c766}
 .hledger-chart .fill.tl3{fill:#f9dea6}
 .hledger-chart .line.tl3{stroke:#f9dea6}
+.hledger-chart .fill.tl4{fill:#c98900}
+.hledger-chart .line.tl4{stroke:#c98900}
+.hledger-chart .fill.tl5{fill:#f1b433}
+.hledger-chart .line.tl5{stroke:#f1b433}
+.hledger-chart .fill.tl6{fill:#825900}
+.hledger-chart .line.tl6{stroke:#825900}
+.hledger-chart .fill.tl7{fill:#fbeccc}
+.hledger-chart .line.tl7{stroke:#fbeccc}
 .hledger-chart .fill.te0{fill:#4a3aa7}
 .hledger-chart .line.te0{stroke:#4a3aa7}
 .hledger-chart .fill.te1{fill:#342975}
@@ -46,6 +65,14 @@
 .hledger-chart .line.te2{stroke:#9289ca}
 .hledger-chart .fill.te3{fill:#c0bae0}
 .hledger-chart .line.te3{stroke:#c0bae0}
+.hledger-chart .fill.te4{fill:#3f318e}
+.hledger-chart .line.te4{stroke:#3f318e}
+.hledger-chart .fill.te5{fill:#6e61b9}
+.hledger-chart .line.te5{stroke:#6e61b9}
+.hledger-chart .fill.te6{fill:#29205c}
+.hledger-chart .line.te6{stroke:#29205c}
+.hledger-chart .fill.te7{fill:#dbd8ed}
+.hledger-chart .line.te7{stroke:#dbd8ed}
 .hledger-chart .fill.tr0{fill:#008300}
 .hledger-chart .line.tr0{stroke:#008300}
 .hledger-chart .fill.tr1{fill:#005c00}
@@ -54,6 +81,14 @@
 .hledger-chart .line.tr2{stroke:#66b566}
 .hledger-chart .fill.tr3{fill:#a6d4a6}
 .hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#006f00}
+.hledger-chart .line.tr4{stroke:#006f00}
+.hledger-chart .fill.tr5{fill:#339c33}
+.hledger-chart .line.tr5{stroke:#339c33}
+.hledger-chart .fill.tr6{fill:#004800}
+.hledger-chart .line.tr6{stroke:#004800}
+.hledger-chart .fill.tr7{fill:#cce6cc}
+.hledger-chart .line.tr7{stroke:#cce6cc}
 .hledger-chart .fill.tx0{fill:#e34948}
 .hledger-chart .line.tx0{stroke:#e34948}
 .hledger-chart .fill.tx1{fill:#9f3332}
@@ -62,6 +97,14 @@
 .hledger-chart .line.tx2{stroke:#ee9291}
 .hledger-chart .fill.tx3{fill:#f5bfbf}
 .hledger-chart .line.tx3{stroke:#f5bfbf}
+.hledger-chart .fill.tx4{fill:#c13e3d}
+.hledger-chart .line.tx4{stroke:#c13e3d}
+.hledger-chart .fill.tx5{fill:#e96d6d}
+.hledger-chart .line.tx5{stroke:#e96d6d}
+.hledger-chart .fill.tx6{fill:#7d2828}
+.hledger-chart .line.tx6{stroke:#7d2828}
+.hledger-chart .fill.tx7{fill:#f9dbda}
+.hledger-chart .line.tx7{stroke:#f9dbda}
 .hledger-chart .fill.s0{fill:#2a78d6}
 .hledger-chart .line.s0{stroke:#2a78d6}
 .hledger-chart .fill.s1{fill:#eb6834}
@@ -94,6 +137,8 @@
 .hledger-chart .line.lone{stroke:#1597b0}
 .hledger-chart .fill.neutral{fill:#52514e}
 .hledger-chart .line.neutral{stroke:#52514e}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e34948}
 @media (prefers-color-scheme:dark){
 .hledger-chart .bg{fill:#1a1a19}
 .hledger-chart .title{fill:#ffffff}
@@ -101,6 +146,7 @@
 .hledger-chart .label{fill:#c3c2b7}
 .hledger-chart .value{fill:#c3c2b7}
 .hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
 .hledger-chart .grid{stroke:#2c2c2a}
 .hledger-chart .axis{stroke:#383835}
 .hledger-chart .line.total{stroke:#ffffff}
@@ -116,6 +162,14 @@
 .hledger-chart .line.ta2{stroke:#285ea0}
 .hledger-chart .fill.ta3{fill:#bad5f6}
 .hledger-chart .line.ta3{stroke:#bad5f6}
+.hledger-chart .fill.ta4{fill:#619fea}
+.hledger-chart .line.ta4{stroke:#619fea}
+.hledger-chart .fill.ta5{fill:#3073c3}
+.hledger-chart .line.ta5{stroke:#3073c3}
+.hledger-chart .fill.ta6{fill:#d7e7fa}
+.hledger-chart .line.ta6{stroke:#d7e7fa}
+.hledger-chart .fill.ta7{fill:#1f4a7e}
+.hledger-chart .line.ta7{stroke:#1f4a7e}
 .hledger-chart .fill.tl0{fill:#c98500}
 .hledger-chart .line.tl0{stroke:#c98500}
 .hledger-chart .fill.tl1{fill:#dfb666}
@@ -124,6 +178,14 @@
 .hledger-chart .line.tl2{stroke:#8d5d00}
 .hledger-chart .fill.tl3{fill:#ecd4a6}
 .hledger-chart .line.tl3{stroke:#ecd4a6}
+.hledger-chart .fill.tl4{fill:#d49d33}
+.hledger-chart .line.tl4{stroke:#d49d33}
+.hledger-chart .fill.tl5{fill:#ab7100}
+.hledger-chart .line.tl5{stroke:#ab7100}
+.hledger-chart .fill.tl6{fill:#f4e7cc}
+.hledger-chart .line.tl6{stroke:#f4e7cc}
+.hledger-chart .fill.tl7{fill:#6f4900}
+.hledger-chart .line.tl7{stroke:#6f4900}
 .hledger-chart .fill.te0{fill:#9085e9}
 .hledger-chart .line.te0{stroke:#9085e9}
 .hledger-chart .fill.te1{fill:#bcb6f2}
@@ -132,6 +194,14 @@
 .hledger-chart .line.te2{stroke:#655da3}
 .hledger-chart .fill.te3{fill:#d8d4f7}
 .hledger-chart .line.te3{stroke:#d8d4f7}
+.hledger-chart .fill.te4{fill:#a69ded}
+.hledger-chart .line.te4{stroke:#a69ded}
+.hledger-chart .fill.te5{fill:#7a71c6}
+.hledger-chart .line.te5{stroke:#7a71c6}
+.hledger-chart .fill.te6{fill:#e9e7fb}
+.hledger-chart .line.te6{stroke:#e9e7fb}
+.hledger-chart .fill.te7{fill:#4f4980}
+.hledger-chart .line.te7{stroke:#4f4980}
 .hledger-chart .fill.tr0{fill:#008300}
 .hledger-chart .line.tr0{stroke:#008300}
 .hledger-chart .fill.tr1{fill:#66b566}
@@ -140,6 +210,14 @@
 .hledger-chart .line.tr2{stroke:#005c00}
 .hledger-chart .fill.tr3{fill:#a6d4a6}
 .hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#339c33}
+.hledger-chart .line.tr4{stroke:#339c33}
+.hledger-chart .fill.tr5{fill:#006f00}
+.hledger-chart .line.tr5{stroke:#006f00}
+.hledger-chart .fill.tr6{fill:#cce6cc}
+.hledger-chart .line.tr6{stroke:#cce6cc}
+.hledger-chart .fill.tr7{fill:#004800}
+.hledger-chart .line.tr7{stroke:#004800}
 .hledger-chart .fill.tx0{fill:#e66767}
 .hledger-chart .line.tx0{stroke:#e66767}
 .hledger-chart .fill.tx1{fill:#f0a4a4}
@@ -148,6 +226,14 @@
 .hledger-chart .line.tx2{stroke:#a14848}
 .hledger-chart .fill.tx3{fill:#f6caca}
 .hledger-chart .line.tx3{stroke:#f6caca}
+.hledger-chart .fill.tx4{fill:#eb8585}
+.hledger-chart .line.tx4{stroke:#eb8585}
+.hledger-chart .fill.tx5{fill:#c45858}
+.hledger-chart .line.tx5{stroke:#c45858}
+.hledger-chart .fill.tx6{fill:#fae1e1}
+.hledger-chart .line.tx6{stroke:#fae1e1}
+.hledger-chart .fill.tx7{fill:#7e3939}
+.hledger-chart .line.tx7{stroke:#7e3939}
 .hledger-chart .fill.s0{fill:#3987e5}
 .hledger-chart .line.s0{stroke:#3987e5}
 .hledger-chart .fill.s1{fill:#d95926}
@@ -180,6 +266,8 @@
 .hledger-chart .line.lone{stroke:#22a6be}
 .hledger-chart .fill.neutral{fill:#c3c2b7}
 .hledger-chart .line.neutral{stroke:#c3c2b7}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e66767}
 }
 </style>
 <rect class="bg" width="100%" height="100%" />
@@ -211,7 +299,7 @@
 <g clip-path="url(#hledger-chart-clip-barv_143.1_324_-0.8)">
 <g>
 <title>Expenses:Financial · Balance · 476.10 USD</title>
-<path class="fill tx0" d="M 143.1 324 V 323.2 Q 143.1 323.2 143.1 323.2 H 207.1 Q 207.1 323.2 207.1 323.2 V 324 Z" />
+<path class="fill tx5" d="M 143.1 324 V 323.2 Q 143.1 323.2 143.1 323.2 H 207.1 Q 207.1 323.2 207.1 323.2 V 324 Z" />
 </g>
 </g>
 <text class="value" x="175.1" y="317.2" text-anchor="middle">476.10 USD</text>
@@ -224,7 +312,7 @@
 <g clip-path="url(#hledger-chart-clip-barv_268.4_324_-31)">
 <g>
 <title>Expenses:Food · Balance · 19088.98 USD</title>
-<path class="fill tx0" d="M 268.4 324 V 293 Q 268.4 293 268.4 293 H 332.4 Q 332.4 293 332.4 293 V 324 Z" />
+<path class="fill tx2" d="M 268.4 324 V 293 Q 268.4 293 268.4 293 H 332.4 Q 332.4 293 332.4 293 V 324 Z" />
 </g>
 </g>
 <text class="value" x="300.4" y="287" text-anchor="middle">19088.98 USD</text>
@@ -237,7 +325,7 @@
 <g clip-path="url(#hledger-chart-clip-barv_393.6_324_-11.5)">
 <g>
 <title>Expenses:Health · Balance · 7073.70 USD</title>
-<path class="fill tx0" d="M 393.6 324 V 312.5 Q 393.6 312.5 393.6 312.5 H 457.6 Q 457.6 312.5 457.6 312.5 V 324 Z" />
+<path class="fill tx3" d="M 393.6 324 V 312.5 Q 393.6 312.5 393.6 312.5 H 457.6 Q 457.6 312.5 457.6 312.5 V 324 Z" />
 </g>
 </g>
 <text class="value" x="425.6" y="306.5" text-anchor="middle">7073.70 USD</text>
@@ -250,7 +338,7 @@
 <g clip-path="url(#hledger-chart-clip-barv_518.9_324_-136.5)">
 <g>
 <title>Expenses:Home · Balance · 83985.80 USD</title>
-<path class="fill tx0" d="M 518.9 324 V 187.5 Q 518.9 187.5 518.9 187.5 H 582.9 Q 582.9 187.5 582.9 187.5 V 324 Z" />
+<path class="fill tx1" d="M 518.9 324 V 187.5 Q 518.9 187.5 518.9 187.5 H 582.9 Q 582.9 187.5 582.9 187.5 V 324 Z" />
 </g>
 </g>
 <text class="value" x="550.9" y="181.5" text-anchor="middle">83985.80 USD</text>
@@ -276,36 +364,38 @@
 <g clip-path="url(#hledger-chart-clip-barv_769.4_324_-6)">
 <g>
 <title>Expenses:Transport · Balance · 3720.00 USD</title>
-<path class="fill tx0" d="M 769.4 324 V 318 Q 769.4 318 769.4 318 H 833.4 Q 833.4 318 833.4 318 V 324 Z" />
+<path class="fill tx4" d="M 769.4 324 V 318 Q 769.4 318 769.4 318 H 833.4 Q 833.4 318 833.4 318 V 324 Z" />
 </g>
 </g>
 <text class="value" x="801.4" y="312" text-anchor="middle">3720.00 USD</text>
-<text class="heading" x="16" y="466.4">IRAUSD</text>
-<line class="axis" x1="132.3" x2="864" y1="758.4" y2="758.4" />
-<text class="tick" x="124.3" y="763.4" text-anchor="end">0</text>
-<line class="grid" x1="132.3" x2="864" y1="715.1" y2="715.1" />
-<text class="tick" x="124.3" y="720.1" text-anchor="end">10000</text>
-<line class="grid" x1="132.3" x2="864" y1="671.8" y2="671.8" />
-<text class="tick" x="124.3" y="676.8" text-anchor="end">20000</text>
-<line class="grid" x1="132.3" x2="864" y1="628.4" y2="628.4" />
-<text class="tick" x="124.3" y="633.4" text-anchor="end">30000</text>
-<line class="grid" x1="132.3" x2="864" y1="585.1" y2="585.1" />
-<text class="tick" x="124.3" y="590.1" text-anchor="end">40000</text>
-<line class="grid" x1="132.3" x2="864" y1="541.8" y2="541.8" />
-<text class="tick" x="124.3" y="546.8" text-anchor="end">50000</text>
-<line class="grid" x1="132.3" x2="864" y1="498.4" y2="498.4" />
-<text class="tick" x="124.3" y="503.4" text-anchor="end">60000 IRAUSD</text>
-<text class="label" x="498.2" y="774.4" text-anchor="middle">Expenses:Taxes</text>
+<text class="label" x="16" y="450.4">Total 260911.70 USD</text>
+<text class="heading" x="16" y="492.4">IRAUSD</text>
+<line class="axis" x1="132.3" x2="864" y1="784.4" y2="784.4" />
+<text class="tick" x="124.3" y="789.4" text-anchor="end">0</text>
+<line class="grid" x1="132.3" x2="864" y1="741.1" y2="741.1" />
+<text class="tick" x="124.3" y="746.1" text-anchor="end">10000</text>
+<line class="grid" x1="132.3" x2="864" y1="697.8" y2="697.8" />
+<text class="tick" x="124.3" y="702.8" text-anchor="end">20000</text>
+<line class="grid" x1="132.3" x2="864" y1="654.4" y2="654.4" />
+<text class="tick" x="124.3" y="659.4" text-anchor="end">30000</text>
+<line class="grid" x1="132.3" x2="864" y1="611.1" y2="611.1" />
+<text class="tick" x="124.3" y="616.1" text-anchor="end">40000</text>
+<line class="grid" x1="132.3" x2="864" y1="567.8" y2="567.8" />
+<text class="tick" x="124.3" y="572.8" text-anchor="end">50000</text>
+<line class="grid" x1="132.3" x2="864" y1="524.4" y2="524.4" />
+<text class="tick" x="124.3" y="529.4" text-anchor="end">60000 IRAUSD</text>
+<text class="label" x="498.2" y="800.4" text-anchor="middle">Expenses:Taxes</text>
 <defs>
-<clipPath id="hledger-chart-clip-barv_466.2_758.4_-225.3">
-<path d="M 466.2 758.4 V 536.1 Q 466.2 533.1 469.2 533.1 H 527.2 Q 530.2 533.1 530.2 536.1 V 758.4 Z" />
+<clipPath id="hledger-chart-clip-barv_466.2_784.4_-225.3">
+<path d="M 466.2 784.4 V 562.1 Q 466.2 559.1 469.2 559.1 H 527.2 Q 530.2 559.1 530.2 562.1 V 784.4 Z" />
 </clipPath>
 </defs>
-<g clip-path="url(#hledger-chart-clip-barv_466.2_758.4_-225.3)">
+<g clip-path="url(#hledger-chart-clip-barv_466.2_784.4_-225.3)">
 <g>
 <title>Expenses:Taxes · Balance · 52000.00 IRAUSD</title>
-<path class="fill tx0" d="M 466.2 758.4 V 533.1 Q 466.2 533.1 466.2 533.1 H 530.2 Q 530.2 533.1 530.2 533.1 V 758.4 Z" />
+<path class="fill tx0" d="M 466.2 784.4 V 559.1 Q 466.2 559.1 466.2 559.1 H 530.2 Q 530.2 559.1 530.2 559.1 V 784.4 Z" />
 </g>
 </g>
-<text class="value" x="498.2" y="527.1" text-anchor="middle">52000.00 IRAUSD</text>
+<text class="value" x="498.2" y="553.1" text-anchor="middle">52000.00 IRAUSD</text>
+<text class="label" x="16" y="826.4">Total 52000.00 IRAUSD</text>
 </svg>

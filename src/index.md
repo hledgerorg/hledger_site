@@ -27,7 +27,16 @@
   font-size:xx-large;
   text-align:center;
   margin:0 0 0.5em;
+  display:grid;
 }
+#tagline > span {
+  grid-area:1 / 1;
+  align-self:center;
+  opacity:0;
+  user-select:none;
+}
+#tagline.cycling > span { transition:opacity 1.5s ease-in-out; }
+#tagline > span.shown { opacity:1; user-select:auto; }
 .quote {
   padding: 0 10%;
   text-align:center;
@@ -41,6 +50,40 @@ code::first-line {
   font-weight:bold;
 }
 table h2 { margin-top: 0.5em; }
+#banner {
+  --gold: #b8860b;
+  --gold-light: #f2c94c;
+  --warm-bg: #fff7e0;
+  text-align:center;
+  font-size:larger;
+  margin:0 auto 1em;
+  padding:0.4em 1em;
+  max-width:36em;
+  border:4px solid transparent;
+  border-radius:12px;
+  background:
+    linear-gradient(var(--warm-bg), var(--warm-bg)) padding-box,
+    linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-light), var(--gold)) border-box;
+}
+.coal #banner, .navy #banner, .ayu #banner { --gold: #f2c94c; --gold-light: #8a6508; --warm-bg: #2e2614; }
+#numbers {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:0.3em 1.5em;
+  margin-top:0.5em;
+  font-size:smaller;
+}
+#numbers div { line-height:1.2; }
+#numbers b {
+  display:block;
+  font-family:Gabarito, sans-serif;
+  font-weight:normal;
+  font-size:xx-large;
+  font-variant-numeric:tabular-nums;
+  color:var(--gold);
+}
+#numbers a { color:inherit; }
 </style>
 
 <img id="coins" class="responsive-image" src="images/coins2-248.png" alt="hledger logo" />
@@ -49,9 +92,78 @@ table h2 { margin-top: 0.5em; }
 # hledger
 
 <div id="tagline" style="margin-bottom:1em;">
-Robust, friendly, fast,<br>plain text accounting.
+<span lang="en" class="shown">Robust, friendly, fast,<br>plain text accounting.</span>
+<span lang="de" aria-hidden="true">Robuste, freundliche, schnelle<br>Plain-Text-Buchhaltung.</span>
+<span lang="es" aria-hidden="true">Contabilidad en texto plano<br>robusta, amigable y rápida.</span>
+<span lang="fr" aria-hidden="true">Comptabilité en texte brut<br>robuste, conviviale et rapide.</span>
+<span lang="ga" aria-hidden="true">Cuntasaíocht ghnáththéacs<br>láidir, cairdiúil agus tapa.</span>
+<span lang="haw" aria-hidden="true">Paʻa, ʻoluʻolu, wikiwiki,<br>moʻokālā kikokikona maʻalahi.</span>
+<span lang="it" aria-hidden="true">Contabilità in testo semplice<br>robusta, amichevole e veloce.</span>
+<span lang="ja" aria-hidden="true">堅牢で、親しみやすく、高速な<br>プレーンテキスト会計。</span>
+<span lang="pt-BR" aria-hidden="true">Contabilidade em texto puro<br>robusta, amigável e rápida.</span>
+<span lang="ru" aria-hidden="true">Надёжный, удобный, быстрый<br>учёт в простом тексте.</span>
+<span lang="uk" aria-hidden="true">Надійний, зручний, швидкий<br>облік у простому тексті.</span>
+<span lang="zh-Hans" aria-hidden="true">稳健、友好、快速的<br>纯文本记账。</span>
 </div>
 </div>
+<script>
+// Calmly cycle the tagline: English, then one other language, then English again, and so on.
+// Not with reduced motion; without JS, only English shows.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const spans = Array.from(document.querySelectorAll('#tagline > span'));
+  const english = spans[0], others = spans.slice(1);
+  for (let i = others.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [others[i], others[j]] = [others[j], others[i]];
+  }
+  const englishMs = 10000, otherMs = 10000, fadeMs = 1500;
+  let current = english, next = 0;
+  function show(span, ms) {
+    current.classList.remove('shown');
+    setTimeout(() => {
+      span.classList.add('shown');
+      current = span;
+      setTimeout(advance, ms);
+    }, fadeMs);
+  }
+  function advance() {
+    english.parentElement.classList.add('cycling');
+    if (current !== english) show(english, englishMs);
+    else { show(others[next], otherMs); next = (next + 1) % others.length; }
+  }
+  setTimeout(advance, englishMs);
+})();
+</script>
+<div id="banner">
+<b>hledger 2 🌋☀️ is here!</b>
+&nbsp; <a href="whatsnew.html">What's new</a>
+&middot; <a href="install.html">Install</a>
+&middot; <a href="upgrading.html">Upgrading</a>
+<div id="numbers">
+<div><b>2-3x</b>faster than hledger 1</div>
+<div><b>12</b>languages</div>
+<div><b>204</b><a href="CREDITS.html">contributors</a></div>
+<div><b>17k</b>commits</div>
+<div><b>20</b>years of development</div>
+</div>
+</div>
+<script>
+// Count the banner's numbers up from 0 once, unless reduced motion is preferred.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = Array.from(document.querySelectorAll('#numbers b'));
+  const finals = els.map(b => b.textContent);
+  els.forEach(b => { b.parentElement.style.minWidth = b.parentElement.offsetWidth + 'px'; });
+  const duration = 1200, start = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - t, 3);
+    els.forEach((b, i) => { b.textContent = finals[i].replace(/\d+/g, n => Math.round(n * eased)); });
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
 <div style="display:flex; justify-content:center; align-items:flex-start; flex-wrap:wrap; margin-top:1em;">
 <a  href="/images/cli-green-bs-reg.png" class="highslide" onclick="return hs.expand(this, { captionText:'The hledger command line interface.' })"
 ><img src="images/cli-green-bs-reg.png" width="200"                                                 alt="The hledger command line interface."></a>
@@ -239,14 +351,14 @@ Save this transaction to the journal ? [y]:
 The get and import commands, with a little configuration, simplify importing from financial institutions.
 
 ```
-$ hledger import --get   # hledger 1.99.3
+$ hledger import --get   # hledger 2
 no /Users/simon/data/getdata script, skipping data fetch
 no /Users/simon/prices/getprices script, skipping prices fetch
 hledger: Error: please specify one or more data files to import from,
 or add .rules files in a rules/ directory next to the journal.
 ```
 ```
-$ hledger import --get   # hledger 1.99.3
+$ hledger import --get   # hledger 2
 cd /Users/simon/finance/2026/data && getdata
 getprices USD EUR 2026-01-01 2026-08-09 >/Users/simon/finance/2026/prices/EUR.prices
 ..

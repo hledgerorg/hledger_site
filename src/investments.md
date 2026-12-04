@@ -3,7 +3,7 @@
 Last updated: 2020
 
 Here's a tutorial on tracking "investments" - stocks, cryptocurrencies, and similar - in hledger.
-Since then, hledger 2.x (preview) has gained built-in [lot tracking](hledger.md#lots-and-capital-gains),
+Since then, hledger 2 has gained built-in [lot tracking](hledger.md#lots-and-capital-gains),
 which automates much of what is done by hand below; the manual methods here still work.
 I hope to teach you a little basic investment accounting, 
 or a little about doing it with hledger (and other PTA tools), 

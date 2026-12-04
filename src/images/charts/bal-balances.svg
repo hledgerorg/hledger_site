@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="hledger-chart" width="880" height="442" viewBox="0 0 880 442" role="img" aria-label="Ending balances (historical) in 2012-01-01..2014-12-31, valued at period ends:">
-<title>Ending balances (historical) in 2012-01-01..2014-12-31, valued at period ends:</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="hledger-chart" width="880" height="418" viewBox="0 0 880 418" role="img" aria-label="Ending balances (historical) in 2024-01-01..2026-12-31, valued at period ends:">
+<title>Ending balances (historical) in 2024-01-01..2026-12-31, valued at period ends:</title>
 <style>.hledger-chart{max-width:100%;height:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
 .hledger-chart .title{font-size:17px;font-weight:600}
 .hledger-chart .heading{font-size:15px;font-weight:600}
 .hledger-chart .value,.hledger-chart .tick{font-variant-numeric:tabular-nums}
+.hledger-chart .vlabel{font-size:12px}
 .hledger-chart .grid,.hledger-chart .axis{stroke-width:1}
 .hledger-chart .line{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .hledger-chart .mark{stroke-width:2.5}
 .hledger-chart .average{stroke-width:2;stroke-dasharray:5 4}
 .hledger-chart .hit,.hledger-chart .plot{fill:transparent}
+.hledger-chart .hit-line{fill:none;stroke:transparent;stroke-width:8;stroke-linecap:round}
 .hledger-chart .hatch{stroke-width:2.5}
 .hledger-chart .bg{fill:#fcfcfb}
 .hledger-chart .title{fill:#0b0b0b}
@@ -16,6 +18,7 @@
 .hledger-chart .label{fill:#52514e}
 .hledger-chart .value{fill:#52514e}
 .hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
 .hledger-chart .grid{stroke:#e1e0d9}
 .hledger-chart .axis{stroke:#c3c2b7}
 .hledger-chart .line.total{stroke:#0b0b0b}
@@ -31,6 +34,14 @@
 .hledger-chart .line.ta2{stroke:#7faee6}
 .hledger-chart .fill.ta3{fill:#b4d0f1}
 .hledger-chart .line.ta3{stroke:#b4d0f1}
+.hledger-chart .fill.ta4{fill:#2466b6}
+.hledger-chart .line.ta4{stroke:#2466b6}
+.hledger-chart .fill.ta5{fill:#5593de}
+.hledger-chart .line.ta5{stroke:#5593de}
+.hledger-chart .fill.ta6{fill:#174276}
+.hledger-chart .line.ta6{stroke:#174276}
+.hledger-chart .fill.ta7{fill:#d4e4f7}
+.hledger-chart .line.ta7{stroke:#d4e4f7}
 .hledger-chart .fill.tl0{fill:#eda100}
 .hledger-chart .line.tl0{stroke:#eda100}
 .hledger-chart .fill.tl1{fill:#a67100}
@@ -39,6 +50,14 @@
 .hledger-chart .line.tl2{stroke:#f4c766}
 .hledger-chart .fill.tl3{fill:#f9dea6}
 .hledger-chart .line.tl3{stroke:#f9dea6}
+.hledger-chart .fill.tl4{fill:#c98900}
+.hledger-chart .line.tl4{stroke:#c98900}
+.hledger-chart .fill.tl5{fill:#f1b433}
+.hledger-chart .line.tl5{stroke:#f1b433}
+.hledger-chart .fill.tl6{fill:#825900}
+.hledger-chart .line.tl6{stroke:#825900}
+.hledger-chart .fill.tl7{fill:#fbeccc}
+.hledger-chart .line.tl7{stroke:#fbeccc}
 .hledger-chart .fill.te0{fill:#4a3aa7}
 .hledger-chart .line.te0{stroke:#4a3aa7}
 .hledger-chart .fill.te1{fill:#342975}
@@ -47,6 +66,14 @@
 .hledger-chart .line.te2{stroke:#9289ca}
 .hledger-chart .fill.te3{fill:#c0bae0}
 .hledger-chart .line.te3{stroke:#c0bae0}
+.hledger-chart .fill.te4{fill:#3f318e}
+.hledger-chart .line.te4{stroke:#3f318e}
+.hledger-chart .fill.te5{fill:#6e61b9}
+.hledger-chart .line.te5{stroke:#6e61b9}
+.hledger-chart .fill.te6{fill:#29205c}
+.hledger-chart .line.te6{stroke:#29205c}
+.hledger-chart .fill.te7{fill:#dbd8ed}
+.hledger-chart .line.te7{stroke:#dbd8ed}
 .hledger-chart .fill.tr0{fill:#008300}
 .hledger-chart .line.tr0{stroke:#008300}
 .hledger-chart .fill.tr1{fill:#005c00}
@@ -55,6 +82,14 @@
 .hledger-chart .line.tr2{stroke:#66b566}
 .hledger-chart .fill.tr3{fill:#a6d4a6}
 .hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#006f00}
+.hledger-chart .line.tr4{stroke:#006f00}
+.hledger-chart .fill.tr5{fill:#339c33}
+.hledger-chart .line.tr5{stroke:#339c33}
+.hledger-chart .fill.tr6{fill:#004800}
+.hledger-chart .line.tr6{stroke:#004800}
+.hledger-chart .fill.tr7{fill:#cce6cc}
+.hledger-chart .line.tr7{stroke:#cce6cc}
 .hledger-chart .fill.tx0{fill:#e34948}
 .hledger-chart .line.tx0{stroke:#e34948}
 .hledger-chart .fill.tx1{fill:#9f3332}
@@ -63,6 +98,14 @@
 .hledger-chart .line.tx2{stroke:#ee9291}
 .hledger-chart .fill.tx3{fill:#f5bfbf}
 .hledger-chart .line.tx3{stroke:#f5bfbf}
+.hledger-chart .fill.tx4{fill:#c13e3d}
+.hledger-chart .line.tx4{stroke:#c13e3d}
+.hledger-chart .fill.tx5{fill:#e96d6d}
+.hledger-chart .line.tx5{stroke:#e96d6d}
+.hledger-chart .fill.tx6{fill:#7d2828}
+.hledger-chart .line.tx6{stroke:#7d2828}
+.hledger-chart .fill.tx7{fill:#f9dbda}
+.hledger-chart .line.tx7{stroke:#f9dbda}
 .hledger-chart .fill.s0{fill:#2a78d6}
 .hledger-chart .line.s0{stroke:#2a78d6}
 .hledger-chart .fill.s1{fill:#eb6834}
@@ -95,6 +138,8 @@
 .hledger-chart .line.lone{stroke:#1597b0}
 .hledger-chart .fill.neutral{fill:#52514e}
 .hledger-chart .line.neutral{stroke:#52514e}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e34948}
 @media (prefers-color-scheme:dark){
 .hledger-chart .bg{fill:#1a1a19}
 .hledger-chart .title{fill:#ffffff}
@@ -102,6 +147,7 @@
 .hledger-chart .label{fill:#c3c2b7}
 .hledger-chart .value{fill:#c3c2b7}
 .hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
 .hledger-chart .grid{stroke:#2c2c2a}
 .hledger-chart .axis{stroke:#383835}
 .hledger-chart .line.total{stroke:#ffffff}
@@ -117,6 +163,14 @@
 .hledger-chart .line.ta2{stroke:#285ea0}
 .hledger-chart .fill.ta3{fill:#bad5f6}
 .hledger-chart .line.ta3{stroke:#bad5f6}
+.hledger-chart .fill.ta4{fill:#619fea}
+.hledger-chart .line.ta4{stroke:#619fea}
+.hledger-chart .fill.ta5{fill:#3073c3}
+.hledger-chart .line.ta5{stroke:#3073c3}
+.hledger-chart .fill.ta6{fill:#d7e7fa}
+.hledger-chart .line.ta6{stroke:#d7e7fa}
+.hledger-chart .fill.ta7{fill:#1f4a7e}
+.hledger-chart .line.ta7{stroke:#1f4a7e}
 .hledger-chart .fill.tl0{fill:#c98500}
 .hledger-chart .line.tl0{stroke:#c98500}
 .hledger-chart .fill.tl1{fill:#dfb666}
@@ -125,6 +179,14 @@
 .hledger-chart .line.tl2{stroke:#8d5d00}
 .hledger-chart .fill.tl3{fill:#ecd4a6}
 .hledger-chart .line.tl3{stroke:#ecd4a6}
+.hledger-chart .fill.tl4{fill:#d49d33}
+.hledger-chart .line.tl4{stroke:#d49d33}
+.hledger-chart .fill.tl5{fill:#ab7100}
+.hledger-chart .line.tl5{stroke:#ab7100}
+.hledger-chart .fill.tl6{fill:#f4e7cc}
+.hledger-chart .line.tl6{stroke:#f4e7cc}
+.hledger-chart .fill.tl7{fill:#6f4900}
+.hledger-chart .line.tl7{stroke:#6f4900}
 .hledger-chart .fill.te0{fill:#9085e9}
 .hledger-chart .line.te0{stroke:#9085e9}
 .hledger-chart .fill.te1{fill:#bcb6f2}
@@ -133,6 +195,14 @@
 .hledger-chart .line.te2{stroke:#655da3}
 .hledger-chart .fill.te3{fill:#d8d4f7}
 .hledger-chart .line.te3{stroke:#d8d4f7}
+.hledger-chart .fill.te4{fill:#a69ded}
+.hledger-chart .line.te4{stroke:#a69ded}
+.hledger-chart .fill.te5{fill:#7a71c6}
+.hledger-chart .line.te5{stroke:#7a71c6}
+.hledger-chart .fill.te6{fill:#e9e7fb}
+.hledger-chart .line.te6{stroke:#e9e7fb}
+.hledger-chart .fill.te7{fill:#4f4980}
+.hledger-chart .line.te7{stroke:#4f4980}
 .hledger-chart .fill.tr0{fill:#008300}
 .hledger-chart .line.tr0{stroke:#008300}
 .hledger-chart .fill.tr1{fill:#66b566}
@@ -141,6 +211,14 @@
 .hledger-chart .line.tr2{stroke:#005c00}
 .hledger-chart .fill.tr3{fill:#a6d4a6}
 .hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#339c33}
+.hledger-chart .line.tr4{stroke:#339c33}
+.hledger-chart .fill.tr5{fill:#006f00}
+.hledger-chart .line.tr5{stroke:#006f00}
+.hledger-chart .fill.tr6{fill:#cce6cc}
+.hledger-chart .line.tr6{stroke:#cce6cc}
+.hledger-chart .fill.tr7{fill:#004800}
+.hledger-chart .line.tr7{stroke:#004800}
 .hledger-chart .fill.tx0{fill:#e66767}
 .hledger-chart .line.tx0{stroke:#e66767}
 .hledger-chart .fill.tx1{fill:#f0a4a4}
@@ -149,6 +227,14 @@
 .hledger-chart .line.tx2{stroke:#a14848}
 .hledger-chart .fill.tx3{fill:#f6caca}
 .hledger-chart .line.tx3{stroke:#f6caca}
+.hledger-chart .fill.tx4{fill:#eb8585}
+.hledger-chart .line.tx4{stroke:#eb8585}
+.hledger-chart .fill.tx5{fill:#c45858}
+.hledger-chart .line.tx5{stroke:#c45858}
+.hledger-chart .fill.tx6{fill:#fae1e1}
+.hledger-chart .line.tx6{stroke:#fae1e1}
+.hledger-chart .fill.tx7{fill:#7e3939}
+.hledger-chart .line.tx7{stroke:#7e3939}
 .hledger-chart .fill.s0{fill:#3987e5}
 .hledger-chart .line.s0{stroke:#3987e5}
 .hledger-chart .fill.s1{fill:#d95926}
@@ -181,15 +267,17 @@
 .hledger-chart .line.lone{stroke:#22a6be}
 .hledger-chart .fill.neutral{fill:#c3c2b7}
 .hledger-chart .line.neutral{stroke:#c3c2b7}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e66767}
 }
 </style>
 <rect class="bg" width="100%" height="100%" />
-<text class="title" x="16" y="33">Ending balances (historical) in 2012-01-01..2014-12-31, valued at period ends:</text>
+<text class="title" x="16" y="33">Ending balances (historical) in 2024-01-01..2026-12-31, valued at period ends:</text>
 <line class="line ta3" x1="16" x2="28" y1="64" y2="64" />
 <text class="label" x="36" y="69">Assets:US:BofA:Checking</text>
-<line class="line ta0" x1="221.9" x2="233.9" y1="64" y2="64" />
+<line class="line ta4" x1="221.9" x2="233.9" y1="64" y2="64" />
 <text class="label" x="241.9" y="69">Assets:US:ETrade:GLD</text>
-<line class="line ta0" x1="411" x2="423" y1="64" y2="64" />
+<line class="line ta5" x1="411" x2="423" y1="64" y2="64" />
 <text class="label" x="431" y="69">Assets:US:ETrade:VEA</text>
 <line class="line ta1" x1="600.1" x2="612.1" y1="64" y2="64" />
 <text class="label" x="620.1" y="69">Assets:US:ETrade:VHT</text>
@@ -201,469 +289,452 @@
 <text class="label" x="483.1" y="93">Liabilities:US:Chase:Slate</text>
 <line class="line oa" x1="672.6" x2="684.6" y1="88" y2="88" />
 <text class="label" x="692.6" y="93">other (3 accounts)</text>
-<line class="line total" x1="16" x2="28" y1="112" y2="112" />
-<text class="label" x="36" y="117">Total</text>
-<line class="grid" x1="112.5" x2="864" y1="400" y2="400" />
-<text class="tick" x="104.5" y="405" text-anchor="end">-20000</text>
-<line class="axis" x1="112.5" x2="864" y1="362.9" y2="362.9" />
-<text class="tick" x="104.5" y="367.9" text-anchor="end">0</text>
-<line class="grid" x1="112.5" x2="864" y1="325.7" y2="325.7" />
-<text class="tick" x="104.5" y="330.7" text-anchor="end">20000</text>
-<line class="grid" x1="112.5" x2="864" y1="288.6" y2="288.6" />
-<text class="tick" x="104.5" y="293.6" text-anchor="end">40000</text>
-<line class="grid" x1="112.5" x2="864" y1="251.4" y2="251.4" />
-<text class="tick" x="104.5" y="256.4" text-anchor="end">60000</text>
-<line class="grid" x1="112.5" x2="864" y1="214.3" y2="214.3" />
-<text class="tick" x="104.5" y="219.3" text-anchor="end">80000</text>
-<line class="grid" x1="112.5" x2="864" y1="177.1" y2="177.1" />
-<text class="tick" x="104.5" y="182.1" text-anchor="end">100000</text>
-<line class="grid" x1="112.5" x2="864" y1="140" y2="140" />
-<text class="tick" x="104.5" y="145" text-anchor="end">120000 USD</text>
-<text class="tick" x="143.8" y="421" text-anchor="middle">2012-03-31</text>
-<text class="tick" x="269.1" y="421" text-anchor="middle">2012-09-30</text>
-<text class="tick" x="394.3" y="421" text-anchor="middle">2013-03-31</text>
-<text class="tick" x="519.6" y="421" text-anchor="middle">2013-09-30</text>
-<text class="tick" x="644.8" y="421" text-anchor="middle">2014-03-31</text>
-<text class="tick" x="770.1" y="421" text-anchor="middle">2014-09-30</text>
-<polyline class="line ta3" points="143.8,356.5 206.4,358.9 269.1,352.3 331.7,349 394.3,350.9 456.9,359.3 519.6,352.5 582.2,349.4 644.8,351.5 707.4,354.4 770.1,357.2 832.7,361.8" />
+<line class="grid" x1="103.8" x2="864" y1="376" y2="376" />
+<text class="tick" x="95.8" y="381" text-anchor="end">-10000</text>
+<line class="axis" x1="103.8" x2="864" y1="332.7" y2="332.7" />
+<text class="tick" x="95.8" y="337.7" text-anchor="end">0</text>
+<line class="grid" x1="103.8" x2="864" y1="289.3" y2="289.3" />
+<text class="tick" x="95.8" y="294.3" text-anchor="end">10000</text>
+<line class="grid" x1="103.8" x2="864" y1="246" y2="246" />
+<text class="tick" x="95.8" y="251" text-anchor="end">20000</text>
+<line class="grid" x1="103.8" x2="864" y1="202.7" y2="202.7" />
+<text class="tick" x="95.8" y="207.7" text-anchor="end">30000</text>
+<line class="grid" x1="103.8" x2="864" y1="159.3" y2="159.3" />
+<text class="tick" x="95.8" y="164.3" text-anchor="end">40000</text>
+<line class="grid" x1="103.8" x2="864" y1="116" y2="116" />
+<text class="tick" x="95.8" y="121" text-anchor="end">50000 USD</text>
+<text class="tick" x="135.5" y="397" text-anchor="middle">2024-03-31</text>
+<text class="tick" x="262.2" y="397" text-anchor="middle">2024-09-30</text>
+<text class="tick" x="388.9" y="397" text-anchor="middle">2025-03-31</text>
+<text class="tick" x="515.6" y="397" text-anchor="middle">2025-09-30</text>
+<text class="tick" x="642.3" y="397" text-anchor="middle">2026-03-31</text>
+<text class="tick" x="769" y="397" text-anchor="middle">2026-09-30</text>
+<polyline class="line ta3" points="135.5,317.8 198.8,323.4 262.2,308.1 325.5,300.4 388.9,304.9 452.2,324.3 515.6,308.5 578.9,301.3 642.3,306.2 705.6,312.8 769,319.5 832.3,330.1" />
 <g>
-<title>2012-03-31 · Assets:US:BofA:Checking · 3438.51 USD</title>
-<circle class="hit" cx="143.8" cy="356.5" r="6" />
+<title>2024-03-31 · Assets:US:BofA:Checking · 3438.51 USD</title>
+<path class="hit-line ta3" d="M 135.5 317.8 L 167.1 320.6" />
 </g>
 <g>
-<title>2012-06-30 · Assets:US:BofA:Checking · 2131.44 USD</title>
-<circle class="hit" cx="206.4" cy="358.9" r="6" />
+<title>2024-06-30 · Assets:US:BofA:Checking · 2131.44 USD</title>
+<path class="hit-line ta3" d="M 198.8 323.4 L 167.1 320.6 M 198.8 323.4 L 230.5 315.8" />
 </g>
 <g>
-<title>2012-09-30 · Assets:US:BofA:Checking · 5670.25 USD</title>
-<circle class="hit" cx="269.1" cy="352.3" r="6" />
+<title>2024-09-30 · Assets:US:BofA:Checking · 5670.25 USD</title>
+<path class="hit-line ta3" d="M 262.2 308.1 L 230.5 315.8 M 262.2 308.1 L 293.8 304.2" />
 </g>
 <g>
-<title>2012-12-31 · Assets:US:BofA:Checking · 7448.62 USD</title>
-<circle class="hit" cx="331.7" cy="349" r="6" />
+<title>2024-12-31 · Assets:US:BofA:Checking · 7448.62 USD</title>
+<path class="hit-line ta3" d="M 325.5 300.4 L 293.8 304.2 M 325.5 300.4 L 357.2 302.6" />
 </g>
 <g>
-<title>2013-03-31 · Assets:US:BofA:Checking · 6417.59 USD</title>
-<circle class="hit" cx="394.3" cy="350.9" r="6" />
+<title>2025-03-31 · Assets:US:BofA:Checking · 6417.59 USD</title>
+<path class="hit-line ta3" d="M 388.9 304.9 L 357.2 302.6 M 388.9 304.9 L 420.6 314.6" />
 </g>
 <g>
-<title>2013-06-30 · Assets:US:BofA:Checking · 1932.17 USD</title>
-<circle class="hit" cx="456.9" cy="359.3" r="6" />
+<title>2025-06-30 · Assets:US:BofA:Checking · 1932.17 USD</title>
+<path class="hit-line ta3" d="M 452.2 324.3 L 420.6 314.6 M 452.2 324.3 L 483.9 316.4" />
 </g>
 <g>
-<title>2013-09-30 · Assets:US:BofA:Checking · 5574.01 USD</title>
-<circle class="hit" cx="519.6" cy="352.5" r="6" />
+<title>2025-09-30 · Assets:US:BofA:Checking · 5574.01 USD</title>
+<path class="hit-line ta3" d="M 515.6 308.5 L 483.9 316.4 M 515.6 308.5 L 547.2 304.9" />
 </g>
 <g>
-<title>2013-12-31 · Assets:US:BofA:Checking · 7247.12 USD</title>
-<circle class="hit" cx="582.2" cy="349.4" r="6" />
+<title>2025-12-31 · Assets:US:BofA:Checking · 7247.12 USD</title>
+<path class="hit-line ta3" d="M 578.9 301.3 L 547.2 304.9 M 578.9 301.3 L 610.6 303.7" />
 </g>
 <g>
-<title>2014-03-31 · Assets:US:BofA:Checking · 6109.31 USD</title>
-<circle class="hit" cx="644.8" cy="351.5" r="6" />
+<title>2026-03-31 · Assets:US:BofA:Checking · 6109.31 USD</title>
+<path class="hit-line ta3" d="M 642.3 306.2 L 610.6 303.7 M 642.3 306.2 L 674 309.5" />
 </g>
 <g>
-<title>2014-06-30 · Assets:US:BofA:Checking · 4576.97 USD</title>
-<circle class="hit" cx="707.4" cy="354.4" r="6" />
+<title>2026-06-30 · Assets:US:BofA:Checking · 4576.97 USD</title>
+<path class="hit-line ta3" d="M 705.6 312.8 L 674 309.5 M 705.6 312.8 L 737.3 316.1" />
 </g>
 <g>
-<title>2014-09-30 · Assets:US:BofA:Checking · 3049.45 USD</title>
-<circle class="hit" cx="770.1" cy="357.2" r="6" />
+<title>2026-09-30 · Assets:US:BofA:Checking · 3049.45 USD</title>
+<path class="hit-line ta3" d="M 769 319.5 L 737.3 316.1 M 769 319.5 L 800.6 324.8" />
 </g>
 <g>
-<title>2014-12-31 · Assets:US:BofA:Checking · 596.05 USD</title>
-<circle class="hit" cx="832.7" cy="361.8" r="6" />
+<title>2026-12-31 · Assets:US:BofA:Checking · 596.05 USD</title>
+<path class="hit-line ta3" d="M 832.3 330.1 L 800.6 324.8" />
 </g>
-<polyline class="line ta0" points="143.8,362.9 206.4,362.9 269.1,362.9 331.7,362.9 394.3,361.5 456.9,359 519.6,355.3 582.2,351.1 644.8,351.1 707.4,350.7 770.1,350.3 832.7,350.2" />
+<polyline class="line ta4" points="135.5,332.7 198.8,332.7 262.2,332.7 325.5,332.7 388.9,329.4 452.2,323.7 515.6,315.1 578.9,305.2 642.3,305.2 705.6,304.4 769,303.4 832.3,303.2" />
 <g>
-<title>2012-03-31 · Assets:US:ETrade:GLD · 0</title>
-<circle class="hit" cx="143.8" cy="362.9" r="6" />
+<title>2024-03-31 · Assets:US:ETrade:GLD · 0</title>
+<path class="hit-line ta4" d="M 135.5 332.7 L 167.1 332.7" />
 </g>
 <g>
-<title>2012-06-30 · Assets:US:ETrade:GLD · 0</title>
-<circle class="hit" cx="206.4" cy="362.9" r="6" />
+<title>2024-06-30 · Assets:US:ETrade:GLD · 0</title>
+<path class="hit-line ta4" d="M 198.8 332.7 L 167.1 332.7 M 198.8 332.7 L 230.5 332.7" />
 </g>
 <g>
-<title>2012-09-30 · Assets:US:ETrade:GLD · 0</title>
-<circle class="hit" cx="269.1" cy="362.9" r="6" />
+<title>2024-09-30 · Assets:US:ETrade:GLD · 0</title>
+<path class="hit-line ta4" d="M 262.2 332.7 L 230.5 332.7 M 262.2 332.7 L 293.8 332.7" />
 </g>
 <g>
-<title>2012-12-31 · Assets:US:ETrade:GLD · 0</title>
-<circle class="hit" cx="331.7" cy="362.9" r="6" />
+<title>2024-12-31 · Assets:US:ETrade:GLD · 0</title>
+<path class="hit-line ta4" d="M 325.5 332.7 L 293.8 332.7 M 325.5 332.7 L 357.2 331" />
 </g>
 <g>
-<title>2013-03-31 · Assets:US:ETrade:GLD · 757.35 USD</title>
-<circle class="hit" cx="394.3" cy="361.5" r="6" />
+<title>2025-03-31 · Assets:US:ETrade:GLD · 757.35 USD</title>
+<path class="hit-line ta4" d="M 388.9 329.4 L 357.2 331 M 388.9 329.4 L 420.6 326.5" />
 </g>
 <g>
-<title>2013-06-30 · Assets:US:ETrade:GLD · 2075.04 USD</title>
-<circle class="hit" cx="456.9" cy="359" r="6" />
+<title>2025-06-30 · Assets:US:ETrade:GLD · 2075.04 USD</title>
+<path class="hit-line ta4" d="M 452.2 323.7 L 420.6 326.5 M 452.2 323.7 L 483.9 319.4" />
 </g>
 <g>
-<title>2013-09-30 · Assets:US:ETrade:GLD · 4055.36 USD</title>
-<circle class="hit" cx="519.6" cy="355.3" r="6" />
+<title>2025-09-30 · Assets:US:ETrade:GLD · 4055.36 USD</title>
+<path class="hit-line ta4" d="M 515.6 315.1 L 483.9 319.4 M 515.6 315.1 L 547.2 310.1" />
 </g>
 <g>
-<title>2013-12-31 · Assets:US:ETrade:GLD · 6341.30 USD</title>
-<circle class="hit" cx="582.2" cy="351.1" r="6" />
+<title>2025-12-31 · Assets:US:ETrade:GLD · 6341.30 USD</title>
+<path class="hit-line ta4" d="M 578.9 305.2 L 547.2 310.1 M 578.9 305.2 L 610.6 305.2" />
 </g>
 <g>
-<title>2014-03-31 · Assets:US:ETrade:GLD · 6348.30 USD</title>
-<circle class="hit" cx="644.8" cy="351.1" r="6" />
+<title>2026-03-31 · Assets:US:ETrade:GLD · 6348.30 USD</title>
+<path class="hit-line ta4" d="M 642.3 305.2 L 610.6 305.2 M 642.3 305.2 L 674 304.8" />
 </g>
 <g>
-<title>2014-06-30 · Assets:US:ETrade:GLD · 6523.30 USD</title>
-<circle class="hit" cx="707.4" cy="350.7" r="6" />
+<title>2026-06-30 · Assets:US:ETrade:GLD · 6523.30 USD</title>
+<path class="hit-line ta4" d="M 705.6 304.4 L 674 304.8 M 705.6 304.4 L 737.3 303.9" />
 </g>
 <g>
-<title>2014-09-30 · Assets:US:ETrade:GLD · 6752.20 USD</title>
-<circle class="hit" cx="770.1" cy="350.3" r="6" />
+<title>2026-09-30 · Assets:US:ETrade:GLD · 6752.20 USD</title>
+<path class="hit-line ta4" d="M 769 303.4 L 737.3 303.9 M 769 303.4 L 800.6 303.3" />
 </g>
 <g>
-<title>2014-12-31 · Assets:US:ETrade:GLD · 6790.00 USD</title>
-<circle class="hit" cx="832.7" cy="350.2" r="6" />
+<title>2026-12-31 · Assets:US:ETrade:GLD · 6790.00 USD</title>
+<path class="hit-line ta4" d="M 832.3 303.2 L 800.6 303.3" />
 </g>
-<polyline class="line ta0" points="143.8,362.9 206.4,362.9 269.1,362.9 331.7,360.3 394.3,358.9 456.9,359.1 519.6,358.3 582.2,358.2 644.8,357.9 707.4,358 770.1,354.8 832.7,354.7" />
+<polyline class="line ta5" points="135.5,332.7 198.8,332.7 262.2,332.7 325.5,326.7 388.9,323.4 452.2,323.8 515.6,322.1 578.9,321.9 642.3,321.2 705.6,321.2 769,313.8 832.3,313.6" />
 <g>
-<title>2012-03-31 · Assets:US:ETrade:VEA · 0</title>
-<circle class="hit" cx="143.8" cy="362.9" r="6" />
+<title>2024-03-31 · Assets:US:ETrade:VEA · 0</title>
+<path class="hit-line ta5" d="M 135.5 332.7 L 167.1 332.7" />
 </g>
 <g>
-<title>2012-06-30 · Assets:US:ETrade:VEA · 0</title>
-<circle class="hit" cx="206.4" cy="362.9" r="6" />
+<title>2024-06-30 · Assets:US:ETrade:VEA · 0</title>
+<path class="hit-line ta5" d="M 198.8 332.7 L 167.1 332.7 M 198.8 332.7 L 230.5 332.7" />
 </g>
 <g>
-<title>2012-09-30 · Assets:US:ETrade:VEA · 0</title>
-<circle class="hit" cx="269.1" cy="362.9" r="6" />
+<title>2024-09-30 · Assets:US:ETrade:VEA · 0</title>
+<path class="hit-line ta5" d="M 262.2 332.7 L 230.5 332.7 M 262.2 332.7 L 293.8 329.7" />
 </g>
 <g>
-<title>2012-12-31 · Assets:US:ETrade:VEA · 1375.92 USD</title>
-<circle class="hit" cx="331.7" cy="360.3" r="6" />
+<title>2024-12-31 · Assets:US:ETrade:VEA · 1375.92 USD</title>
+<path class="hit-line ta5" d="M 325.5 326.7 L 293.8 329.7 M 325.5 326.7 L 357.2 325.1" />
 </g>
 <g>
-<title>2013-03-31 · Assets:US:ETrade:VEA · 2133.13 USD</title>
-<circle class="hit" cx="394.3" cy="358.9" r="6" />
+<title>2025-03-31 · Assets:US:ETrade:VEA · 2133.13 USD</title>
+<path class="hit-line ta5" d="M 388.9 323.4 L 357.2 325.1 M 388.9 323.4 L 420.6 323.6" />
 </g>
 <g>
-<title>2013-06-30 · Assets:US:ETrade:VEA · 2038.89 USD</title>
-<circle class="hit" cx="456.9" cy="359.1" r="6" />
+<title>2025-06-30 · Assets:US:ETrade:VEA · 2038.89 USD</title>
+<path class="hit-line ta5" d="M 452.2 323.8 L 420.6 323.6 M 452.2 323.8 L 483.9 323" />
 </g>
 <g>
-<title>2013-09-30 · Assets:US:ETrade:VEA · 2433.86 USD</title>
-<circle class="hit" cx="519.6" cy="358.3" r="6" />
+<title>2025-09-30 · Assets:US:ETrade:VEA · 2433.86 USD</title>
+<path class="hit-line ta5" d="M 515.6 322.1 L 483.9 323 M 515.6 322.1 L 547.2 322" />
 </g>
 <g>
-<title>2013-12-31 · Assets:US:ETrade:VEA · 2481.38 USD</title>
-<circle class="hit" cx="582.2" cy="358.2" r="6" />
+<title>2025-12-31 · Assets:US:ETrade:VEA · 2481.38 USD</title>
+<path class="hit-line ta5" d="M 578.9 321.9 L 547.2 322 M 578.9 321.9 L 610.6 321.6" />
 </g>
 <g>
-<title>2014-03-31 · Assets:US:ETrade:VEA · 2643.08 USD</title>
-<circle class="hit" cx="644.8" cy="357.9" r="6" />
+<title>2026-03-31 · Assets:US:ETrade:VEA · 2643.08 USD</title>
+<path class="hit-line ta5" d="M 642.3 321.2 L 610.6 321.6 M 642.3 321.2 L 674 321.2" />
 </g>
 <g>
-<title>2014-06-30 · Assets:US:ETrade:VEA · 2637.36 USD</title>
-<circle class="hit" cx="707.4" cy="358" r="6" />
+<title>2026-06-30 · Assets:US:ETrade:VEA · 2637.36 USD</title>
+<path class="hit-line ta5" d="M 705.6 321.2 L 674 321.2 M 705.6 321.2 L 737.3 317.5" />
 </g>
 <g>
-<title>2014-09-30 · Assets:US:ETrade:VEA · 4357.44 USD</title>
-<circle class="hit" cx="770.1" cy="354.8" r="6" />
+<title>2026-09-30 · Assets:US:ETrade:VEA · 4357.44 USD</title>
+<path class="hit-line ta5" d="M 769 313.8 L 737.3 317.5 M 769 313.8 L 800.6 313.7" />
 </g>
 <g>
-<title>2014-12-31 · Assets:US:ETrade:VEA · 4403.88 USD</title>
-<circle class="hit" cx="832.7" cy="354.7" r="6" />
+<title>2026-12-31 · Assets:US:ETrade:VEA · 4403.88 USD</title>
+<path class="hit-line ta5" d="M 832.3 313.6 L 800.6 313.7" />
 </g>
-<polyline class="line ta1" points="143.8,362.9 206.4,362.9 269.1,356.7 331.7,354 394.3,358.5 456.9,359.3 519.6,355.7 582.2,351.9 644.8,347.6 707.4,347 770.1,335.5 832.7,335.5" />
+<polyline class="line ta1" points="135.5,332.7 198.8,332.7 262.2,318.4 325.5,312.1 388.9,322.6 452.2,324.5 515.6,316 578.9,307.1 642.3,297 705.6,295.7 769,268.8 832.3,268.8" />
 <g>
-<title>2012-03-31 · Assets:US:ETrade:VHT · 0</title>
-<circle class="hit" cx="143.8" cy="362.9" r="6" />
+<title>2024-03-31 · Assets:US:ETrade:VHT · 0</title>
+<path class="hit-line ta1" d="M 135.5 332.7 L 167.1 332.7" />
 </g>
 <g>
-<title>2012-06-30 · Assets:US:ETrade:VHT · 0</title>
-<circle class="hit" cx="206.4" cy="362.9" r="6" />
+<title>2024-06-30 · Assets:US:ETrade:VHT · 0</title>
+<path class="hit-line ta1" d="M 198.8 332.7 L 167.1 332.7 M 198.8 332.7 L 230.5 325.5" />
 </g>
 <g>
-<title>2012-09-30 · Assets:US:ETrade:VHT · 3293.76 USD</title>
-<circle class="hit" cx="269.1" cy="356.7" r="6" />
+<title>2024-09-30 · Assets:US:ETrade:VHT · 3293.76 USD</title>
+<path class="hit-line ta1" d="M 262.2 318.4 L 230.5 325.5 M 262.2 318.4 L 293.8 315.3" />
 </g>
 <g>
-<title>2012-12-31 · Assets:US:ETrade:VHT · 4742.44 USD</title>
-<circle class="hit" cx="331.7" cy="354" r="6" />
+<title>2024-12-31 · Assets:US:ETrade:VHT · 4742.44 USD</title>
+<path class="hit-line ta1" d="M 325.5 312.1 L 293.8 315.3 M 325.5 312.1 L 357.2 317.3" />
 </g>
 <g>
-<title>2013-03-31 · Assets:US:ETrade:VHT · 2332.23 USD</title>
-<circle class="hit" cx="394.3" cy="358.5" r="6" />
+<title>2025-03-31 · Assets:US:ETrade:VHT · 2332.23 USD</title>
+<path class="hit-line ta1" d="M 388.9 322.6 L 357.2 317.3 M 388.9 322.6 L 420.6 323.5" />
 </g>
 <g>
-<title>2013-06-30 · Assets:US:ETrade:VHT · 1895.04 USD</title>
-<circle class="hit" cx="456.9" cy="359.3" r="6" />
+<title>2025-06-30 · Assets:US:ETrade:VHT · 1895.04 USD</title>
+<path class="hit-line ta1" d="M 452.2 324.5 L 420.6 323.5 M 452.2 324.5 L 483.9 320.2" />
 </g>
 <g>
-<title>2013-09-30 · Assets:US:ETrade:VHT · 3840.76 USD</title>
-<circle class="hit" cx="519.6" cy="355.7" r="6" />
+<title>2025-09-30 · Assets:US:ETrade:VHT · 3840.76 USD</title>
+<path class="hit-line ta1" d="M 515.6 316 L 483.9 320.2 M 515.6 316 L 547.2 311.5" />
 </g>
 <g>
-<title>2013-12-31 · Assets:US:ETrade:VHT · 5906.12 USD</title>
-<circle class="hit" cx="582.2" cy="351.9" r="6" />
+<title>2025-12-31 · Assets:US:ETrade:VHT · 5906.12 USD</title>
+<path class="hit-line ta1" d="M 578.9 307.1 L 547.2 311.5 M 578.9 307.1 L 610.6 302" />
 </g>
 <g>
-<title>2014-03-31 · Assets:US:ETrade:VHT · 8226.40 USD</title>
-<circle class="hit" cx="644.8" cy="347.6" r="6" />
+<title>2026-03-31 · Assets:US:ETrade:VHT · 8226.40 USD</title>
+<path class="hit-line ta1" d="M 642.3 297 L 610.6 302 M 642.3 297 L 674 296.4" />
 </g>
 <g>
-<title>2014-06-30 · Assets:US:ETrade:VHT · 8530.34 USD</title>
-<circle class="hit" cx="707.4" cy="347" r="6" />
+<title>2026-06-30 · Assets:US:ETrade:VHT · 8530.34 USD</title>
+<path class="hit-line ta1" d="M 705.6 295.7 L 674 296.4 M 705.6 295.7 L 737.3 282.3" />
 </g>
 <g>
-<title>2014-09-30 · Assets:US:ETrade:VHT · 14735.28 USD</title>
-<circle class="hit" cx="770.1" cy="335.5" r="6" />
+<title>2026-09-30 · Assets:US:ETrade:VHT · 14735.28 USD</title>
+<path class="hit-line ta1" d="M 769 268.8 L 737.3 282.3 M 769 268.8 L 800.6 268.8" />
 </g>
 <g>
-<title>2014-12-31 · Assets:US:ETrade:VHT · 14729.40 USD</title>
-<circle class="hit" cx="832.7" cy="335.5" r="6" />
+<title>2026-12-31 · Assets:US:ETrade:VHT · 14729.40 USD</title>
+<path class="hit-line ta1" d="M 832.3 268.8 L 800.6 268.8" />
 </g>
-<polyline class="line ta0" points="143.8,351.1 206.4,337.2 269.1,336.6 331.7,339.5 394.3,326.8 456.9,312.3 519.6,307.8 582.2,309.3 644.8,301.2 707.4,289.3 770.1,286.3 832.7,288.2" />
+<polyline class="line ta0" points="135.5,305.2 198.8,272.7 262.2,271.3 325.5,278.1 388.9,248.4 452.2,214.7 515.6,204.3 578.9,207.6 642.3,188.9 705.6,161.1 769,154 832.3,158.4" />
 <g>
-<title>2012-03-31 · Assets:US:Vanguard:RGAGX · 6342.40 USD</title>
-<circle class="hit" cx="143.8" cy="351.1" r="6" />
+<title>2024-03-31 · Assets:US:Vanguard:RGAGX · 6342.40 USD</title>
+<path class="hit-line ta0" d="M 135.5 305.2 L 167.1 288.9" />
 </g>
 <g>
-<title>2012-06-30 · Assets:US:Vanguard:RGAGX · 13839.51 USD</title>
-<circle class="hit" cx="206.4" cy="337.2" r="6" />
+<title>2024-06-30 · Assets:US:Vanguard:RGAGX · 13839.51 USD</title>
+<path class="hit-line ta0" d="M 198.8 272.7 L 167.1 288.9 M 198.8 272.7 L 230.5 272" />
 </g>
 <g>
-<title>2012-09-30 · Assets:US:Vanguard:RGAGX · 14163.87 USD</title>
-<circle class="hit" cx="269.1" cy="336.6" r="6" />
+<title>2024-09-30 · Assets:US:Vanguard:RGAGX · 14163.87 USD</title>
+<path class="hit-line ta0" d="M 262.2 271.3 L 230.5 272 M 262.2 271.3 L 293.8 274.7" />
 </g>
 <g>
-<title>2012-12-31 · Assets:US:Vanguard:RGAGX · 12584.97 USD</title>
-<circle class="hit" cx="331.7" cy="339.5" r="6" />
+<title>2024-12-31 · Assets:US:Vanguard:RGAGX · 12584.97 USD</title>
+<path class="hit-line ta0" d="M 325.5 278.1 L 293.8 274.7 M 325.5 278.1 L 357.2 263.3" />
 </g>
 <g>
-<title>2013-03-31 · Assets:US:Vanguard:RGAGX · 19441.30 USD</title>
-<circle class="hit" cx="394.3" cy="326.8" r="6" />
+<title>2025-03-31 · Assets:US:Vanguard:RGAGX · 19441.30 USD</title>
+<path class="hit-line ta0" d="M 388.9 248.4 L 357.2 263.3 M 388.9 248.4 L 420.6 231.6" />
 </g>
 <g>
-<title>2013-06-30 · Assets:US:Vanguard:RGAGX · 27222.24 USD</title>
-<circle class="hit" cx="456.9" cy="312.3" r="6" />
+<title>2025-06-30 · Assets:US:Vanguard:RGAGX · 27222.24 USD</title>
+<path class="hit-line ta0" d="M 452.2 214.7 L 420.6 231.6 M 452.2 214.7 L 483.9 209.5" />
 </g>
 <g>
-<title>2013-09-30 · Assets:US:Vanguard:RGAGX · 29632.82 USD</title>
-<circle class="hit" cx="519.6" cy="307.8" r="6" />
+<title>2025-09-30 · Assets:US:Vanguard:RGAGX · 29632.82 USD</title>
+<path class="hit-line ta0" d="M 515.6 204.3 L 483.9 209.5 M 515.6 204.3 L 547.2 205.9" />
 </g>
 <g>
-<title>2013-12-31 · Assets:US:Vanguard:RGAGX · 28859.90 USD</title>
-<circle class="hit" cx="582.2" cy="309.3" r="6" />
+<title>2025-12-31 · Assets:US:Vanguard:RGAGX · 28859.90 USD</title>
+<path class="hit-line ta0" d="M 578.9 207.6 L 547.2 205.9 M 578.9 207.6 L 610.6 198.2" />
 </g>
 <g>
-<title>2014-03-31 · Assets:US:Vanguard:RGAGX · 33182.37 USD</title>
-<circle class="hit" cx="644.8" cy="301.2" r="6" />
+<title>2026-03-31 · Assets:US:Vanguard:RGAGX · 33182.37 USD</title>
+<path class="hit-line ta0" d="M 642.3 188.9 L 610.6 198.2 M 642.3 188.9 L 674 175" />
 </g>
 <g>
-<title>2014-06-30 · Assets:US:Vanguard:RGAGX · 39587.58 USD</title>
-<circle class="hit" cx="707.4" cy="289.3" r="6" />
+<title>2026-06-30 · Assets:US:Vanguard:RGAGX · 39587.58 USD</title>
+<path class="hit-line ta0" d="M 705.6 161.1 L 674 175 M 705.6 161.1 L 737.3 157.6" />
 </g>
 <g>
-<title>2014-09-30 · Assets:US:Vanguard:RGAGX · 41220.08 USD</title>
-<circle class="hit" cx="770.1" cy="286.3" r="6" />
+<title>2026-09-30 · Assets:US:Vanguard:RGAGX · 41220.08 USD</title>
+<path class="hit-line ta0" d="M 769 154 L 737.3 157.6 M 769 154 L 800.6 156.2" />
 </g>
 <g>
-<title>2014-12-31 · Assets:US:Vanguard:RGAGX · 40220.57 USD</title>
-<circle class="hit" cx="832.7" cy="288.2" r="6" />
+<title>2026-12-31 · Assets:US:Vanguard:RGAGX · 40220.57 USD</title>
+<path class="hit-line ta0" d="M 832.3 158.4 L 800.6 156.2" />
 </g>
-<polyline class="line ta2" points="143.8,355.1 206.4,346.2 269.1,343.8 331.7,342.9 394.3,332.7 456.9,323.3 519.6,322.2 582.2,321.8 644.8,310.7 707.4,303.8 770.1,297.9 832.7,296.4" />
+<polyline class="line ta2" points="135.5,314.6 198.8,293.9 262.2,288.1 325.5,286 388.9,262.3 452.2,240.4 515.6,237.8 578.9,236.8 642.3,211 705.6,194.8 769,181.2 832.3,177.5" />
 <g>
-<title>2012-03-31 · Assets:US:Vanguard:VBMPX · 4169.29 USD</title>
-<circle class="hit" cx="143.8" cy="355.1" r="6" />
+<title>2024-03-31 · Assets:US:Vanguard:VBMPX · 4169.29 USD</title>
+<path class="hit-line ta2" d="M 135.5 314.6 L 167.1 304.2" />
 </g>
 <g>
-<title>2012-06-30 · Assets:US:Vanguard:VBMPX · 8956.13 USD</title>
-<circle class="hit" cx="206.4" cy="346.2" r="6" />
+<title>2024-06-30 · Assets:US:Vanguard:VBMPX · 8956.13 USD</title>
+<path class="hit-line ta2" d="M 198.8 293.9 L 167.1 304.2 M 198.8 293.9 L 230.5 291" />
 </g>
 <g>
-<title>2012-09-30 · Assets:US:Vanguard:VBMPX · 10279.93 USD</title>
-<circle class="hit" cx="269.1" cy="343.8" r="6" />
+<title>2024-09-30 · Assets:US:Vanguard:VBMPX · 10279.93 USD</title>
+<path class="hit-line ta2" d="M 262.2 288.1 L 230.5 291 M 262.2 288.1 L 293.8 287.1" />
 </g>
 <g>
-<title>2012-12-31 · Assets:US:Vanguard:VBMPX · 10765.72 USD</title>
-<circle class="hit" cx="331.7" cy="342.9" r="6" />
+<title>2024-12-31 · Assets:US:Vanguard:VBMPX · 10765.72 USD</title>
+<path class="hit-line ta2" d="M 325.5 286 L 293.8 287.1 M 325.5 286 L 357.2 274.2" />
 </g>
 <g>
-<title>2013-03-31 · Assets:US:Vanguard:VBMPX · 16237.56 USD</title>
-<circle class="hit" cx="394.3" cy="332.7" r="6" />
+<title>2025-03-31 · Assets:US:Vanguard:VBMPX · 16237.56 USD</title>
+<path class="hit-line ta2" d="M 388.9 262.3 L 357.2 274.2 M 388.9 262.3 L 420.6 251.4" />
 </g>
 <g>
-<title>2013-06-30 · Assets:US:Vanguard:VBMPX · 21289.59 USD</title>
-<circle class="hit" cx="456.9" cy="323.3" r="6" />
+<title>2025-06-30 · Assets:US:Vanguard:VBMPX · 21289.59 USD</title>
+<path class="hit-line ta2" d="M 452.2 240.4 L 420.6 251.4 M 452.2 240.4 L 483.9 239.1" />
 </g>
 <g>
-<title>2013-09-30 · Assets:US:Vanguard:VBMPX · 21883.12 USD</title>
-<circle class="hit" cx="519.6" cy="322.2" r="6" />
+<title>2025-09-30 · Assets:US:Vanguard:VBMPX · 21883.12 USD</title>
+<path class="hit-line ta2" d="M 515.6 237.8 L 483.9 239.1 M 515.6 237.8 L 547.2 237.3" />
 </g>
 <g>
-<title>2013-12-31 · Assets:US:Vanguard:VBMPX · 22128.00 USD</title>
-<circle class="hit" cx="582.2" cy="321.8" r="6" />
+<title>2025-12-31 · Assets:US:Vanguard:VBMPX · 22128.00 USD</title>
+<path class="hit-line ta2" d="M 578.9 236.8 L 547.2 237.3 M 578.9 236.8 L 610.6 223.9" />
 </g>
 <g>
-<title>2014-03-31 · Assets:US:Vanguard:VBMPX · 28066.01 USD</title>
-<circle class="hit" cx="644.8" cy="310.7" r="6" />
+<title>2026-03-31 · Assets:US:Vanguard:VBMPX · 28066.01 USD</title>
+<path class="hit-line ta2" d="M 642.3 211 L 610.6 223.9 M 642.3 211 L 674 202.9" />
 </g>
 <g>
-<title>2014-06-30 · Assets:US:Vanguard:VBMPX · 31823.61 USD</title>
-<circle class="hit" cx="707.4" cy="303.8" r="6" />
+<title>2026-06-30 · Assets:US:Vanguard:VBMPX · 31823.61 USD</title>
+<path class="hit-line ta2" d="M 705.6 194.8 L 674 202.9 M 705.6 194.8 L 737.3 188" />
 </g>
 <g>
-<title>2014-09-30 · Assets:US:Vanguard:VBMPX · 34953.06 USD</title>
-<circle class="hit" cx="770.1" cy="297.9" r="6" />
+<title>2026-09-30 · Assets:US:Vanguard:VBMPX · 34953.06 USD</title>
+<path class="hit-line ta2" d="M 769 181.2 L 737.3 188 M 769 181.2 L 800.6 179.4" />
 </g>
 <g>
-<title>2014-12-31 · Assets:US:Vanguard:VBMPX · 35802.32 USD</title>
-<circle class="hit" cx="832.7" cy="296.4" r="6" />
+<title>2026-12-31 · Assets:US:Vanguard:VBMPX · 35802.32 USD</title>
+<path class="hit-line ta2" d="M 832.3 177.5 L 800.6 179.4" />
 </g>
-<polyline class="line tl0" points="143.8,363.7 206.4,363.5 269.1,363.9 331.7,365.4 394.3,365.2 456.9,365 519.6,366.2 582.2,366.4 644.8,366.4 707.4,366.9 770.1,367.9 832.7,368.2" />
+<polyline class="line tl0" points="135.5,334.7 198.8,334.2 262.2,335 325.5,338.6 388.9,338.2 452.2,337.7 515.6,340.4 578.9,340.9 642.3,341 705.6,342.1 769,344.3 832.3,345.2" />
 <g>
-<title>2012-03-31 · Liabilities:US:Chase:Slate · -467.32 USD</title>
-<circle class="hit" cx="143.8" cy="363.7" r="6" />
+<title>2024-03-31 · Liabilities:US:Chase:Slate · -467.32 USD</title>
+<path class="hit-line tl0" d="M 135.5 334.7 L 167.1 334.4" />
 </g>
 <g>
-<title>2012-06-30 · Liabilities:US:Chase:Slate · -350.71 USD</title>
-<circle class="hit" cx="206.4" cy="363.5" r="6" />
+<title>2024-06-30 · Liabilities:US:Chase:Slate · -350.71 USD</title>
+<path class="hit-line tl0" d="M 198.8 334.2 L 167.1 334.4 M 198.8 334.2 L 230.5 334.6" />
 </g>
 <g>
-<title>2012-09-30 · Liabilities:US:Chase:Slate · -543.48 USD</title>
-<circle class="hit" cx="269.1" cy="363.9" r="6" />
+<title>2024-09-30 · Liabilities:US:Chase:Slate · -543.48 USD</title>
+<path class="hit-line tl0" d="M 262.2 335 L 230.5 334.6 M 262.2 335 L 293.8 336.8" />
 </g>
 <g>
-<title>2012-12-31 · Liabilities:US:Chase:Slate · -1366.52 USD</title>
-<circle class="hit" cx="331.7" cy="365.4" r="6" />
+<title>2024-12-31 · Liabilities:US:Chase:Slate · -1366.52 USD</title>
+<path class="hit-line tl0" d="M 325.5 338.6 L 293.8 336.8 M 325.5 338.6 L 357.2 338.4" />
 </g>
 <g>
-<title>2013-03-31 · Liabilities:US:Chase:Slate · -1286.95 USD</title>
-<circle class="hit" cx="394.3" cy="365.2" r="6" />
+<title>2025-03-31 · Liabilities:US:Chase:Slate · -1286.95 USD</title>
+<path class="hit-line tl0" d="M 388.9 338.2 L 357.2 338.4 M 388.9 338.2 L 420.6 338" />
 </g>
 <g>
-<title>2013-06-30 · Liabilities:US:Chase:Slate · -1152.75 USD</title>
-<circle class="hit" cx="456.9" cy="365" r="6" />
+<title>2025-06-30 · Liabilities:US:Chase:Slate · -1152.75 USD</title>
+<path class="hit-line tl0" d="M 452.2 337.7 L 420.6 338 M 452.2 337.7 L 483.9 339" />
 </g>
 <g>
-<title>2013-09-30 · Liabilities:US:Chase:Slate · -1780.28 USD</title>
-<circle class="hit" cx="519.6" cy="366.2" r="6" />
+<title>2025-09-30 · Liabilities:US:Chase:Slate · -1780.28 USD</title>
+<path class="hit-line tl0" d="M 515.6 340.4 L 483.9 339 M 515.6 340.4 L 547.2 340.7" />
 </g>
 <g>
-<title>2013-12-31 · Liabilities:US:Chase:Slate · -1906.01 USD</title>
-<circle class="hit" cx="582.2" cy="366.4" r="6" />
+<title>2025-12-31 · Liabilities:US:Chase:Slate · -1906.01 USD</title>
+<path class="hit-line tl0" d="M 578.9 340.9 L 547.2 340.7 M 578.9 340.9 L 610.6 341" />
 </g>
 <g>
-<title>2014-03-31 · Liabilities:US:Chase:Slate · -1927.45 USD</title>
-<circle class="hit" cx="644.8" cy="366.4" r="6" />
+<title>2026-03-31 · Liabilities:US:Chase:Slate · -1927.45 USD</title>
+<path class="hit-line tl0" d="M 642.3 341 L 610.6 341 M 642.3 341 L 674 341.6" />
 </g>
 <g>
-<title>2014-06-30 · Liabilities:US:Chase:Slate · -2177.19 USD</title>
-<circle class="hit" cx="707.4" cy="366.9" r="6" />
+<title>2026-06-30 · Liabilities:US:Chase:Slate · -2177.19 USD</title>
+<path class="hit-line tl0" d="M 705.6 342.1 L 674 341.6 M 705.6 342.1 L 737.3 343.2" />
 </g>
 <g>
-<title>2014-09-30 · Liabilities:US:Chase:Slate · -2688.85 USD</title>
-<circle class="hit" cx="770.1" cy="367.9" r="6" />
+<title>2026-09-30 · Liabilities:US:Chase:Slate · -2688.85 USD</title>
+<path class="hit-line tl0" d="M 769 344.3 L 737.3 343.2 M 769 344.3 L 800.6 344.8" />
 </g>
 <g>
-<title>2014-12-31 · Liabilities:US:Chase:Slate · -2891.85 USD</title>
-<circle class="hit" cx="832.7" cy="368.2" r="6" />
+<title>2026-12-31 · Liabilities:US:Chase:Slate · -2891.85 USD</title>
+<path class="hit-line tl0" d="M 832.3 345.2 L 800.6 344.8" />
 </g>
-<polyline class="line oa" points="143.8,359.5 206.4,362.9 269.1,362.7 331.7,359.6 394.3,354.7 456.9,354 519.6,356.1 582.2,354.6 644.8,359 707.4,359.1 770.1,357.8 832.7,348.4" />
+<polyline class="line oa" points="135.5,324.9 198.8,332.7 262.2,332.2 325.5,325.1 388.9,313.6 452.2,312 515.6,316.9 578.9,313.5 642.3,323.7 705.6,323.8 769,320.9 832.3,299" />
 <g>
-<title>2012-03-31 · other (3 accounts) · 1800.05 USD</title>
-<circle class="hit" cx="143.8" cy="359.5" r="6" />
+<title>2024-03-31 · other (3 accounts) · 1800.05 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 135.5 324.9 L 167.1 328.8" />
 </g>
 <g>
-<title>2012-06-30 · other (3 accounts) · -0.02 USD</title>
-<circle class="hit" cx="206.4" cy="362.9" r="6" />
+<title>2024-06-30 · other (3 accounts) · -0.02 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 198.8 332.7 L 167.1 328.8 M 198.8 332.7 L 230.5 332.4" />
 </g>
 <g>
-<title>2012-09-30 · other (3 accounts) · 102.35 USD</title>
-<circle class="hit" cx="269.1" cy="362.7" r="6" />
+<title>2024-09-30 · other (3 accounts) · 102.35 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 262.2 332.2 L 230.5 332.4 M 262.2 332.2 L 293.8 328.7" />
 </g>
 <g>
-<title>2012-12-31 · other (3 accounts) · 1744.94 USD</title>
-<circle class="hit" cx="331.7" cy="359.6" r="6" />
+<title>2024-12-31 · other (3 accounts) · 1744.94 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 325.5 325.1 L 293.8 328.7 M 325.5 325.1 L 357.2 319.3" />
 </g>
 <g>
-<title>2013-03-31 · other (3 accounts) · 4402.72 USD</title>
-<circle class="hit" cx="394.3" cy="354.7" r="6" />
+<title>2025-03-31 · other (3 accounts) · 4402.72 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 388.9 313.6 L 357.2 319.3 M 388.9 313.6 L 420.6 312.8" />
 </g>
 <g>
-<title>2013-06-30 · other (3 accounts) · 4765.97 USD</title>
-<circle class="hit" cx="456.9" cy="354" r="6" />
+<title>2025-06-30 · other (3 accounts) · 4765.97 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 452.2 312 L 420.6 312.8 M 452.2 312 L 483.9 314.5" />
 </g>
 <g>
-<title>2013-09-30 · other (3 accounts) · 3638.15 USD</title>
-<circle class="hit" cx="519.6" cy="356.1" r="6" />
+<title>2025-09-30 · other (3 accounts) · 3638.15 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 515.6 316.9 L 483.9 314.5 M 515.6 316.9 L 547.2 315.2" />
 </g>
 <g>
-<title>2013-12-31 · other (3 accounts) · 4423.38 USD</title>
-<circle class="hit" cx="582.2" cy="354.6" r="6" />
+<title>2025-12-31 · other (3 accounts) · 4423.38 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 578.9 313.5 L 547.2 315.2 M 578.9 313.5 L 610.6 318.6" />
 </g>
 <g>
-<title>2014-03-31 · other (3 accounts) · 2067.17 USD</title>
-<circle class="hit" cx="644.8" cy="359" r="6" />
+<title>2026-03-31 · other (3 accounts) · 2067.17 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 642.3 323.7 L 610.6 318.6 M 642.3 323.7 L 674 323.8" />
 </g>
 <g>
-<title>2014-06-30 · other (3 accounts) · 2035.46 USD</title>
-<circle class="hit" cx="707.4" cy="359.1" r="6" />
+<title>2026-06-30 · other (3 accounts) · 2035.46 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 705.6 323.8 L 674 323.8 M 705.6 323.8 L 737.3 322.4" />
 </g>
 <g>
-<title>2014-09-30 · other (3 accounts) · 2717.23 USD</title>
-<circle class="hit" cx="770.1" cy="357.8" r="6" />
+<title>2026-09-30 · other (3 accounts) · 2717.23 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 769 320.9 L 737.3 322.4 M 769 320.9 L 800.6 310" />
 </g>
 <g>
-<title>2014-12-31 · other (3 accounts) · 7762.62 USD</title>
-<circle class="hit" cx="832.7" cy="348.4" r="6" />
-</g>
-<polyline class="line total" points="143.8,334.5 206.4,317.2 269.1,301.6 331.7,293.6 394.3,269.2 456.9,251.3 519.6,234.2 582.2,222.7 644.8,205.5 707.4,189.1 770.1,167.7 832.7,163.4" />
-<g>
-<title>2012-03-31 · Total · 15282.93 USD</title>
-<circle class="hit" cx="143.8" cy="334.5" r="6" />
-</g>
-<g>
-<title>2012-06-30 · Total · 24576.35 USD</title>
-<circle class="hit" cx="206.4" cy="317.2" r="6" />
-</g>
-<g>
-<title>2012-09-30 · Total · 32966.67 USD</title>
-<circle class="hit" cx="269.1" cy="301.6" r="6" />
-</g>
-<g>
-<title>2012-12-31 · Total · 37296.09 USD</title>
-<circle class="hit" cx="331.7" cy="293.6" r="6" />
-</g>
-<g>
-<title>2013-03-31 · Total · 50434.92 USD</title>
-<circle class="hit" cx="394.3" cy="269.2" r="6" />
-</g>
-<g>
-<title>2013-06-30 · Total · 60066.19 USD</title>
-<circle class="hit" cx="456.9" cy="251.3" r="6" />
-</g>
-<g>
-<title>2013-09-30 · Total · 69277.81 USD</title>
-<circle class="hit" cx="519.6" cy="234.2" r="6" />
-</g>
-<g>
-<title>2013-12-31 · Total · 75481.19 USD</title>
-<circle class="hit" cx="582.2" cy="222.7" r="6" />
-</g>
-<g>
-<title>2014-03-31 · Total · 84715.18 USD</title>
-<circle class="hit" cx="644.8" cy="205.5" r="6" />
-</g>
-<g>
-<title>2014-06-30 · Total · 93537.43 USD</title>
-<circle class="hit" cx="707.4" cy="189.1" r="6" />
-</g>
-<g>
-<title>2014-09-30 · Total · 105095.89 USD</title>
-<circle class="hit" cx="770.1" cy="167.7" r="6" />
-</g>
-<g>
-<title>2014-12-31 · Total · 107412.99 USD</title>
-<circle class="hit" cx="832.7" cy="163.4" r="6" />
+<title>2026-12-31 · other (3 accounts) · 7762.62 USD
+Assets:US:ETrade:ITOT
+Assets:US:ETrade:Cash
+Assets:US:Vanguard:Cash</title>
+<path class="hit-line oa" d="M 832.3 299 L 800.6 310" />
 </g>
 </svg>

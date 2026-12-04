@@ -1,14 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="hledger-chart" width="880" height="362" viewBox="0 0 880 362" role="img" aria-label="Transactions in Assets and subaccounts (matching query):">
+<svg xmlns="http://www.w3.org/2000/svg" class="hledger-chart" width="880" height="394" viewBox="0 0 880 394" role="img" aria-label="Transactions in Assets and subaccounts (matching query):">
 <title>Transactions in Assets and subaccounts (matching query):</title>
 <style>.hledger-chart{max-width:100%;height:auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
 .hledger-chart .title{font-size:17px;font-weight:600}
 .hledger-chart .heading{font-size:15px;font-weight:600}
 .hledger-chart .value,.hledger-chart .tick{font-variant-numeric:tabular-nums}
+.hledger-chart .vlabel{font-size:12px}
 .hledger-chart .grid,.hledger-chart .axis{stroke-width:1}
 .hledger-chart .line{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .hledger-chart .mark{stroke-width:2.5}
 .hledger-chart .average{stroke-width:2;stroke-dasharray:5 4}
 .hledger-chart .hit,.hledger-chart .plot{fill:transparent}
+.hledger-chart .hit-line{fill:none;stroke:transparent;stroke-width:8;stroke-linecap:round}
 .hledger-chart .hatch{stroke-width:2.5}
 .hledger-chart .bg{fill:#fcfcfb}
 .hledger-chart .title{fill:#0b0b0b}
@@ -16,6 +18,7 @@
 .hledger-chart .label{fill:#52514e}
 .hledger-chart .value{fill:#52514e}
 .hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
 .hledger-chart .grid{stroke:#e1e0d9}
 .hledger-chart .axis{stroke:#c3c2b7}
 .hledger-chart .line.total{stroke:#0b0b0b}
@@ -31,6 +34,14 @@
 .hledger-chart .line.ta2{stroke:#7faee6}
 .hledger-chart .fill.ta3{fill:#b4d0f1}
 .hledger-chart .line.ta3{stroke:#b4d0f1}
+.hledger-chart .fill.ta4{fill:#2466b6}
+.hledger-chart .line.ta4{stroke:#2466b6}
+.hledger-chart .fill.ta5{fill:#5593de}
+.hledger-chart .line.ta5{stroke:#5593de}
+.hledger-chart .fill.ta6{fill:#174276}
+.hledger-chart .line.ta6{stroke:#174276}
+.hledger-chart .fill.ta7{fill:#d4e4f7}
+.hledger-chart .line.ta7{stroke:#d4e4f7}
 .hledger-chart .fill.tl0{fill:#eda100}
 .hledger-chart .line.tl0{stroke:#eda100}
 .hledger-chart .fill.tl1{fill:#a67100}
@@ -39,6 +50,14 @@
 .hledger-chart .line.tl2{stroke:#f4c766}
 .hledger-chart .fill.tl3{fill:#f9dea6}
 .hledger-chart .line.tl3{stroke:#f9dea6}
+.hledger-chart .fill.tl4{fill:#c98900}
+.hledger-chart .line.tl4{stroke:#c98900}
+.hledger-chart .fill.tl5{fill:#f1b433}
+.hledger-chart .line.tl5{stroke:#f1b433}
+.hledger-chart .fill.tl6{fill:#825900}
+.hledger-chart .line.tl6{stroke:#825900}
+.hledger-chart .fill.tl7{fill:#fbeccc}
+.hledger-chart .line.tl7{stroke:#fbeccc}
 .hledger-chart .fill.te0{fill:#4a3aa7}
 .hledger-chart .line.te0{stroke:#4a3aa7}
 .hledger-chart .fill.te1{fill:#342975}
@@ -47,6 +66,14 @@
 .hledger-chart .line.te2{stroke:#9289ca}
 .hledger-chart .fill.te3{fill:#c0bae0}
 .hledger-chart .line.te3{stroke:#c0bae0}
+.hledger-chart .fill.te4{fill:#3f318e}
+.hledger-chart .line.te4{stroke:#3f318e}
+.hledger-chart .fill.te5{fill:#6e61b9}
+.hledger-chart .line.te5{stroke:#6e61b9}
+.hledger-chart .fill.te6{fill:#29205c}
+.hledger-chart .line.te6{stroke:#29205c}
+.hledger-chart .fill.te7{fill:#dbd8ed}
+.hledger-chart .line.te7{stroke:#dbd8ed}
 .hledger-chart .fill.tr0{fill:#008300}
 .hledger-chart .line.tr0{stroke:#008300}
 .hledger-chart .fill.tr1{fill:#005c00}
@@ -55,6 +82,14 @@
 .hledger-chart .line.tr2{stroke:#66b566}
 .hledger-chart .fill.tr3{fill:#a6d4a6}
 .hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#006f00}
+.hledger-chart .line.tr4{stroke:#006f00}
+.hledger-chart .fill.tr5{fill:#339c33}
+.hledger-chart .line.tr5{stroke:#339c33}
+.hledger-chart .fill.tr6{fill:#004800}
+.hledger-chart .line.tr6{stroke:#004800}
+.hledger-chart .fill.tr7{fill:#cce6cc}
+.hledger-chart .line.tr7{stroke:#cce6cc}
 .hledger-chart .fill.tx0{fill:#e34948}
 .hledger-chart .line.tx0{stroke:#e34948}
 .hledger-chart .fill.tx1{fill:#9f3332}
@@ -63,6 +98,14 @@
 .hledger-chart .line.tx2{stroke:#ee9291}
 .hledger-chart .fill.tx3{fill:#f5bfbf}
 .hledger-chart .line.tx3{stroke:#f5bfbf}
+.hledger-chart .fill.tx4{fill:#c13e3d}
+.hledger-chart .line.tx4{stroke:#c13e3d}
+.hledger-chart .fill.tx5{fill:#e96d6d}
+.hledger-chart .line.tx5{stroke:#e96d6d}
+.hledger-chart .fill.tx6{fill:#7d2828}
+.hledger-chart .line.tx6{stroke:#7d2828}
+.hledger-chart .fill.tx7{fill:#f9dbda}
+.hledger-chart .line.tx7{stroke:#f9dbda}
 .hledger-chart .fill.s0{fill:#2a78d6}
 .hledger-chart .line.s0{stroke:#2a78d6}
 .hledger-chart .fill.s1{fill:#eb6834}
@@ -95,6 +138,8 @@
 .hledger-chart .line.lone{stroke:#1597b0}
 .hledger-chart .fill.neutral{fill:#52514e}
 .hledger-chart .line.neutral{stroke:#52514e}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e34948}
 @media (prefers-color-scheme:dark){
 .hledger-chart .bg{fill:#1a1a19}
 .hledger-chart .title{fill:#ffffff}
@@ -102,6 +147,7 @@
 .hledger-chart .label{fill:#c3c2b7}
 .hledger-chart .value{fill:#c3c2b7}
 .hledger-chart .tick{fill:#898781}
+.hledger-chart .note{fill:#898781}
 .hledger-chart .grid{stroke:#2c2c2a}
 .hledger-chart .axis{stroke:#383835}
 .hledger-chart .line.total{stroke:#ffffff}
@@ -117,6 +163,14 @@
 .hledger-chart .line.ta2{stroke:#285ea0}
 .hledger-chart .fill.ta3{fill:#bad5f6}
 .hledger-chart .line.ta3{stroke:#bad5f6}
+.hledger-chart .fill.ta4{fill:#619fea}
+.hledger-chart .line.ta4{stroke:#619fea}
+.hledger-chart .fill.ta5{fill:#3073c3}
+.hledger-chart .line.ta5{stroke:#3073c3}
+.hledger-chart .fill.ta6{fill:#d7e7fa}
+.hledger-chart .line.ta6{stroke:#d7e7fa}
+.hledger-chart .fill.ta7{fill:#1f4a7e}
+.hledger-chart .line.ta7{stroke:#1f4a7e}
 .hledger-chart .fill.tl0{fill:#c98500}
 .hledger-chart .line.tl0{stroke:#c98500}
 .hledger-chart .fill.tl1{fill:#dfb666}
@@ -125,6 +179,14 @@
 .hledger-chart .line.tl2{stroke:#8d5d00}
 .hledger-chart .fill.tl3{fill:#ecd4a6}
 .hledger-chart .line.tl3{stroke:#ecd4a6}
+.hledger-chart .fill.tl4{fill:#d49d33}
+.hledger-chart .line.tl4{stroke:#d49d33}
+.hledger-chart .fill.tl5{fill:#ab7100}
+.hledger-chart .line.tl5{stroke:#ab7100}
+.hledger-chart .fill.tl6{fill:#f4e7cc}
+.hledger-chart .line.tl6{stroke:#f4e7cc}
+.hledger-chart .fill.tl7{fill:#6f4900}
+.hledger-chart .line.tl7{stroke:#6f4900}
 .hledger-chart .fill.te0{fill:#9085e9}
 .hledger-chart .line.te0{stroke:#9085e9}
 .hledger-chart .fill.te1{fill:#bcb6f2}
@@ -133,6 +195,14 @@
 .hledger-chart .line.te2{stroke:#655da3}
 .hledger-chart .fill.te3{fill:#d8d4f7}
 .hledger-chart .line.te3{stroke:#d8d4f7}
+.hledger-chart .fill.te4{fill:#a69ded}
+.hledger-chart .line.te4{stroke:#a69ded}
+.hledger-chart .fill.te5{fill:#7a71c6}
+.hledger-chart .line.te5{stroke:#7a71c6}
+.hledger-chart .fill.te6{fill:#e9e7fb}
+.hledger-chart .line.te6{stroke:#e9e7fb}
+.hledger-chart .fill.te7{fill:#4f4980}
+.hledger-chart .line.te7{stroke:#4f4980}
 .hledger-chart .fill.tr0{fill:#008300}
 .hledger-chart .line.tr0{stroke:#008300}
 .hledger-chart .fill.tr1{fill:#66b566}
@@ -141,6 +211,14 @@
 .hledger-chart .line.tr2{stroke:#005c00}
 .hledger-chart .fill.tr3{fill:#a6d4a6}
 .hledger-chart .line.tr3{stroke:#a6d4a6}
+.hledger-chart .fill.tr4{fill:#339c33}
+.hledger-chart .line.tr4{stroke:#339c33}
+.hledger-chart .fill.tr5{fill:#006f00}
+.hledger-chart .line.tr5{stroke:#006f00}
+.hledger-chart .fill.tr6{fill:#cce6cc}
+.hledger-chart .line.tr6{stroke:#cce6cc}
+.hledger-chart .fill.tr7{fill:#004800}
+.hledger-chart .line.tr7{stroke:#004800}
 .hledger-chart .fill.tx0{fill:#e66767}
 .hledger-chart .line.tx0{stroke:#e66767}
 .hledger-chart .fill.tx1{fill:#f0a4a4}
@@ -149,6 +227,14 @@
 .hledger-chart .line.tx2{stroke:#a14848}
 .hledger-chart .fill.tx3{fill:#f6caca}
 .hledger-chart .line.tx3{stroke:#f6caca}
+.hledger-chart .fill.tx4{fill:#eb8585}
+.hledger-chart .line.tx4{stroke:#eb8585}
+.hledger-chart .fill.tx5{fill:#c45858}
+.hledger-chart .line.tx5{stroke:#c45858}
+.hledger-chart .fill.tx6{fill:#fae1e1}
+.hledger-chart .line.tx6{stroke:#fae1e1}
+.hledger-chart .fill.tx7{fill:#7e3939}
+.hledger-chart .line.tx7{stroke:#7e3939}
 .hledger-chart .fill.s0{fill:#3987e5}
 .hledger-chart .line.s0{stroke:#3987e5}
 .hledger-chart .fill.s1{fill:#d95926}
@@ -181,113 +267,117 @@
 .hledger-chart .line.lone{stroke:#22a6be}
 .hledger-chart .fill.neutral{fill:#c3c2b7}
 .hledger-chart .line.neutral{stroke:#c3c2b7}
+.hledger-chart .vlabel.gain{fill:#008300}
+.hledger-chart .vlabel.loss{fill:#e66767}
 }
 </style>
 <rect class="bg" width="100%" height="100%" />
 <text class="title" x="16" y="33">Transactions in Assets and subaccounts (matching query):</text>
-<line class="axis" x1="105.4" x2="864" y1="320" y2="320" />
-<text class="tick" x="97.4" y="325" text-anchor="end">0</text>
-<line class="grid" x1="105.4" x2="864" y1="282.9" y2="282.9" />
-<text class="tick" x="97.4" y="287.9" text-anchor="end">50</text>
-<line class="grid" x1="105.4" x2="864" y1="245.7" y2="245.7" />
-<text class="tick" x="97.4" y="250.7" text-anchor="end">100</text>
-<line class="grid" x1="105.4" x2="864" y1="208.6" y2="208.6" />
-<text class="tick" x="97.4" y="213.6" text-anchor="end">150</text>
-<line class="grid" x1="105.4" x2="864" y1="171.4" y2="171.4" />
-<text class="tick" x="97.4" y="176.4" text-anchor="end">200</text>
-<line class="grid" x1="105.4" x2="864" y1="134.3" y2="134.3" />
-<text class="tick" x="97.4" y="139.3" text-anchor="end">250</text>
-<line class="grid" x1="105.4" x2="864" y1="97.1" y2="97.1" />
-<text class="tick" x="97.4" y="102.1" text-anchor="end">300</text>
-<line class="grid" x1="105.4" x2="864" y1="60" y2="60" />
-<text class="tick" x="97.4" y="65" text-anchor="end">350 VACHR</text>
-<text class="tick" x="267.2" y="341" text-anchor="middle">2014-03</text>
-<text class="tick" x="429" y="341" text-anchor="middle">2014-05</text>
-<text class="tick" x="590.8" y="341" text-anchor="middle">2014-07</text>
-<text class="tick" x="755.2" y="341" text-anchor="middle">2014-09</text>
-<polyline class="line ta0" points="113.4,138.1 150.5,138.1 150.5,134.7 187.7,134.7 187.7,131.2 224.8,131.2 224.8,127.8 261.9,127.8 261.9,124.4 299,124.4 299,120.9 336.2,120.9 336.2,117.5 373.3,117.5 373.3,114.1 410.4,114.1 410.4,110.6 447.6,110.6 447.6,107.2 484.7,107.2 484.7,103.8 521.8,103.8 521.8,100.4 559,100.4 559,96.9 596.1,96.9 596.1,93.5 633.2,93.5 633.2,90.1 670.4,90.1 670.4,86.6 707.5,86.6 707.5,83.2 744.6,83.2 744.6,79.8 781.7,79.8 781.7,76.3 818.9,76.3 818.9,72.9 856,72.9 856,69.5" />
+<line class="line ta0" x1="16" x2="28" y1="64" y2="64" />
+<text class="label" x="36" y="69">Assets</text>
+<line class="axis" x1="105.4" x2="864" y1="352" y2="352" />
+<text class="tick" x="97.4" y="357" text-anchor="end">0</text>
+<line class="grid" x1="105.4" x2="864" y1="314.9" y2="314.9" />
+<text class="tick" x="97.4" y="319.9" text-anchor="end">50</text>
+<line class="grid" x1="105.4" x2="864" y1="277.7" y2="277.7" />
+<text class="tick" x="97.4" y="282.7" text-anchor="end">100</text>
+<line class="grid" x1="105.4" x2="864" y1="240.6" y2="240.6" />
+<text class="tick" x="97.4" y="245.6" text-anchor="end">150</text>
+<line class="grid" x1="105.4" x2="864" y1="203.4" y2="203.4" />
+<text class="tick" x="97.4" y="208.4" text-anchor="end">200</text>
+<line class="grid" x1="105.4" x2="864" y1="166.3" y2="166.3" />
+<text class="tick" x="97.4" y="171.3" text-anchor="end">250</text>
+<line class="grid" x1="105.4" x2="864" y1="129.1" y2="129.1" />
+<text class="tick" x="97.4" y="134.1" text-anchor="end">300</text>
+<line class="grid" x1="105.4" x2="864" y1="92" y2="92" />
+<text class="tick" x="97.4" y="97" text-anchor="end">350 VACHR</text>
+<text class="tick" x="267.2" y="373" text-anchor="middle">2026-03</text>
+<text class="tick" x="429" y="373" text-anchor="middle">2026-05</text>
+<text class="tick" x="590.8" y="373" text-anchor="middle">2026-07</text>
+<text class="tick" x="755.2" y="373" text-anchor="middle">2026-09</text>
+<polyline class="line ta0" points="113.4,170.1 150.5,170.1 150.5,166.7 187.7,166.7 187.7,163.2 224.8,163.2 224.8,159.8 261.9,159.8 261.9,156.4 299,156.4 299,152.9 336.2,152.9 336.2,149.5 373.3,149.5 373.3,146.1 410.4,146.1 410.4,142.6 447.6,142.6 447.6,139.2 484.7,139.2 484.7,135.8 521.8,135.8 521.8,132.4 559,132.4 559,128.9 596.1,128.9 596.1,125.5 633.2,125.5 633.2,122.1 670.4,122.1 670.4,118.6 707.5,118.6 707.5,115.2 744.6,115.2 744.6,111.8 781.7,111.8 781.7,108.3 818.9,108.3 818.9,104.9 856,104.9 856,101.5" />
 <g>
-<title>2014-01-02 · Assets · 244.86 VACHR</title>
-<circle class="hit" cx="113.4" cy="138.1" r="6" />
+<title>2026-01-02 · Assets · 244.86 VACHR</title>
+<circle class="hit ta0" cx="113.4" cy="170.1" r="6" />
 </g>
 <g>
-<title>2014-01-16 · Assets · 249.48 VACHR</title>
-<circle class="hit" cx="150.5" cy="134.7" r="6" />
+<title>2026-01-16 · Assets · 249.48 VACHR</title>
+<circle class="hit ta0" cx="150.5" cy="166.7" r="6" />
 </g>
 <g>
-<title>2014-01-30 · Assets · 254.10 VACHR</title>
-<circle class="hit" cx="187.7" cy="131.2" r="6" />
+<title>2026-01-30 · Assets · 254.10 VACHR</title>
+<circle class="hit ta0" cx="187.7" cy="163.2" r="6" />
 </g>
 <g>
-<title>2014-02-13 · Assets · 258.72 VACHR</title>
-<circle class="hit" cx="224.8" cy="127.8" r="6" />
+<title>2026-02-13 · Assets · 258.72 VACHR</title>
+<circle class="hit ta0" cx="224.8" cy="159.8" r="6" />
 </g>
 <g>
-<title>2014-02-27 · Assets · 263.34 VACHR</title>
-<circle class="hit" cx="261.9" cy="124.4" r="6" />
+<title>2026-02-27 · Assets · 263.34 VACHR</title>
+<circle class="hit ta0" cx="261.9" cy="156.4" r="6" />
 </g>
 <g>
-<title>2014-03-13 · Assets · 267.96 VACHR</title>
-<circle class="hit" cx="299" cy="120.9" r="6" />
+<title>2026-03-13 · Assets · 267.96 VACHR</title>
+<circle class="hit ta0" cx="299" cy="152.9" r="6" />
 </g>
 <g>
-<title>2014-03-27 · Assets · 272.58 VACHR</title>
-<circle class="hit" cx="336.2" cy="117.5" r="6" />
+<title>2026-03-27 · Assets · 272.58 VACHR</title>
+<circle class="hit ta0" cx="336.2" cy="149.5" r="6" />
 </g>
 <g>
-<title>2014-04-10 · Assets · 277.20 VACHR</title>
-<circle class="hit" cx="373.3" cy="114.1" r="6" />
+<title>2026-04-10 · Assets · 277.20 VACHR</title>
+<circle class="hit ta0" cx="373.3" cy="146.1" r="6" />
 </g>
 <g>
-<title>2014-04-24 · Assets · 281.82 VACHR</title>
-<circle class="hit" cx="410.4" cy="110.6" r="6" />
+<title>2026-04-24 · Assets · 281.82 VACHR</title>
+<circle class="hit ta0" cx="410.4" cy="142.6" r="6" />
 </g>
 <g>
-<title>2014-05-08 · Assets · 286.44 VACHR</title>
-<circle class="hit" cx="447.6" cy="107.2" r="6" />
+<title>2026-05-08 · Assets · 286.44 VACHR</title>
+<circle class="hit ta0" cx="447.6" cy="139.2" r="6" />
 </g>
 <g>
-<title>2014-05-22 · Assets · 291.06 VACHR</title>
-<circle class="hit" cx="484.7" cy="103.8" r="6" />
+<title>2026-05-22 · Assets · 291.06 VACHR</title>
+<circle class="hit ta0" cx="484.7" cy="135.8" r="6" />
 </g>
 <g>
-<title>2014-06-05 · Assets · 295.68 VACHR</title>
-<circle class="hit" cx="521.8" cy="100.4" r="6" />
+<title>2026-06-05 · Assets · 295.68 VACHR</title>
+<circle class="hit ta0" cx="521.8" cy="132.4" r="6" />
 </g>
 <g>
-<title>2014-06-19 · Assets · 300.30 VACHR</title>
-<circle class="hit" cx="559" cy="96.9" r="6" />
+<title>2026-06-19 · Assets · 300.30 VACHR</title>
+<circle class="hit ta0" cx="559" cy="128.9" r="6" />
 </g>
 <g>
-<title>2014-07-03 · Assets · 304.92 VACHR</title>
-<circle class="hit" cx="596.1" cy="93.5" r="6" />
+<title>2026-07-03 · Assets · 304.92 VACHR</title>
+<circle class="hit ta0" cx="596.1" cy="125.5" r="6" />
 </g>
 <g>
-<title>2014-07-17 · Assets · 309.54 VACHR</title>
-<circle class="hit" cx="633.2" cy="90.1" r="6" />
+<title>2026-07-17 · Assets · 309.54 VACHR</title>
+<circle class="hit ta0" cx="633.2" cy="122.1" r="6" />
 </g>
 <g>
-<title>2014-07-31 · Assets · 314.16 VACHR</title>
-<circle class="hit" cx="670.4" cy="86.6" r="6" />
+<title>2026-07-31 · Assets · 314.16 VACHR</title>
+<circle class="hit ta0" cx="670.4" cy="118.6" r="6" />
 </g>
 <g>
-<title>2014-08-14 · Assets · 318.78 VACHR</title>
-<circle class="hit" cx="707.5" cy="83.2" r="6" />
+<title>2026-08-14 · Assets · 318.78 VACHR</title>
+<circle class="hit ta0" cx="707.5" cy="115.2" r="6" />
 </g>
 <g>
-<title>2014-08-28 · Assets · 323.40 VACHR</title>
-<circle class="hit" cx="744.6" cy="79.8" r="6" />
+<title>2026-08-28 · Assets · 323.40 VACHR</title>
+<circle class="hit ta0" cx="744.6" cy="111.8" r="6" />
 </g>
 <g>
-<title>2014-09-11 · Assets · 328.02 VACHR</title>
-<circle class="hit" cx="781.7" cy="76.3" r="6" />
+<title>2026-09-11 · Assets · 328.02 VACHR</title>
+<circle class="hit ta0" cx="781.7" cy="108.3" r="6" />
 </g>
 <g>
-<title>2014-09-25 · Assets · 332.64 VACHR</title>
-<circle class="hit" cx="818.9" cy="72.9" r="6" />
+<title>2026-09-25 · Assets · 332.64 VACHR</title>
+<circle class="hit ta0" cx="818.9" cy="104.9" r="6" />
 </g>
 <g>
-<title>2014-10-09 · Assets · 337.26 VACHR</title>
-<circle class="hit" cx="856" cy="69.5" r="6" />
+<title>2026-10-09 · Assets · 337.26 VACHR</title>
+<circle class="hit ta0" cx="856" cy="101.5" r="6" />
 </g>
 </svg>

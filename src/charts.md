@@ -4,7 +4,7 @@ Tips and techniques for producing charts from hledger data.
 
 ## Built-in charts
 
-New in hledger 1.99.6 (2.0 preview 6): hledger can show many reports as a chart.
+New in hledger 2: hledger can show many reports as a chart.
 Add `--chart` to a `balance`, `balancesheet`, `balancesheetequity`, `cashflow`, `incomestatement`, `register`, `aregister` or `holdings` report;
 the `activity` command always shows one.
 A suitable kind of chart is chosen for the report: eg stacked bars per period for balance changes,
@@ -52,7 +52,7 @@ $ hledger-web -f examples/bcexample.journal
 
 ![hledger-web's monthly income statement page, with its chart](images/charts-hledger-web.png)
 
-For more, see [Charts](https://hledger.org/dev/hledger.html#charts) in the (dev) manual.
+For more, see [Charts](https://hledger.org/hledger.html#charts) in the manual.
 
 ## Charting tools built for hledger
 
@@ -62,7 +62,7 @@ Simplest first:
 
 [hledger-bar](scripts.md#hledger-bar) (2023)
 is a bash script for making quick bar charts in the terminal.
-It's useful with hledger 1.x, or hledger 2.x previews up to 1.99.5.
+It's useful with hledger 1.
 
 ```
 $ hledger bar -v 1 -f $TIMELOG biz
@@ -146,7 +146,7 @@ can visualise large quantities of metadata using [ROOT](https://root.cern).
 
 You can export to Beancount format and then use [Fava](https://fava.pythonanywhere.com), a web UI with many charts.
 See [Beancount output](https://hledger.org/hledger.html#beancount-output)
-or (improved) [Beancount output in 2.x](https://hledger.org/dev/hledger.html#beancount-output).
+or (improved) [Beancount output in hledger 2](https://hledger.org/hledger.html#beancount-output).
 
 ### Ledger chart tools
 

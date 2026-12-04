@@ -27,8 +27,8 @@ or\
 
 ## DESCRIPTION
 
-This manual is for hledger\'s terminal interface, version 1.99.6. See
-also the hledger manual for common concepts and file formats.
+This manual is for hledger\'s terminal interface, version 2.0. See also
+the hledger manual for common concepts and file formats.
 
 hledger is a robust, user-friendly, cross-platform set of programs for
 tracking money, time, or any other commodity, using double-entry
@@ -175,6 +175,8 @@ options](hledger.md#options):
                                 (same as -B)
                                 'transacted': transacted cost/sale amount (@/@@)
                                 only
+                                COMM may be written in double quotes; '""' or an
+                                empty COMM means the no-symbol commodity.
          --lots                 show lot subaccounts and other lot details
       -c --commodity-style=S    Override a commodity's display style.
                                 Eg: -c '.' or -c '1.000,00 EUR'
@@ -219,6 +221,11 @@ mouse or touchpad:
 - Use mouse wheel or trackpad to scroll up and down
 - Click on list items to go deeper
 - Click on the left margin (column 0) to go back.
+
+Clicking a background hledger-ui window just brings it forward, without
+also clicking what\'s under the pointer. This needs a terminal that
+reports focus changes, as most xterm-like terminals do (but not,
+currently, inside tmux or screen).
 
 ## KEYS
 
@@ -293,10 +300,11 @@ configured to send `\033[1;2C` and `\033[1;2D`.)
 previous screens. (With large files, this could cause a noticeable
 pause.)
 
-`I` toggles balance assertion checking. Disabling balance assertions
-temporarily can be useful for troubleshooting. (If hledger-ui was
-started with a `--pivot` option, re-enabling balance assertions with the
-`I` key also reloads the journal, like `g`.)
+`I` toggles checking of balance assertions and [assert
+rules](hledger.md#assert-directive). Disabling these checks temporarily
+can be useful for troubleshooting. (If hledger-ui was started with a
+`--pivot` or `--obfuscate` option, re-enabling them with the `I` key
+also reloads the journal, like `g`.)
 
 `a` runs command-line hledger\'s add command, and reloads the updated
 file. This allows some basic data entry.
@@ -338,7 +346,7 @@ amount values.
 subaccounts (such as `assets:broker:{2026-01-15, $50}`) and other
 per-lot detail.
 
-`q` quits the application.
+`q` quits the application. `CTRL-c` also quits.
 
 `CTRL-z` suspends it, returning to the shell; resume it with `fg` as
 usual.

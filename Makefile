@@ -1,4 +1,4 @@
-CURRENT_RELEASE=1.52
+CURRENT_RELEASE=2.0
 
 default: build
 
@@ -23,7 +23,7 @@ tools:
 build:
 	@echo "building site with the current and dev manuals"
 	@make -s build3-dev
-	@make -s build3-1.52
+	@make -s build3-2.0
 	@make -s sitemap
 	@make -s restore-assets
 
@@ -75,9 +75,9 @@ all: \
 	build3-1.43 \
 	build3-1.50 \
 	build3-1.51 \
-	build3-1.99.6 \
+	build3-1.52 \
 	build3-dev \
-	build3-1.52
+	build3-2.0
 	@make -s sitemap
 	@make -s restore-assets
 

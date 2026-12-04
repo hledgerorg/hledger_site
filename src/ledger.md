@@ -81,7 +81,7 @@ at 100k its balance report takes 15s against hledger 1.99.5's 1.4s,
 its print and register reports need over 10 GB of memory, and at 1M it did not finish.
 
 hledger's own speed has varied between releases.
-The latest 2.x preview is the fastest hledger yet:
+hledger 2 is the fastest hledger yet:
 on a 100,000-transaction journal, about 3x faster than hledger 1.52.
 For measurements across releases, how to benchmark hledger yourself, and measurements of
 Ledger, Beancount, rustledger and Tackler on the same journals, see [PERFORMANCE](PERFORMANCE.md)
@@ -155,7 +155,7 @@ You'll find lots of tips for how to handle these and other differences, below.
 
 But first, an overview of Ledger's (extensive) journal format.
 Here are its features, from the [Ledger manual](https://www.ledger-cli.org/3.0/doc/ledger3.html) (2022-12),
-and their supportedness in hledger 1 (1.52) and hledger 2 (1.99.6), as of 2026:
+and their supportedness in hledger 1 and hledger 2, as of 2026:
 Y (supported), Partial (partly supported), Ignored (accepted but ignored), or N (not accepted).
 
 | Supported&nbsp;in&nbsp;hledger&nbsp;?                                                                                                                 | 1.52    | 2.x     | hledger name, notes <!-- goal ? -->
@@ -173,7 +173,7 @@ Y (supported), Partial (partly supported), Ignored (accepted but ignored), or N 
 | [5.7.2 Metadata values](https://www.ledger-cli.org/3.0/doc/ledger3.html#Metadata-values)                                                              | Y       | Y       | "Tag values". They are terminated by a comma or newline.
 | [5.7.3 Typed metadata](https://www.ledger-cli.org/3.0/doc/ledger3.html#Typed-metadata)                                                                | N       | N       | All tag values are strings, except `date:`/`date2:` in posting comments, which set posting dates (see [Other differences](#other-differences)).
 | [5.8 Virtual postings](https://www.ledger-cli.org/3.0/doc/ledger3.html#Virtual-postings)                                                              | Y       | Y       | "Virtual postings" AKA "unbalanced postings", and "balanced virtual postings"
-| [5.9 Expression amounts](https://www.ledger-cli.org/3.0/doc/ledger3.html#Expression-amounts)                                                          | N       | Partial | Simple arithmetic only, since 1.99.6, see [Amount expressions](#amount-expressions) below.
+| [5.9 Expression amounts](https://www.ledger-cli.org/3.0/doc/ledger3.html#Expression-amounts)                                                          | N       | Partial | Simple arithmetic only, since 2.0, see [Amount expressions](#amount-expressions) below.
 | [4.5.4 Value expressions](https://www.ledger-cli.org/3.0/doc/ledger3.html#Complete-control-over-commodity-pricing)                                    | N       | N       | 
 | [5.10 Balance verification](https://www.ledger-cli.org/3.0/doc/ledger3.html#Balance-verification)                                                     | Y       | Y       |
 | [5.10.1 Balance assertions](https://www.ledger-cli.org/3.0/doc/ledger3.html#Balance-assertions)                                                       | Y       | Y       |
@@ -187,12 +187,12 @@ Y (supported), Partial (partly supported), Ignored (accepted but ignored), or N 
 | [5.13 Posting cost expressions](https://www.ledger-cli.org/3.0/doc/ledger3.html#Posting-cost-expressions)                                             | N       | N       |
 | [5.14 Total posting costs](https://www.ledger-cli.org/3.0/doc/ledger3.html#Total-posting-costs)                                                       | Y       | Y       | "(Explicit) total cost"
 | [5.15 Virtual posting costs](https://www.ledger-cli.org/3.0/doc/ledger3.html#Virtual-posting-costs)                                                   | Ignored | Ignored | The parentheses are ignored (it's treated like a regular cost).
-| [5.16 Commodity prices](https://www.ledger-cli.org/3.0/doc/ledger3.html#Commodity-prices)                                                             | Ignored | Y       | hledger 1 preserves lot cost basis annotations, so Ledger entries with these probably won't balance. hledger 2 uses them for lot tracking, since 1.99.1. In hledger 2, plain `@` costs create lots only for commodities declared with a `lots:` tag; see [Lots from `@` costs](#lots-from--costs).
-| [5.16.1 Total commodity prices](https://www.ledger-cli.org/3.0/doc/ledger3.html#Total-commodity-prices)                                               | Ignored | Y       | Since 1.99.1.
+| [5.16 Commodity prices](https://www.ledger-cli.org/3.0/doc/ledger3.html#Commodity-prices)                                                             | Ignored | Y       | hledger 1 preserves lot cost basis annotations, so Ledger entries with these probably won't balance. hledger 2 uses them for lot tracking. In hledger 2, plain `@` costs create lots only for commodities declared with a `lots:` tag; see [Lots from `@` costs](#lots-from--costs).
+| [5.16.1 Total commodity prices](https://www.ledger-cli.org/3.0/doc/ledger3.html#Total-commodity-prices)                                               | Ignored | Y       | Since 2.0.
 | [5.17 Prices versus costs](https://www.ledger-cli.org/3.0/doc/ledger3.html#Prices-versus-costs)                                                       | N       | N       | If attached to a posting amount we call it "transacted cost", if declared ambiently with a P directive we call it "price" or "market price". `{AMT}` is a cost basis annotation (ignored by hledger 1, used by hledger 2).
 | [5.18 Fixated prices and costs](https://www.ledger-cli.org/3.0/doc/ledger3.html#Fixated-prices-and-costs)                                             | Partial | Partial | The `{=AMT}` lot annotation is accepted but ignored by hledger 1; hledger 2 reads it as `{AMT}`, without enforcing the fixation. The cost forms `@ =AMT` and `@@ =AMT` (which in Ledger also create a fixated lot) are not accepted ([#2854](https://github.com/hledgerorg/hledger/issues/2854)). For a fixed value, use a separate commodity with a single P price.
-| [5.19 Lot dates](https://www.ledger-cli.org/3.0/doc/ledger3.html#Lot-dates)                                                                           | Ignored | Y       | Since 1.99.1.
-| [5.20 Lot notes](https://www.ledger-cli.org/3.0/doc/ledger3.html#Lot-notes)                                                                           | Ignored | Y       | Since 1.99.1.
+| [5.19 Lot dates](https://www.ledger-cli.org/3.0/doc/ledger3.html#Lot-dates)                                                                           | Ignored | Y       | Since 2.0.
+| [5.20 Lot notes](https://www.ledger-cli.org/3.0/doc/ledger3.html#Lot-notes)                                                                           | Ignored | Y       | Since 2.0.
 | [5.21 Lot value expressions](https://www.ledger-cli.org/3.0/doc/ledger3.html#Lot-value-expressions)                                                   | N       | N       |
 | [5.22 Automated Transactions](https://www.ledger-cli.org/3.0/doc/ledger3.html#Automated-Transactions)                                                 | Y       | Y       | "Auto postings"
 | [5.22.1 Amount multipliers](https://www.ledger-cli.org/3.0/doc/ledger3.html#Amount-multipliers)                                                       | Y       | Y       | We use a different syntax (`*NUM` or `*AMT`).
@@ -336,7 +336,7 @@ commodity 1.00 JPY
 ```
 
 hledger's commodity directive currently ignores other subdirectives (eg `alias`).
-hledger 2 (1.99.5+) declares commodity aliases with an `alias:` tag instead,
+hledger 2 declares commodity aliases with an `alias:` tag instead,
 eg `commodity USD 1.00  ; alias: $`
 (see [Commodity aliases](../dev/hledger.md#commodity-aliases)).
 
@@ -371,7 +371,7 @@ hledger does not support value expressions, Ledger's embedded programming langua
 
 hledger 1 does not support Ledger's parenthesised [expression amounts](https://www.ledger-cli.org/3.0/doc/ledger3.html#Expression-amounts), like `($10 / 3)`, either.
 
-hledger 2 (1.99.6+) supports simple [amount expressions](/dev/hledger.md#amount-expressions):
+hledger 2 supports simple [amount expressions](https://hledger.org/hledger.html#amount-expressions):
 `+`, `-`, `*`, `/` and parentheses, with or without Ledger's outer parentheses.
 Two differences from Ledger:
 
@@ -413,7 +413,7 @@ but otherwise ignores them. So Ledger entries using cost basis annotations might
 (If you need to calculate capital gains in hledger 1, record the cost basis with `@` in both acquires and disposals, and track lots manually with subaccounts.
 See eg [Tracking lots with hledger 1](investments.md).)
 
-hledger 2 (the 1.99.x previews and later) uses cost basis annotations to track lots and calculate capital gains automatically.
+hledger 2 uses cost basis annotations to track lots and calculate capital gains automatically.
 It normally uses a syntax similar to Beancount's, but it also reads all of Ledger's cost basis annotations:
 `{LOTUNITCOST}`, `{{LOTTOTALCOST}}`, `[LOTDATE]`, `(LOTNOTE)`, and the fixated forms `{=LOTUNITCOST}` and `{{=LOTTOTALCOST}}`
 (which are treated like the non-fixated forms).
@@ -525,7 +525,7 @@ See [hledger manual: Cost basis](../dev/hledger.md#cost-basis),
   whereas for Ledger these are ordinary metadata.
   So a Ledger journal using these tags as metadata may see postings re-dated by hledger,
   or (if the value doesn't begin with a valid date) an error.
-  An empty value is allowed by hledger 1.99.6+, and sets no date.
+  An empty value is allowed by hledger 2, and sets no date.
   (In transaction comments, these tags are ordinary tags in both tools.)
 
 ## Interoperating tips
@@ -598,7 +598,7 @@ $ hledger print | ledger --permissive -f - CMD
 Ledger requires a space between `-f` and `-`.
 `--permissive` disables checking of balance assertions (if needed).
 
-Since hledger 1.99.1 (2.0 preview 1) there is also a `ledger` output format
+Since hledger 2 there is also a `ledger` output format
 (see [print > print output format](hledger.md#print-output-format)),
 which is the same as `txt` except that amounts' cost basis annotations
 are rendered with Ledger's lot syntax (`[DATE] (LABEL) {COST}`)
