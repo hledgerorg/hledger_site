@@ -78,33 +78,33 @@ Help welcome, share updates in the chat room.
 
 <!-- type, robustness -->
 
-|                     | language | install | otherfiles | otheryears | sample | accounttypes | bcexample | synthetic | misc issues                            |
-|---------------------|----------|---------|------------|------------|--------|--------------|-----------|-----------|----------------------------------------|
-| **Terminal**        |          |         |            |            |        |              |           |           |                                        |
-| **[hledger]**       | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         |                                        |
-| **[hledger-ui]**    | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         |                                        |
-| [hledger-iadd]      | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         |                                        |
-| [puffin]            | go       | Y       | N          | N          | Y      | Y            | Y         | Y         |                                        |
-| [ldash]             | rust     | Y       | N          | Y          | Y      | Y            | Y         | Y         | won't detect my accounts; requires assets:crypto |
-| [hledger-textual]   | python   | Y       | Y          | N          | Y      | Y            | Y         | Y         | writes directives to journal           |
-| [dravik]            | python   | N       |            |            |        |              |           |           | failed to build pydantic-core==2.33.2  |
-| [hledger-cal]       | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         |                                        |
-| **Graphical**       |          |         |            |            |        |              |           |           |                                        |
-| [Surebeans]         | C#       | Y       | Y          | Y          | Y      | N            | Y         | Y         | adds directives to files opened        |
-| [hledger-macos]     | swift    | Y       | N          | N          | Y      | Y            | Y         | Y         | (mac only)                             |
-| [fruit-credits]     | vala     | N/A     |            |            |        |              |           |           | (linux+gnome only)                     |
-| **Web**             |          |         |            |            |        |              |           |           |                                        |
-| **[hledger-web]**   | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         |                                        |
-| [hledger-webuix]    |          |         |            |            |        |              |           |           |                                        |
-| [muhasib-e-hledger] |          |         |            |            |        |              |           |           |                                        |
-| [ledgeraccounting]  |          |         |            |            |        |              |           |           |                                        |
-| [nextcloud-hledger] |          |         |            |            |        |              |           |           |                                        |
-| [Paisa]             |          |         |            |            |        |              |           |           |                                        |
-| **Android**         |          |         |            |            |        |              |           |           |                                        |
-| [NanoLedger]        |          |         |            |            |        |              |           |           |                                        |
-| [cashier]           |          |         |            |            |        |              |           |           |                                        |
-| [MoLe]              |          |         |            |            |        |              |           |           |                                        |
-| [Ledgeline]         | rust     |         |            | Y          | Y      | Y            | Y         | Y         |                                        |
+|                     | language | install | otherfiles | otheryears | sample | accounttypes | bcexample | synthetic | hledger2  | misc issues                            |
+|---------------------|----------|---------|------------|------------|--------|--------------|-----------|-----------|-----------|----------------------------------------|
+| **Terminal**        |          |         |            |            |        |              |           |           |           |                                        |
+| **[hledger]**       | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         | Y         |                                        |
+| **[hledger-ui]**    | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         | Y         |                                        |
+| [hledger-iadd]      | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         |           |                                        |
+| [puffin]            | go       | Y       | N          | N          | Y      | Y            | Y         | Y         |           |                                        |
+| [ldash]             | rust     | Y       | N          | Y          | Y      | Y            | Y         | Y         |           | won't detect my accounts; requires assets:crypto |
+| [hledger-textual]   | python   | Y       | Y          | N          | Y      | Y            | Y         | Y         |           | writes directives to journal           |
+| [dravik]            | python   | N       |            |            |        |              |           |           |           | failed to build pydantic-core==2.33.2  |
+| [hledger-cal]       | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         |           |                                        |
+| **Graphical**       |          |         |            |            |        |              |           |           |           |                                        |
+| [Ledgeline]         | rust     | Y       |            | Y          | Y      | Y            | Y         | Y         | N         |                                        |
+| [Surebeans]         | C#       | Y       | Y          | Y          | Y      | N            | Y         | Y         |           | adds directives to files opened        |
+| [hledger-macos]     | swift    | Y       | N          | N          | Y      | Y            | Y         | Y         |           | (mac only)                             |
+| [fruit-credits]     | vala     | N/A     |            |            |        |              |           |           |           | (linux+gnome only)                     |
+| **Web**             |          |         |            |            |        |              |           |           |           |                                        |
+| **[hledger-web]**   | haskell  | Y       | Y          | Y          | Y      | Y            | Y         | Y         |           |                                        |
+| [hledger-webuix]    |          |         |            |            |        |              |           |           |           |                                        |
+| [muhasib-e-hledger] |          |         |            |            |        |              |           |           |           |                                        |
+| [ledgeraccounting]  |          |         |            |            |        |              |           |           |           |                                        |
+| [nextcloud-hledger] |          |         |            |            |        |              |           |           |           |                                        |
+| [Paisa]             |          |         |            |            |        |              |           |           |           |                                        |
+| **Android**         |          |         |            |            |        |              |           |           |           |                                        |
+| [NanoLedger]        |          |         |            |            |        |              |           |           |           |                                        |
+| [cashier]           |          |         |            |            |        |              |           |           |           |                                        |
+| [MoLe]              |          |         |            |            |        |              |           |           |           |                                        |
 
 ### Tests
 
@@ -125,3 +125,4 @@ a medium sized journal with 1000 transactions, conventional english account name
 **synthetic** - does it read [1ktxns-100accts.journal](https://raw.githubusercontent.com/hledgerorg/hledger/refs/heads/main/examples/1ktxns-100accts.journal),
 a synthetic journal with 1000 transactions, unconventional account names, and transacted prices and market prices.
 
+**hledger2** - does it read hledger 2-specific syntax (eg assert's skip subdirective) ?
