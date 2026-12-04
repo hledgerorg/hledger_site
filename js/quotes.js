@@ -1005,9 +1005,6 @@ PTA is great, especially with AI agents. I use hledger, which has deterministic 
 big fan. I moved all my finances to hledger a few years back and it's been amazing. LLMs wrote parsers for all my banking services and now everything is imported to the cent into ledgers that are updated every month.
 --durdn
 
-In most (not all) current PTA systems, "Dr" (debit) is written as "" or "+", "Cr" (credit) is written as "-". In this case it's true that that a contra-debit or contra-credit is not a first class concept (because "Dr 1" and "Cr -1" are both written as "1"). Though, hledger can detect it from context, because it knows what is the normal sign for each account type.
---sm
-
 PTA is not religious about this sign thing, but we can at least say in practice it does seem to work extremely well for many people with a wide range of accounting needs.
 --sm
 
