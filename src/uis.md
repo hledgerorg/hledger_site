@@ -20,6 +20,7 @@ Last updated: 2026-04
 [hledger-webuix]:     https://github.com/yga01/hledger-webuix
 [hledger]:            hledger.md
 [ldash]:              https://codeberg.org/md-weber/ldash
+[Ledgeline]:          https://github.com/zmre/ledgeline
 [ledgeraccounting]:   https://github.com/thecount2a/ledgeraccounting
 [MoLe]:               https://fossdroid.com/a/mole.html
 [muhasib-e-hledger]:  https://gitlab.com/shivjm/muhasib-e-hledger
@@ -48,6 +49,8 @@ Last updated: 2026-04
 
 - [fruit-credits] data entry/reporting GUI for hledger (vala+gnome, 2024)
 - [hledger-macos] mac app for viewing/editing (swift, 2026)
+- [Ledgeline] mac/windows/linux/ios gui for journal management, reporting, stock tracking, budgeting, and forecasting
+- [Ledgeline Invoicer] mac/windows/linux/ios gui for time tracking and invoice management using text files, integrated with hledger books
 - [Surebeans] YNAB clone using hledger data format, providing data entry, budgeting, reports (closed source, cross platform, C#, 2026)
 
 **Web**
@@ -101,6 +104,7 @@ Help welcome, share updates in the chat room.
 | [NanoLedger]        |          |         |            |            |        |              |           |           |                                        |
 | [cashier]           |          |         |            |            |        |              |           |           |                                        |
 | [MoLe]              |          |         |            |            |        |              |           |           |                                        |
+| [Ledgeline]         | rust     |         |            | Y          | Y      | Y            | Y         | Y         |                                        |
 
 ### Tests
 
