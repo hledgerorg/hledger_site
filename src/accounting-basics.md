@@ -23,7 +23,8 @@ As a consequence in hledger and similar PTA tools, it's common for reports to sh
 equity, liability, and revenue (income) balances as negative numbers.
 Some hledger reports can show them as positive by default.
 
-Here is [Ledger's discussion of this](https://www.ledger-cli.org/3.0/doc/ledger3.html#Stating-where-money-goes).
+Here is [Ledger's original discussion of this](https://www.ledger-cli.org/3.0/doc/ledger3.html#Stating-where-money-goes).
+And here is some more recent discussion in [Hacker News: Plain Text Accounting](https://news.ycombinator.com/item?id=50760133).
 
 ## Assets, Liabilities and Equity
 
