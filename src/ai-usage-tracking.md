@@ -25,13 +25,16 @@ In the hledger project we have mostly used claude. Here are some ways to measure
 From the start of Q3, we log our AI usage (measured with ccusage, eg) in every AI-assisted git commit,
 with an "AI usage: ..." line in a standard format.
 
-Each month I summarise the usage estimates from commit messages to `doc/ai/aicommits.csv`,
+Each month I summarise the usage estimates from commit messages (in the hledger, site and finance repos) to `doc/ai/aicommits.csv`,
 using `just ai commits-csv` and `tools/aicommits`.
 And I import a new entry from there to a permanent hledger journal,
 [doc/ai/ai.journal](https://github.com/hledgerorg/hledger/blob/main/doc/ai/ai.journal)
 
 Whenever there's significant usage that didn't get logged in a commit,
 we add that manually to ai.journal also.
+Each month I also compare the month's claude code usage on my machine, day by day,
+with what my commits and ai.journal entries recorded (`just ai reconcile`),
+and record any remaining gap in ai.journal, so the monthly totals stay complete.
 
 ### Reports
 
