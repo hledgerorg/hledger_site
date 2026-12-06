@@ -47,7 +47,7 @@ hledger-ui and hledger-web aren't available via winget yet.
 -->
 
 Docker (Linux, Mac, Windows) <!-- adept --> ([more](https://hub.docker.com/search?q=hledger&type=image&sort=updated_at&order=desc)) \
-[![Docker](https://img.shields.io/badge/Docker-1.52.4-e05d44.svg)](https://hub.docker.com/r/dastapov/hledger) `docker pull dastapov/hledger`
+[![Docker](https://img.shields.io/badge/Docker-2.0-brightgreen.svg)](https://hub.docker.com/r/dastapov/hledger) `docker pull dastapov/hledger`
 
 Termux (Android) \
 [![Termux](https://repology.org/badge/version-for-repo/termux/hledger.svg?header=Termux)](https://github.com/termux/termux-packages/tree/master/packages/hledger) `pkg install hledger hledger-ui`
