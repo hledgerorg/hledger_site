@@ -217,7 +217,7 @@ hledger has a decent front-end web UI, it runs as a local server on your machine
 
 I’m not encountering hledger bugs. It’s just one of the most solid things I’ve ever used. --Aankhen
 
-If you know how to get your transactions downloaded from your bank and don't ever want to leave the command line, hledger is great for you -- I've been using hledger since 2019 and love every minute of it.
+If you know how to get your transactions downloaded from your bank and don't ever want to leave the command line, hledger is great for you - I've been using hledger since 2019 and love every minute of it.
 
 Work smoothly and steadily. Don't rush.
 
@@ -548,8 +548,6 @@ I completed my first year of bookkeeping for both business and personal expenses
 I can honestly say that I observed zero bugs with the software. It has worked seamlessly. --csgagnon
 
 I have found [hledger] to be completely free of output error throughout an entire year of bookkeeping for my small business. --Christopher Gagnon
-
-hledger focuses on testing and correctness alongside comprehensive documentation, giving me a much better picture of its capabilities. I dove in and spent a week entering a year and a half of data, which was enough to convince me. hledger is truly an amazing tool. I can’t count how many times I’ve thought wouldn’t it be nice if… only to realize it can already do that, or how many times I’ve been disappointed at an apparent bug only to realize I was the one at fault. I don’t know how much is unique to hledger and how much comes from its precursors or contemporaries, but I’m also struck by all the thoughtful touches, like having both aregister and register, or having all of =, ==, =*, and ==* for balance assertions. The attention to detail is marvelous. I have to assume that, whatever the provenance, this flexible competence is born of real use and familiarity. I couldn’t help overflowing with praise in the very friendly Matrix room --Shiv J. M.
 
 hledger can do everything but make my red numbers green. --nenion
 
@@ -1038,6 +1036,43 @@ big fan. I moved all my finances to hledger a few years back and it's been amazi
 
 PTA is not religious about this sign thing, but we can at least say in practice it does seem to work extremely well for many people with a wide range of accounting needs.
 --sm
+
+hledger in P-Lens is a storage format, a validator, a query language and a report engine for a domain that is only partly money. That is the potential I think hledger holds beyond accounting: any application whose state is a record of quantities moving between named places, in whatever units, can hand its validation, aggregation and valuation to hledger and keep its own code to composing entries and drawing screens.
+--p-lens-dev
+
+P-Lens does not make light of the financial burden that comes with play.
+\
+It records the revenue and the expenses of play.
+\
+It records the acquisition and the using up of tokens.
+\
+It records the balls and medals saved at each parlor.
+\
+Where needed, it records the terms of exchange, differences in valuation and adjustments of every kind.
+\
+It records the acquisition of special prizes and of odd prizes too.
+\
+But bookkeeping has a boundary.
+\
+On events it does not record, the book is silent.
+\
+That silence is not a denial of reality.
+\
+It is merely the boundary of an accounting model.
+\
+That is all.
+\
+--p-lens-dev
+
+Plain Text Accounting has learned from these past formats in sort of the "post-Markdown" world. At first glance it doesn't look like a database format with a database schema to a software developer expecting XML or JSON or SQLite. But it's actually a rather rich schema that is easy to source control in git (making a much more powerful backup system and historic search tool than Quicken files or the average Excel spreadsheet).
+--WorldMaker
+
+Despite the "Plain" in the name, [Plain Text Accounting] is natively double-entry which is a big difference compared to many of the other formats out there. On the other hand the "Plain Text" looks like the sorts of double-entry books people would write by hand back when accounting was paper and pen/pencil. Just like how Markdown you can often read the source text directly without a Markdown renderer and get everything you need, you can show a raw PTA file to a trained Accountant and they will "just get it" and can follow along. (That's generally not what they want, either, they want a generated summary report from it, but if they had to in the worst case that all the PTA tools disappeared tomorrow and they had to generate the reports by hand, they could.)
+--WorldMaker
+
+PTA is a lovely standardized open-source "database" specification for its domain. It shows up on HN every so often in part because it is such a neat mix of practical and technically impressive. (Even before LLM tools started using it.)
+--WorldMaker
+
 
 
 `; const quotes = quotesmd.trim().split('\n\n').map(q => q.replace(/^\*|\*$/g, '').trim());
