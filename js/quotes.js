@@ -4,14 +4,42 @@ let currentQuoteIndex = 0;
 // The indices of quotes shown since page load, to avoid repeats until all seen.
 let seenQuoteIndices = new Set();
 
-// Get the quote at the given index.
+// Get the quote at the given index. Its author, if any, follows the last " --"
+// on its last line, which can be a line of its own.
 function getQuoteAt(n) {
   const quote = quotes[n % quotes.length];
-  const parts = quote.split(' --');
-  return {
-    text:   parts[0].trim(),
-    author: parts[1] ? parts[1].trim() : ''
-  };
+  const m = quote.match(/^([\s\S]*)\s--\s*(\S[^\n]*)$/);
+  return m ? {text: m[1].trim(), author: m[2].trim()} : {text: quote, author: ''};
+}
+
+// Render a quote's text as HTML, keeping some basic markdown formatting:
+// hard-wrapped lines are joined, except after a line ending with \ (so a line of
+// just \ makes a blank line; a \ ending the text puts the author on a new line),
+// "- " lines become a list (indented lines continue an item, other lines after
+// a list start a new line), and *phrase* is emphasised.
+function quoteToHtml(text) {
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  const inline = s => esc(s)
+    .replace(/(^|[\s(])\*(\S(?:[^*]*\S)?)\*(?=$|[\s.,;:!?)])/g, '$1<em>$2</em>')
+    .replace(/\\$/, '\n')
+    .replace(/\n/g, '<br>');
+  const join = (a, b) =>
+    b === '\\'        ? a.replace(/\\$/, '') + '\n\\' :
+    a.endsWith('\\')  ? a.slice(0, -1) + '\n' + b :
+                        a + ' ' + b;
+  const blocks = [];  // {list: Bool, items: [String]}; a non-list block has one item
+  for (const line of text.split('\n')) {
+    const item = line.match(/^- (.*)/);
+    const last = blocks[blocks.length - 1];
+    const i = last ? last.items.length - 1 : 0;
+    if (item && last && last.list)                 last.items.push(item[1]);
+    else if (item)                                 blocks.push({list: true, items: [item[1]]});
+    else if (last && (!last.list || /^\s/.test(line))) last.items[i] = join(last.items[i], line.trim());
+    else                                           blocks.push({list: false, items: [line.trim()]});
+  }
+  return blocks.map(b => b.list
+    ? '<ul>' + b.items.map(i => '<li>' + inline(i) + '</li>').join('') + '</ul>'
+    : inline(b.items[0])).join('');
 }
 
 // Get the index of the current hourly quote.
@@ -42,7 +70,7 @@ function showQuote(n) {
     const quote = getQuoteAt(n);
     currentQuoteIndex = n;
     seenQuoteIndices.add(n);
-    quotetextel.textContent   = quote.text;
+    quotetextel.innerHTML     = quoteToHtml(quote.text);
     quoteauthorel.textContent = quote.author ? '-- ' + quote.author : '';
   }
 }
@@ -99,7 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Quotes in markdown format. Each is one paragraph, ideally followed by "-- AUTHOR".
 // They are ordered roughly chronologically, though sometimes grouped by author.
-const quotesmd = `
+// Some formatting is kept (see quoteToHtml): "- " lists, *emphasis*, and line breaks
+// after a trailing \ (for a blank line within a quote, use a line containing just \).
+// Backticks can't be used.
+const quotesmd = String.raw`
 
 The primary reason Ledger was created was because it maintains the
 double-entry accounting equation for you: all accounts must

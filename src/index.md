@@ -46,6 +46,8 @@
   transition: opacity 0.5s ease;
 }
 .quote-author { white-space:nowrap; }
+.quote em { font-style:normal; }
+.quote ul { display:table; margin:0.3em auto; padding-left:1.2em; text-align:left; }
 code::first-line {
   font-weight:bold;
 }
