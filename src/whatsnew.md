@@ -70,20 +70,28 @@ Most reports can now be shown as [charts](charts.md), with `--chart`. Charting i
 Lot and capital gains tracking is hledger 2's biggest and most advanced new feature.
 It lets you calculate and understand the capital gains or losses you may need to report to tax authorities,
 accurately and privately, without sharing sensitive financial details with third parties.
+
 The design owes much to the lot tracking of John Wiegley's Ledger and Martin Blais's Beancount.
 It combines and extends their ideas, aiming to be more complete and robust,
-and to allow entries to be written with fewer explicit annotations.
-(Related: these comparative [PTA lot tracking tests](https://joyful.com/PTA+lot+tracking+tests).)
+and to allow entries to be written naturally with fewer explicit annotations.
+It provides
 
-- **Lot tracking**: hledger can track each purchase's cost basis, infer and validate lot movements,
+1. **Lot tracking and validation**: hledger can track each purchase's cost basis, infer and validate lot movements,
   including transfers between accounts and short positions, and calculate or check gains/losses when you sell.
   See [Start tracking lots](start-tracking-lots.md) for an introduction,
   and [Lots and capital gains](/2.0/hledger.html#lots-and-capital-gains) for the details.
-- **Multiple cost basis methods**: [FIFO, LIFO, HIFO, AVERAGE..](/2.0/hledger.html#cost-basis-methods),
-  applied per account or across all accounts. These can be combined, or applied to different time periods,
-  eg to handle the US's 2025 switch from all-accounts to per-account lot tracking for cryptocurrency (see IRS Rev. Proc. 2024-28).
-  To my knowledge, hledger is currently the only tool that can do this privately and offline.
-- **Holdings**: the new [holdings](/2.0/hledger.html#holdings) report shows your investments' performance.
+
+2. **Multiple cost basis methods**: [SPECID, FIFO, LIFO, HIFO, AVERAGE](/2.0/hledger.html#cost-basis-methods),
+  configurable per commodity, per account or across all accounts, and per time period.
+  hledger can accurately track the UK's averaged cost basis pools,
+  or the US's 2025 switch from all-accounts to per-account cost basis for cryptocurrency (see IRS Rev. Proc. 2024-28).
+
+3. **Holdings**: the new [holdings](/2.0/hledger.html#holdings) report shows your investments' performance.
+
+As far as I know, hledger is the first and currently only tool that can do all of this privately and offline.
+(Let me know if you find others.)
+
+Related: [PTA lot tracking tests](https://joyful.com/PTA+lot+tracking+tests)
 
 ## Exporting
 
