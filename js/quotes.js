@@ -1073,6 +1073,10 @@ Despite the "Plain" in the name, [Plain Text Accounting] is natively double-entr
 PTA is a lovely standardized open-source "database" specification for its domain. It shows up on HN every so often in part because it is such a neat mix of practical and technically impressive. (Even before LLM tools started using it.)
 --WorldMaker
 
+hledger is fantastic, and gets more impressive the more you use it.
+--bsag
 
+I love it, which is not something that I ever thought I would say about accounting software.
+--bsag
 
 `; const quotes = quotesmd.trim().split('\n\n').map(q => q.replace(/^\*|\*$/g, '').trim());
