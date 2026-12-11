@@ -31,9 +31,6 @@ or use a download tool like [eget](https://github.com/zyedidia/eget?tab=readme-o
 Homebrew (Mac, Linux including 64-bit ARM) <!-- chenrui ? --> \
 [![Homebrew](https://repology.org/badge/version-for-repo/homebrew/hledger.svg?header=Homebrew)](https://formulae.brew.sh/formula/hledger) `brew install hledger`
 
-MacPorts (Mac) \
-[![MacPorts](https://repology.org/badge/version-for-repo/macports/hledger.svg?header=MacPorts)](https://ports.macports.org/port/hledger/) `sudo port install hledger`
-
 Windows \
 [![Scoop](https://repology.org/badge/version-for-repo/scoop/hledger.svg?header=Scoop)](https://scoop.sh/#/apps?q=hledger) `scoop install hledger` \
 [![Winget](https://img.shields.io/badge/Winget-2.0-brightgreen.svg)](https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/hledgerorg/hledger) `winget install -e --id simonmichael.hledger` \
@@ -63,6 +60,9 @@ Nix (Linux, Mac) <!-- maralorn, chvp -->
 [#2089](https://github.com/hledgerorg/hledger/issues/2089)) \
 [![Nix](https://repology.org/badge/version-for-repo/nix_unstable/hledger.svg?header=nixpkgs%20unstable)](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=hledger)
 `nix-shell -p hledger hledger-ui hledger-web` 
+
+MacPorts (Mac) \
+[![MacPorts](https://repology.org/badge/version-for-repo/macports/hledger.svg?header=MacPorts)](https://ports.macports.org/port/hledger/) `sudo port install hledger`
 
 GNU/Linux
 
