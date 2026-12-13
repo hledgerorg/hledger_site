@@ -99,6 +99,7 @@
   - [Multicurrency tutorial (2018)](multicurrency-tutorial.md)
 - [Investing]()
   - [Start tracking lots](start-tracking-lots.md)
+  - [Other lot events](lot-events.md)
   - [Tracking lots with hledger 1](investments.md)
   - [Calculate unrealized gain](gain.md)
   - [Calculate return on investment](roi.md)
