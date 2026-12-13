@@ -81,7 +81,7 @@ You can leave the gain posting, and hledger will check it.
 Or you can remove it and let hledger infer it
 (which keeps the entry readable by hledger 1).
 
-If you have been [tracking lots with hledger 1](investments.md) using subaccounts,
+If you have been [tracking investments by hand](investments.md) using subaccounts,
 like `assets:cc:ada:20200201`, converting to hledger 2's lot tracking
 means less maintenance and more validation:
 

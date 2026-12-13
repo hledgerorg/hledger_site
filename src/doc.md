@@ -226,7 +226,8 @@ Additional docs, tips, and notes, grouped by topic.
 
 ### Investing
 - [Start tracking lots](start-tracking-lots.md)
-- [Tracking lots with hledger 1](investments.md)
+- [Other lot events](lot-events.md)
+- [Tracking investments by hand](investments.md)
 - [Calculate unrealized gain](gain.md)
 - [Calculate return on investment](roi.md)
 - [hledger manual: Cost reporting](hledger.md#cost-reporting)

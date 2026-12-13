@@ -101,7 +101,7 @@ For more help, see [Start tracking lots](start-tracking-lots.md).
 **"This acquire posting's cost basis ... differs from its transacted cost"**\
 In a purchase like `10 AAPL {$50} @ $55`, the two costs must agree.
 If the difference is real (eg a gift with a carried-over cost basis),
-record it in another posting, as in this [gift example](investments.md#gift-received).
+record it in another posting, as in this [gift example](lot-events.md#gift-received).
 
 **"no FOO lots available for disposal"**\
 A sale (a negative amount with a `{...}` annotation) takes from a lot that the journal never acquires,

@@ -1,19 +1,19 @@
-# Tracking lots with hledger 1
+# Tracking investments by hand
 
-Last updated: 2020
+This tutorial shows how to record "investments" - stocks, cryptocurrencies, and similar - in hledger
+using ordinary entries and subaccounts, by hand.
+hledger 2 can instead [track lots automatically](start-tracking-lots.md) (see also [Other lot events](lot-events.md)),
+which is much less work, but the manual methods here still work, in hledger 1 and 2.
+They are useful if you want to understand the accounting, use hledger 1 or other PTA tools, or keep things simple.
+(This was written in 2020, for hledger 1.)
 
-Here's a tutorial on tracking "investments" - stocks, cryptocurrencies, and similar - in hledger.
-Since then, hledger 2 has gained built-in [lot tracking](hledger.md#lots-and-capital-gains),
-which automates much of what is done by hand below; the manual methods here still work.
-I hope to teach you a little basic investment accounting, 
-or a little about doing it with hledger (and other PTA tools), 
+I hope to teach you a little basic investment accounting,
+or a little about doing it with hledger (and other PTA tools),
 or a little of both.
-Notably, you'll see three different ways to record lots and capital gains: 
+Notably, you'll see three different ways to record lots and capital gains:
 
 1. using {} notation (works in Ledger, Beancount)
-
- 2. using just @ notation (works in hledger, Ledger, Beancount..)
-
+2. using just @ notation (works in hledger, Ledger, Beancount..)
 3. using just standard postings (works in any double-entry accounting system).
 
 

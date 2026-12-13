@@ -100,7 +100,7 @@
 - [Investing]()
   - [Start tracking lots](start-tracking-lots.md)
   - [Other lot events](lot-events.md)
-  - [Tracking lots with hledger 1](investments.md)
+  - [Tracking investments by hand](investments.md)
   - [Calculate unrealized gain](gain.md)
   - [Calculate return on investment](roi.md)
 - [Time tracking]()

@@ -4,9 +4,10 @@ hledger 2's automated [lot tracking](hledger.md#lots-and-capital-gains) understa
 acquire, transfer and dispose.
 Other real-world events can be recorded as combinations of these; here are some examples.
 The right treatment varies by jurisdiction, so check your local tax rules.
-Unlike the rest of this page, these entries need hledger 2:
+These entries need hledger 2:
 hledger 1 ignores cost basis annotations (so no basis or gain is tracked),
 and rejects the date-only annotations used in the stock split example.
+(For recording investments by hand, which works in hledger 1 too, see [Tracking investments by hand](investments.md).)
 
 ## Gift received
 
