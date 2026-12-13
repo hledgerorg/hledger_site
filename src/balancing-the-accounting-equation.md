@@ -1,6 +1,6 @@
 # Balancing the accounting equation
 
-Last updated: 2026
+Last updated: 2026-12-13
 
 The [Accounting Equation](https://en.wikipedia.org/wiki/Accounting_equation) 
 states that Assets and Liabilities always match Equity. Eg: `A - L = E`. 
@@ -75,11 +75,11 @@ The difference is the unrealised gain (or loss), and it disturbs the accounting 
 From hledger 2.1, a valued `bse` report adds this as an unrealised gain row in equity, so it balances.
 With older versions, check the accounting equation without valuation, or at cost (`-B`).
 
-### 4. Rounding error with unit costs (@) and --infer-equity
-`--infer-equity` is convenient but it tends to expose inaccuracies in
-the recorded @ prices, causing small non-zero values in the total. You
-can ignore this, or try to fix it by making @ prices more accurate, or
-replace your uses of @ with @@ (?) or equity postings.
+### 4. Rounding error with unit costs (@)
+Unit costs (@) that aren't exact (like `@ 0.3333 EUR`) can leave a small residue in the total,
+usually invisible but sometimes adding up to a visible amount, when converting to cost with `-B`.
+To avoid it, use `--infer-equity` instead of `-B`, or total costs (@@), or make your unit costs more precise.
+(Before hledger 2, `--infer-equity` had the same problem, since it calculated conversion amounts from the unit cost.)
 
 ### 5. Posting dates
 Postings dates different from their transaction's date (`; date:DATE`
@@ -134,20 +134,18 @@ Revenues and expenses not yet retained, and (with `-V`) unrealised gains, are sh
 ### With hledger 2.0 or older: merging RX with aliases
 
 ```cli
-$ hledger bse -R --infer-equity --alias '/^(revenues|income|expenses)\b/=equity' not:desc:'closing balances' --layout tall
+$ hledger bse -R --infer-equity --alias '/^(revenues|income|expenses)\b/=equity' not:desc:'closing balances'
 ```
 
-- `-R` - (--real) excludes any unbalanced virtual postings
-- `--infer-equity` - adds equity postings where needed to balance transactions using @/@@ cost notation
-- `--alias ...` - recategorises all revenues/expenses as equity
-- `not:desc:...` - excludes any final closing balance transactions that would hide ending balances (suitable for checking a single journal file)
-- `--layout tall` - improves readability when there are many commodities
-- `-f ...` - optional, specifies a file other than the default $LEDGER_FILE.
+- `-R` - (--real) exclude any unbalanced virtual postings
+- `--infer-equity` - add equity postings to balance transactions using @/@@ cost notation, where needed
+- `--alias ...` - recategorise all revenues/expenses as equity
+- `not:desc:...` - exclude any final closing balance transactions that would hide ending balances (suitable for checking a single journal file)
 
 ### With hledger 2.0 or older: merging RX with close
 
 ```cli
-$ hledger bse -R --infer-equity -f $LEDGER_FILE -f <(hledger close --retain) -I not:desc:'closing balances' --layout tall
+$ hledger bse -R --infer-equity -f $LEDGER_FILE -f <(hledger close --retain) -I not:desc:'closing balances'
 ```
 - `<(...)` - bash syntax, puts the command's output in a temporary file
 - `hledger close --retain` - generates transactions transferring revenues & expenses to equity
@@ -159,7 +157,7 @@ You could also just use the balance command to show a full [trial balance report
 which may be simpler. 
 
 ```cli
-$ hledger bal type:ALERX -R --infer-equity not:desc:'closing balances' --layout tall
+$ hledger bal type:ALERX -R --infer-equity not:desc:'closing balances'
 ```
 
 - `type:ALERX` - consider only asset/liability/equity/revenue/expense accounts, not any non-standard accounts you might be using
