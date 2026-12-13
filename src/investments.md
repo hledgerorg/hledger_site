@@ -1,10 +1,9 @@
 # Tracking investments by hand
 
-This tutorial shows how to record "investments" - stocks, cryptocurrencies, and similar - in hledger
-using ordinary entries and subaccounts, by hand.
+This tutorial shows how to record investments - stocks, cryptocurrencies, and similar - in hledger
+by hand, using ordinary entries and subaccounts.
 hledger 2 can instead [track lots automatically](start-tracking-lots.md) (see also [Other lot events](lot-events.md)),
-which is much less work, but the manual methods here still work, in hledger 1 and 2.
-They are useful if you want to understand the accounting, use hledger 1 or other PTA tools, or keep things simple.
+which is much less work and less error-prone, but the manual methods here still work, in hledger 1 and 2.
 (This was written in 2020, for hledger 1.)
 
 I hope to teach you a little basic investment accounting,
