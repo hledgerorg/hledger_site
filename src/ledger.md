@@ -190,7 +190,7 @@ Y (supported), Partial (partly supported), Ignored (accepted but ignored), or N 
 | [5.16 Commodity prices](https://www.ledger-cli.org/3.0/doc/ledger3.html#Commodity-prices)                                                             | Ignored | Y       | hledger 1 preserves lot cost basis annotations, so Ledger entries with these probably won't balance. hledger 2 uses them for lot tracking. In hledger 2, plain `@` costs create lots only for commodities declared with a `lots:` tag; see [Lots from `@` costs](#lots-from--costs).
 | [5.16.1 Total commodity prices](https://www.ledger-cli.org/3.0/doc/ledger3.html#Total-commodity-prices)                                               | Ignored | Y       | Since 2.0.
 | [5.17 Prices versus costs](https://www.ledger-cli.org/3.0/doc/ledger3.html#Prices-versus-costs)                                                       | N       | N       | If attached to a posting amount we call it "transacted cost", if declared ambiently with a P directive we call it "price" or "market price". `{AMT}` is a cost basis annotation (ignored by hledger 1, used by hledger 2).
-| [5.18 Fixated prices and costs](https://www.ledger-cli.org/3.0/doc/ledger3.html#Fixated-prices-and-costs)                                             | Partial | Partial | The `{=AMT}` lot annotation is accepted but ignored by hledger 1; hledger 2 reads it as `{AMT}`, without enforcing the fixation. The cost forms `@ =AMT` and `@@ =AMT` (which in Ledger also create a fixated lot) are not accepted ([#2854](https://github.com/hledgerorg/hledger/issues/2854)). For a fixed value, use a separate commodity with a single P price.
+| [5.18 Fixated prices and costs](https://www.ledger-cli.org/3.0/doc/ledger3.html#Fixated-prices-and-costs)                                             | Partial | N       | The `{=AMT}` lot annotation is accepted but ignored by hledger 1. hledger 2 doesn't support fixation (a lot-specific price used instead of market prices), and rejects all the fixated forms, `{=AMT}`, `{{=AMT}}`, `@ =AMT` and `@@ =AMT`, since ignoring the `=` would silently change reports ([#2854](https://github.com/hledgerorg/hledger/issues/2854)). Use an ordinary cost (`@ AMT`) or cost basis (`{AMT}`) instead; or for a fixed value, a separate commodity with a single P price.
 | [5.19 Lot dates](https://www.ledger-cli.org/3.0/doc/ledger3.html#Lot-dates)                                                                           | Ignored | Y       | Since 2.0.
 | [5.20 Lot notes](https://www.ledger-cli.org/3.0/doc/ledger3.html#Lot-notes)                                                                           | Ignored | Y       | Since 2.0.
 | [5.21 Lot value expressions](https://www.ledger-cli.org/3.0/doc/ledger3.html#Lot-value-expressions)                                                   | N       | N       |
@@ -414,9 +414,9 @@ but otherwise ignores them. So Ledger entries using cost basis annotations might
 See eg [Tracking investments by hand](investments.md).)
 
 hledger 2 uses cost basis annotations to track lots and calculate capital gains automatically.
-It normally uses a syntax similar to Beancount's, but it also reads all of Ledger's cost basis annotations:
-`{LOTUNITCOST}`, `{{LOTTOTALCOST}}`, `[LOTDATE]`, `(LOTNOTE)`, and the fixated forms `{=LOTUNITCOST}` and `{{=LOTTOTALCOST}}`
-(which are treated like the non-fixated forms).
+It normally uses a syntax similar to Beancount's, but it also reads most of Ledger's cost basis annotations:
+`{LOTUNITCOST}`, `{{LOTTOTALCOST}}`, `[LOTDATE]`, and `(LOTNOTE)`.
+(Except the fixated forms `{=LOTUNITCOST}` and `{{=LOTTOTALCOST}}`, which it rejects; see 5.18 above.)
 It can also print them in Ledger's syntax, with the `ledger` output format.
 
 Note one difference: when both `{}` and `@` are written on a purchase, Ledger balances with `{}` and treats `@` as an informational price,
