@@ -1,6 +1,6 @@
 # Balancing the accounting equation
 
-Last updated: 2025
+Last updated: 2026
 
 The [Accounting Equation](https://en.wikipedia.org/wiki/Accounting_equation) 
 states that Assets and Liabilities always match Equity. Eg: `A - L = E`. 
@@ -42,15 +42,18 @@ equity. In traditional accounting, they should be transferred to an account like
 `equity:retained earnings` at the end of each reporting period. 
 
 You could record such transfers in your journal, either manually or
-[using close --retain](hledger.md#example-retain-earnings>).
+[using close --retain](hledger.md#close---retain).
 Most PTA users don't bother with this.
 
-More conveniently, you can use an account alias to convert revenue/expense accounts to equity temporarily. 
+From hledger 2.1, `bse` handles this automatically:
+it shows any revenues and expenses not yet retained in an `equity:retained earnings` row, as if they had been.
+
+With older hledger versions, you can use an account alias to convert revenue/expense accounts to equity temporarily. 
 Eg:\
 `--alias '/^(revenues|income|expenses)\b/=equity'`
 
 However, that doesn't work if you have declared your account types with `type:` tags.
-Alternatively, you could try including `close --retain`'s output on the fly (which is probably what the bse command should have built in).
+Alternatively, you could try including `close --retain`'s output on the fly.
 Eg if you are using bash:
 
 `hledger -f $LEDGER_FILE -f <(hledger close --retain) bse`
@@ -65,13 +68,20 @@ Or, use `--infer-equity` to do this temporarily at report time.
 
 Or, converting amounts to cost may be another solution - try adding `-B`.
 
-### 3. Rounding error with unit costs (@) and --infer-equity
+### 3. Market valuation
+When showing market value (`-V`, `-X`, `--value`), investments and other amounts bought at a cost
+are shown at their market value, but nothing on the other side of the equation changes to match.
+The difference is the unrealised gain (or loss), and it disturbs the accounting equation.
+From hledger 2.1, a valued `bse` report adds this as an unrealised gain row in equity, so it balances.
+With older versions, check the accounting equation without valuation, or at cost (`-B`).
+
+### 4. Rounding error with unit costs (@) and --infer-equity
 `--infer-equity` is convenient but it tends to expose inaccuracies in
 the recorded @ prices, causing small non-zero values in the total. You
 can ignore this, or try to fix it by making @ prices more accurate, or
 replace your uses of @ with @@ (?) or equity postings.
 
-### 4. Posting dates
+### 5. Posting dates
 Postings dates different from their transaction's date (`; date:DATE`
 or `; [DATE]` notation) cause an imbalance in the accounting equation
 between the transaction date and posting date. Usually these unbalanced
@@ -83,29 +93,45 @@ you can fix that by splitting the transaction into two transactions
 which use a pending account, as in
 [close and balance assertions](hledger.md#close-and-balance-assertions).
 
-### 5. Unbalanced postings
+### 6. Unbalanced postings
 Unbalanced virtual postings (with parenthesised account names)
 create an imbalance by definition; just exclude them from the report with
 `-R/--real`. This also excludes balanced virtual postings (with
 bracketed account names), but that will probably be harmless.
 
-### 6. Partial reports
+### 7. Partial reports
 Many kinds of report [query](#queries) exclude some data, which can disturb the accounting equation.
 So, it's best to avoid queries when checking the accounting equation. 
 If you specify a report start date, be sure to include
 balances from previous transactions by adding `-H/--historical`.
 (Or use the `bse` command, which does this automatically.)
 
-### 7. Disrupted balance assertions
+To check one entity in a journal tracking several, tag each entity's accounts and use a tag query
+(see [balancesheetequity](hledger.md#balancesheetequity), from hledger 2.1).
+
+### 8. Disrupted balance assertions
 Some combination of the above may cause balance assertions to fail, in which case you can disable those with `-I`.
 
 ## An improved accounting equation report
 So combining these workarounds, 
-here are some commands more likely to accurately check the accounting equation,
-for the moment.
+here are some commands more likely to accurately check the accounting equation.
 A zero final total indicates the accounting equation is balanced.
 
-### Merging RX with aliases
+### With hledger 2.1 or newer
+
+```cli
+$ hledger bse -R --infer-equity not:desc:'closing balances' --layout tall
+```
+
+- `-R` - (--real) excludes any unbalanced virtual postings
+- `--infer-equity` - adds equity postings where needed to balance transactions using @/@@ cost notation
+- `not:desc:...` - excludes any final closing balance transactions that would hide ending balances (suitable for checking a single journal file)
+- `--layout tall` - improves readability when there are many commodities
+- `-f ...` - optional, specifies a file other than the default $LEDGER_FILE.
+
+Revenues and expenses not yet retained, and (with `-V`) unrealised gains, are shown as equity rows automatically.
+
+### With hledger 2.0 or older: merging RX with aliases
 
 ```cli
 $ hledger bse -R --infer-equity --alias '/^(revenues|income|expenses)\b/=equity' not:desc:'closing balances' --layout tall
@@ -118,7 +144,7 @@ $ hledger bse -R --infer-equity --alias '/^(revenues|income|expenses)\b/=equity'
 - `--layout tall` - improves readability when there are many commodities
 - `-f ...` - optional, specifies a file other than the default $LEDGER_FILE.
 
-### Merging RX with close
+### With hledger 2.0 or older: merging RX with close
 
 ```cli
 $ hledger bse -R --infer-equity -f $LEDGER_FILE -f <(hledger close --retain) -I not:desc:'closing balances' --layout tall
