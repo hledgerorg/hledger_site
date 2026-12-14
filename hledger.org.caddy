@@ -566,9 +566,6 @@ demo.hledger.org {
 		# 	time_zone   local
 		# }
 	}
-	; handle / {
-	; 	redir https://demo.hledger.org/register?q=inacct%3AAssets%3AUS%3ABofA%3AChecking%20
-	; }
 	handle {
 		reverse_proxy localhost:5000
 	}
