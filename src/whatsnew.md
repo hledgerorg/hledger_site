@@ -31,6 +31,11 @@ Most reports can now be shown as [charts](charts.md), with `--chart`. Charting i
 - **Holdings and activity charts**: `holdings` charts each holding's value and gain or loss (or their history, by period),
   and `activity` charts transactions per week.
 
+<div>
+<a href="/images/charts/is.svg" class="highslide" onclick="return hs.expand(this, { captionText:'A quarterly income statement, charted with --chart.' })"
+><img src="images/charts/is.svg" alt="A built-in chart of a quarterly income statement." style="width:420px; max-width:100%; margin:4px; vertical-align:top; border-radius:4px; box-shadow:0 1px 4px #0004;"></a>
+</div>
+
 ## Reporting
 
 - **Simpler viewing**: [`--view`](/2.0/hledger.html#output-destination) opens a report or chart in an appropriate viewer,
@@ -73,7 +78,7 @@ accurately and privately, without sharing sensitive financial details with third
 
 The design owes much to the lot tracking of John Wiegley's Ledger and Martin Blais's Beancount.
 It combines and extends their ideas, aiming to be more complete and robust,
-and to allow entries to be written naturally with fewer explicit annotations.
+and to allow entries to be written naturally with fewer explicit annotations. <!-- (Related: [PTA lot tracking tests](https://joyful.com/PTA+lot+tracking+tests).) -->
 It provides
 
 1. **Lot tracking and validation**: hledger can track each purchase's cost basis, infer and validate lot movements,
@@ -84,14 +89,16 @@ It provides
 2. **Multiple cost basis methods**: [SPECID, FIFO, LIFO, HIFO, AVERAGE](/2.0/hledger.html#cost-basis-methods),
   configurable per commodity, per account or across all accounts, and per time period.
   hledger can accurately track the UK's averaged cost basis pools,
-  or the US's 2025 switch from all-accounts to per-account cost basis for cryptocurrency (see IRS Rev. Proc. 2024-28).
+  or the US's 2025 switch from all-accounts to per-account cost basis for cryptocurrency (see IRS Rev. Proc. 2024-28.
+  As far as I know, hledger is the first and currently only tool that can do these things privately and offline.
+  Let me know if you find others.)
 
 3. **Holdings**: the new [holdings](/2.0/hledger.html#holdings) report shows your investments' performance.
+<div>
+<a href="/images/home-cli.png" class="highslide" onclick="return hs.expand(this, { captionText:'The holdings report: cost basis, value and gains of investments, tracked as lots.' })"
+><img src="images/home-cli.png" alt="The holdings report, showing investments' cost basis, value, and gains or losses in green or red." style="width:100%; margin:4px 0; vertical-align:top; border-radius:4px; box-shadow:0 1px 4px #0004;"></a>
+</div>
 
-As far as I know, hledger is the first and currently only tool that can do all of this privately and offline.
-(Let me know if you find others.)
-
-Related: [PTA lot tracking tests](https://joyful.com/PTA+lot+tracking+tests)
 
 ## Exporting
 
@@ -114,6 +121,13 @@ Related: [PTA lot tracking tests](https://joyful.com/PTA+lot+tracking+tests)
 - **hledger-ui** updates automatically when your files change, shows lot details, and checks assert rules.
 - **hledger-web** has had an extensive overhaul. It now provides all the main hledger reports, with charts,
   report options, paging, fast keyboard navigation, a dark mode, and security hardening.
+
+<div>
+<a href="/images/home-ui.png" class="highslide" onclick="return hs.expand(this, { captionText:'hledger-ui, showing a balance sheet valued in USD.' })"
+><img src="images/home-ui-thumb.png" alt="The hledger-ui terminal interface, showing a balance sheet." style="width:210px; max-width:100%; margin:4px; vertical-align:top; border-radius:4px; box-shadow:0 1px 4px #0004;"></a>
+<a href="/images/home-web.png" class="highslide" onclick="return hs.expand(this, { captionText:'hledger-web, showing a quarterly balance sheet valued in USD, with its chart.' })"
+><img src="images/home-web-thumb.png" alt="The hledger-web web interface, showing a quarterly balance sheet with a chart." style="width:210px; max-width:100%; margin:4px; vertical-align:top; border-radius:4px; box-shadow:0 1px 4px #0004;"></a>
+</div>
 
 ## Docs and examples
 
