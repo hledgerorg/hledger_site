@@ -128,9 +128,23 @@ sitemap:
 sponsors:
 	@./update-sponsors.sh
 
+# Delete hashed assets saved in out2/.assets that no rendered page references any more.
+# (mdbook rehashes searchindex etc. on each build, so old copies pile up and slow restore-assets.)
+prune-assets:
+	@if [ -d out2/.assets ]; then \
+	 find out out2 -path out2/.assets -prune -o -type f \( -name '*.html' -o -name '*.css' \) -print0 \
+	  | xargs -0 grep -hoE '[A-Za-z0-9_.-]+-[0-9a-f]{8}[A-Za-z0-9_.-]*\.(js|css)' 2>/dev/null | sort -u > out2/.assets.used; \
+	 if [ -s out2/.assets.used ]; then \
+	  find out2/.assets -type f | while read f; do \
+	   grep -qxF "$$(basename "$$f")" out2/.assets.used || rm -f "$$f"; \
+	  done; \
+	 else echo "prune-assets: found no asset references, not pruning" >&2; fi; \
+	 rm -f out2/.assets.used; \
+	fi
+
 # Restore hashed assets (JS/CSS) from all mdbook builds into out/,
 # so older manual versions' relative ../asset references don't 404.
-restore-assets:
+restore-assets: prune-assets
 	@if [ -d out2/.assets ]; then cp -rn out2/.assets/* out/ 2>/dev/null; fi || true
 
 clean:
