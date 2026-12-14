@@ -374,6 +374,7 @@ It can check that your data is correct, in many ways:
 $ hledger check --strict
 hledger: Error: /Users/simon/.hledger.journal:42:
 42 | P 2025-12-12 VTI $350
+   |                  ^^^^
 
 Strict commodity checking is enabled, and
 commodity "$" has not been declared.
