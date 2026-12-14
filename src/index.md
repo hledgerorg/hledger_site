@@ -368,6 +368,19 @@ $ hledger print -x --lots date:2025-12-10
     income:gains                               $-140  ; the capital gain is calculated ($-140 here)
 ```
 
+It shows your holdings, with their cost, value and gains:
+
+```
+$ hledger holdings -e 2025-12-13
+Holdings on 2025-12-12
+
+                  ||       Date  Age  Units  Avg cost  Unit price  Total cost  Total value  Weight   UGain  UGain%    RGain  XIRR
+==================++==============================================================================================================
+ assets:brokerage || 2025-12-08   4d  1 VTI   $320.00     $350.00     $320.00      $350.00  100.0%  $30.00    9.4%  $140.00
+------------------++--------------------------------------------------------------------------------------------------------------
+                  ||                  1 VTI   $320.00                 $320.00      $350.00  100.0%  $30.00    9.4%  $140.00
+```
+
 It can check that your data is correct, in many ways:
 
 ```
