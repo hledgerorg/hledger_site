@@ -31,7 +31,7 @@ and with CSV, TSV or JSON output you get the chart's data.
 To see a graphical chart quickly, in your web browser, add `--view`:
 
 ```cli
-$ hledger -f examples/bcexample.journal is -M -p 2013 cur:USD --chart --view
+$ hledger -f examples/hbcexample.journal is -M -p 2026 cur:USD --chart --view
 ```
 
 ![built-in chart of a monthly income statement](images/charts-hledger.svg)
@@ -47,7 +47,7 @@ The `c` and `d` keys hide or show a page's chart and its table,
 and with several commodities, a legend chooses the one charted.
 
 ```cli
-$ hledger-web -f examples/bcexample.journal
+$ hledger-web -f examples/hbcexample.journal
 ```
 
 ![hledger-web's monthly income statement page, with its chart](images/charts-hledger-web.png)

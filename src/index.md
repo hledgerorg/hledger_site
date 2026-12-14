@@ -166,14 +166,41 @@ table h2 { margin-top: 0.5em; }
   requestAnimationFrame(step);
 })();
 </script>
-<div style="display:flex; justify-content:center; align-items:flex-start; flex-wrap:wrap; margin-top:1em;">
-<a  href="/images/cli-green-bs-reg.png" class="highslide" onclick="return hs.expand(this, { captionText:'The hledger command line interface.' })"
-><img src="images/cli-green-bs-reg.png" width="200"                                                 alt="The hledger command line interface."></a>
-<a  href="/images/home-ui-3.png"        class="highslide" onclick="return hs.expand(this, { captionText:'The hledger-ui text user interface.' })"
-><img src="images/home-ui-3.png"        width="200"                                                 alt="The hledger-ui text user interface."></a>
-<a  href="/images/web-bcexample.png"    class="highslide" onclick="return hs.expand(this, { captionText:'The hledger-web web user interface.' })"
-><img src="images/web-bcexample.png"    width="200"                                                 alt="The hledger-web web user interface."></a>
+<style>
+/* The screenshot strip: same-sized thumbnails, each showing the top left of its image.
+   A plain block, not flex, so that like #banner it centres in the column and not beside the floated coins. */
+#screenshots { max-width:740px; margin:1em auto 0; text-align:center; font-size:0; }
+#screenshots img { width:140px; height:94px; margin:4px; vertical-align:top; object-fit:cover; object-position:left top; border-radius:4px; box-shadow:0 1px 4px #0004; }
+</style>
+<div id="screenshots">
+<a  href="/images/home-cli.png"      class="highslide" onclick="return hs.expand(this, { captionText:'The command line interface, showing the holdings report: cost basis, value and gains of investments, tracked as lots.' })"
+><img src="images/home-cli-thumb.png"      alt="The hledger command line interface, showing the holdings report."></a>
+<a  href="/images/charts/is.svg"     class="highslide" onclick="return hs.expand(this, { captionText:'Built-in charts, in the terminal, as SVG files, or in hledger-web. Here, a quarterly income statement.' })"
+><img src="images/charts/is.svg"     alt="A built-in chart of a quarterly income statement."></a>
+<a  href="/images/home-ui.png"       class="highslide" onclick="return hs.expand(this, { captionText:'The hledger-ui terminal interface, showing a balance sheet valued in USD.' })"
+><img src="images/home-ui-thumb.png"       alt="The hledger-ui terminal interface, showing a balance sheet."></a>
+<a  href="/images/home-web.png"      class="highslide" onclick="return hs.expand(this, { captionText:'The hledger-web web interface, showing a quarterly balance sheet valued in USD, with its chart.' })"
+><img src="images/home-web-thumb.png"      alt="The hledger-web web interface, showing a quarterly balance sheet with a chart."></a>
+<a  href="/images/home-web-dark.png" class="highslide" onclick="return hs.expand(this, { captionText:'hledger-web in dark mode, showing the holdings page, with gains and losses charted.' })"
+><img src="images/home-web-dark-thumb.png" alt="hledger-web in dark mode, showing the holdings page."></a>
 </div>
+<script>
+// While a screenshot is expanded: right/down arrow shows the next one, left/up the previous one, Escape closes it.
+// (Our highslide build has no keyboard support of its own.) This listens before mdbook's arrow-key page navigation, and stops it.
+window.addEventListener('keydown', function (e) {
+  const exp = window.hs && hs.getExpander();
+  if (!exp) return;
+  const anchors = Array.from(document.querySelectorAll('#screenshots a'));
+  const i = anchors.indexOf(exp.a);
+  if (i < 0) return;
+  const step = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key];
+  if (step || e.key === 'Escape') exp.close();  // (expanding another would leave this one open beneath it)
+  if (step) anchors[(i + step + anchors.length) % anchors.length].onclick();
+  else return;
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
+</script>
 <div id="quote" class="quote" title="The quote updates on the hour (or, click for another).">
   <span id="quote-text"></span> <span id="quote-author" class="quote-author"></span>
 </div>
