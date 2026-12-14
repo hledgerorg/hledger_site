@@ -263,6 +263,24 @@ to understanding Plain Text Accounting (and double entry bookkeeping):
     expenses:home care    $7
     expenses:snacks       $3
 
+; VTI shares are tracked as lots, each remembering its cost
+commodity VTI  ; lots:
+
+2025-12-05 buy shares
+    assets:checking     $-900
+    assets:brokerage    3 VTI @ $300    ; a lot of 3 shares, costing $300 each
+
+2025-12-08 buy more shares
+    assets:checking     $-640
+    assets:brokerage    2 VTI @ $320    ; a second lot
+
+2025-12-10 sell some shares             ; the oldest lots are sold first
+    assets:brokerage    -4 VTI @ $340
+    assets:checking     $1360
+    income:gains                        ; the capital gain is calculated ($-140 here)
+
+P 2025-12-12 VTI $350                   ; a market price
+
 ```
 
 This file is all you need. From it, hledger generates precise reports:
@@ -274,54 +292,59 @@ Transactions in assets:checking and subaccounts:
 2025-12-02 rent paid            ex:rent                   $-800.00       $200.00
 2025-12-03 Client payment re..  in:consulting             $1500.00      $1700.00
 2025-12-04 Grocery store        ex:groceries, ex:h..       $-64.50      $1635.50
+2025-12-05 buy shares           as:brokerage              $-900.00       $735.50
+2025-12-08 buy more shares      as:brokerage              $-640.00        $95.50
+2025-12-10 sell some shares     as:brokerage, in:g..      $1360.00      $1455.50
 ```
 ```
-$ hledger bs
-Balance Sheet 2025-12-04
+$ hledger bs -V
+Balance Sheet 2025-12-12, valued at period ends
 
-                 || 2025-12-04 
-=================++============
- Assets          ||            
------------------++------------
- assets:checking ||   $1635.50 
- assets:wallet   ||     $50.00 
------------------++------------
-                 ||   $1685.50 
-=================++============
- Liabilities     ||            
------------------++------------
------------------++------------
-                 ||          0 
-=================++============
- Net:            ||   $1685.50 
+                  || 2025-12-12 
+==================++============
+ Assets           ||            
+------------------++------------
+ assets:brokerage ||    $350.00 
+ assets:checking  ||   $1455.50 
+ assets:wallet    ||     $50.00 
+------------------++------------
+                  ||   $1855.50 
+==================++============
+ Liabilities      ||            
+------------------++------------
+------------------++------------
+                  ||          0 
+==================++============
+ Net:             ||   $1855.50 
 ```
 ```
-$ hledger is --pretty --tree --daily --row-total --average --sort-amount
-Daily Income Statement 2025-12-01..2025-12-04
+$ hledger is --pretty --tree --weekly --row-total --average --sort-amount
+Weekly Income Statement 2025-12-01..2025-12-14
 
-┌──────────────╥────────────┬────────────┬────────────┬────────────┬──────────┬─────────┐
-│              ║ 2025-12-01 │ 2025-12-02 │ 2025-12-03 │ 2025-12-04 │    Total │ Average │
-╞══════════════╬════════════╪════════════╪════════════╪════════════╪══════════╪═════════╡
-│ Revenues     ║            │            │            │            │          │         │
-├──────────────╫────────────┼────────────┼────────────┼────────────┼──────────┼─────────┤
-│ income       ║     $50.00 │          0 │   $1500.00 │          0 │ $1550.00 │ $387.50 │
-│   consulting ║          0 │          0 │   $1500.00 │          0 │ $1500.00 │ $375.00 │
-│   gifts      ║     $50.00 │          0 │          0 │          0 │   $50.00 │  $12.50 │
-├──────────────╫────────────┼────────────┼────────────┼────────────┼──────────┼─────────┤
-│              ║     $50.00 │          0 │   $1500.00 │          0 │ $1550.00 │ $387.50 │
-╞══════════════╬════════════╪════════════╪════════════╪════════════╪══════════╪═════════╡
-│ Expenses     ║            │            │            │            │          │         │
-├──────────────╫────────────┼────────────┼────────────┼────────────┼──────────┼─────────┤
-│ expenses     ║          0 │    $800.00 │          0 │     $64.50 │  $864.50 │ $216.12 │
-│   rent       ║          0 │    $800.00 │          0 │          0 │  $800.00 │ $200.00 │
-│   groceries  ║          0 │          0 │          0 │     $54.50 │   $54.50 │  $13.62 │
-│   home care  ║          0 │          0 │          0 │      $7.00 │    $7.00 │   $1.75 │
-│   snacks     ║          0 │          0 │          0 │      $3.00 │    $3.00 │   $0.75 │
-├──────────────╫────────────┼────────────┼────────────┼────────────┼──────────┼─────────┤
-│              ║          0 │    $800.00 │          0 │     $64.50 │  $864.50 │ $216.12 │
-╞══════════════╬════════════╪════════════╪════════════╪════════════╪══════════╪═════════╡
-│ Net:         ║     $50.00 │   $-800.00 │   $1500.00 │    $-64.50 │  $685.50 │ $171.38 │
-└──────────────╨────────────┴────────────┴────────────┴────────────┴──────────┴─────────┘
+┌──────────────╥──────────┬─────────┬──────────┬─────────┐
+│              ║      W49 │     W50 │    Total │ Average │
+╞══════════════╬══════════╪═════════╪══════════╪═════════╡
+│ Revenues     ║          │         │          │         │
+├──────────────╫──────────┼─────────┼──────────┼─────────┤
+│ income       ║ $1550.00 │ $140.00 │ $1690.00 │ $845.00 │
+│   consulting ║ $1500.00 │       0 │ $1500.00 │ $750.00 │
+│   gains      ║        0 │ $140.00 │  $140.00 │  $70.00 │
+│   gifts      ║   $50.00 │       0 │   $50.00 │  $25.00 │
+├──────────────╫──────────┼─────────┼──────────┼─────────┤
+│              ║ $1550.00 │ $140.00 │ $1690.00 │ $845.00 │
+╞══════════════╬══════════╪═════════╪══════════╪═════════╡
+│ Expenses     ║          │         │          │         │
+├──────────────╫──────────┼─────────┼──────────┼─────────┤
+│ expenses     ║  $864.50 │       0 │  $864.50 │ $432.25 │
+│   rent       ║  $800.00 │       0 │  $800.00 │ $400.00 │
+│   groceries  ║   $54.50 │       0 │   $54.50 │  $27.25 │
+│   home care  ║    $7.00 │       0 │    $7.00 │   $3.50 │
+│   snacks     ║    $3.00 │       0 │    $3.00 │   $1.50 │
+├──────────────╫──────────┼─────────┼──────────┼─────────┤
+│              ║  $864.50 │       0 │  $864.50 │ $432.25 │
+╞══════════════╬══════════╪═════════╪══════════╪═════════╡
+│ Net:         ║  $685.50 │ $140.00 │  $825.50 │ $412.75 │
+└──────────────╨──────────┴─────────┴──────────┴─────────┘
 ```
 in multiple formats:
 ```
@@ -330,20 +353,27 @@ Formats, input:   csv journal rules ssv timeclock timedot tsv
          output:  beancount csv fods journal json html ledger sql svg tsv txt
 ```
 ```
-$ hledger is -tDTAS -o foo.html
+$ hledger is -tWTAS -o foo.html
 ```
-<table><tr><th colspan="7" style="text-align:left"><h2>Daily Income Statement 2025-12-01..2025-12-04</h2></th></tr><tr><th></th><th>2025-12-01</th><th>2025-12-02</th><th>2025-12-03</th><th>2025-12-04</th><th>Total</th><th>Average</th></tr><tr><td colspan="7" class="account"><b>Revenues</b></td></tr><tr><td class="account">income</td><td align="right" class="amount">$50.00</td><td align="right" class="amount">0</td><td align="right" class="amount">$1500.00</td><td align="right" class="amount">0</td><td align="right" class="amount rowtotal">$1550.00</td><td align="right" class="amount rowaverage">$387.50</td></tr><tr><td class="account">  consulting</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount">$1500.00</td><td align="right" class="amount">0</td><td align="right" class="amount rowtotal">$1500.00</td><td align="right" class="amount rowaverage">$375.00</td></tr><tr><td class="account">  gifts</td><td align="right" class="amount">$50.00</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount rowtotal">$50.00</td><td align="right" class="amount rowaverage">$12.50</td></tr><tr><td style="border-top:double black" class="account"><b>Total:</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$50.00</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>0</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$1500.00</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>0</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$1550.00</b></td><td style="border-top:double black" align="right" class="amount colaverage"><b>$387.50</b></td></tr><tr><td colspan="7"> </td></tr><tr><td colspan="7" class="account"><b>Expenses</b></td></tr><tr><td class="account">expenses</td><td align="right" class="amount">0</td><td align="right" class="amount">$800.00</td><td align="right" class="amount">0</td><td align="right" class="amount">$64.50</td><td align="right" class="amount rowtotal">$864.50</td><td align="right" class="amount rowaverage">$216.12</td></tr><tr><td class="account">  rent</td><td align="right" class="amount">0</td><td align="right" class="amount">$800.00</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount rowtotal">$800.00</td><td align="right" class="amount rowaverage">$200.00</td></tr><tr><td class="account">  groceries</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount">$54.50</td><td align="right" class="amount rowtotal">$54.50</td><td align="right" class="amount rowaverage">$13.62</td></tr><tr><td class="account">  home care</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount">$7.00</td><td align="right" class="amount rowtotal">$7.00</td><td align="right" class="amount rowaverage">$1.75</td></tr><tr><td class="account">  snacks</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount">0</td><td align="right" class="amount">$3.00</td><td align="right" class="amount rowtotal">$3.00</td><td align="right" class="amount rowaverage">$0.75</td></tr><tr><td style="border-top:double black" class="account"><b>Total:</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>0</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$800.00</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>0</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$64.50</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$864.50</b></td><td style="border-top:double black" align="right" class="amount colaverage"><b>$216.12</b></td></tr><tr><td colspan="7"> </td></tr><tr><td style="border-top:double black" class="account"><b>Net:</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$50.00</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$-800.00</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$1500.00</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$-64.50</b></td><td style="border-top:double black" align="right" class="amount coltotal"><b>$685.50</b></td><td style="border-top:double black" align="right" class="amount colaverage"><b>$171.38</b></td></tr></table>
+<h3 class="report-title">Weekly Income Statement 2025-12-01..2025-12-14</h3><table><tr><th></th><th>W49</th><th>W50</th><th>Total</th><th>Average</th></tr><tr><td colspan="5" class="account"><b>Revenues</b></td></tr><tr><td class="account indent-0 depth-1">income</td><td align="right" class="amount"><span class="amount">$1550.00</span></td><td align="right" class="amount"><span class="amount">$140.00</span></td><td align="right" class="amount rowtotal"><span class="amount">$1690.00</span></td><td align="right" class="amount rowaverage"><span class="amount">$845.00</span></td></tr><tr><td class="account indent-1 depth-2">  consulting</td><td align="right" class="amount"><span class="amount">$1500.00</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount rowtotal"><span class="amount">$1500.00</span></td><td align="right" class="amount rowaverage"><span class="amount">$750.00</span></td></tr><tr><td class="account indent-1 depth-2">  gains</td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount"><span class="amount">$140.00</span></td><td align="right" class="amount rowtotal"><span class="amount">$140.00</span></td><td align="right" class="amount rowaverage"><span class="amount">$70.00</span></td></tr><tr><td class="account indent-1 depth-2">  gifts</td><td align="right" class="amount"><span class="amount">$50.00</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount rowtotal"><span class="amount">$50.00</span></td><td align="right" class="amount rowaverage"><span class="amount">$25.00</span></td></tr><tr><td class="account border-top-double"><b>Total:</b></td><td align="right" class="amount coltotal border-top-double"><b><span class="amount">$1550.00</span></b></td><td align="right" class="amount coltotal border-top-double"><b><span class="amount">$140.00</span></b></td><td align="right" class="amount coltotal border-top-double"><b><span class="amount">$1690.00</span></b></td><td align="right" class="amount colaverage border-top-double"><b><span class="amount">$845.00</span></b></td></tr><tr><td colspan="5"> </td></tr><tr><td colspan="5" class="account"><b>Expenses</b></td></tr><tr><td class="account indent-0 depth-1">expenses</td><td align="right" class="amount"><span class="amount">$864.50</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount rowtotal"><span class="amount">$864.50</span></td><td align="right" class="amount rowaverage"><span class="amount">$432.25</span></td></tr><tr><td class="account indent-1 depth-2">  rent</td><td align="right" class="amount"><span class="amount">$800.00</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount rowtotal"><span class="amount">$800.00</span></td><td align="right" class="amount rowaverage"><span class="amount">$400.00</span></td></tr><tr><td class="account indent-1 depth-2">  groceries</td><td align="right" class="amount"><span class="amount">$54.50</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount rowtotal"><span class="amount">$54.50</span></td><td align="right" class="amount rowaverage"><span class="amount">$27.25</span></td></tr><tr><td class="account indent-1 depth-2">  home care</td><td align="right" class="amount"><span class="amount">$7.00</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount rowtotal"><span class="amount">$7.00</span></td><td align="right" class="amount rowaverage"><span class="amount">$3.50</span></td></tr><tr><td class="account indent-1 depth-2">  snacks</td><td align="right" class="amount"><span class="amount">$3.00</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount rowtotal"><span class="amount">$3.00</span></td><td align="right" class="amount rowaverage"><span class="amount">$1.50</span></td></tr><tr><td class="account border-top-double"><b>Total:</b></td><td align="right" class="amount coltotal border-top-double"><b><span class="amount">$864.50</span></b></td><td align="right" class="amount coltotal border-top-double"><b><span class="amount">0</span></b></td><td align="right" class="amount coltotal border-top-double"><b><span class="amount">$864.50</span></b></td><td align="right" class="amount colaverage border-top-double"><b><span class="amount">$432.25</span></b></td></tr><tr><td colspan="5"> </td></tr><tr><td class="account border-top-double"><b>Net:</b></td><td align="right" class="amount coltotal border-top-double"><b><span class="amount">$685.50</span></b></td><td align="right" class="amount coltotal border-top-double"><b><span class="amount">$140.00</span></b></td><td align="right" class="amount coltotal border-top-double"><b><span class="amount">$825.50</span></b></td><td align="right" class="amount colaverage border-top-double"><b><span class="amount">$412.75</span></b></td></tr></table>
+
+It tracks investment lots, choosing the lots a sale takes and calculating the capital gain:
+
+```
+$ hledger print -x --lots date:2025-12-10
+2025-12-10 sell some shares  ; the oldest lots are sold first
+    assets:brokerage:{2025-12-05, $300.00}        -3 VTI {2025-12-05, $300.00} @ $340
+    assets:brokerage:{2025-12-08, $320.00}        -1 VTI {2025-12-08, $320.00} @ $340
+    assets:checking                            $1360
+    income:gains                               $-140  ; the capital gain is calculated ($-140 here)
+```
 
 It can check that your data is correct, in many ways:
 
 ```
 $ hledger check --strict
-hledger: Error: /Users/simon/.hledger.journal:4:
-  | 2025-12-01 declare starting balances
-4 |     equity                                    $-1000
-  |                                               ^^^^^^
-  |     assets:checking                            $1000  ; the assets:checking account started with $1000
-  |     assets:wallet                                 $0  ; the assets:wallet account started empty
+hledger: Error: /Users/simon/.hledger.journal:42:
+42 | P 2025-12-12 VTI $350
 
 Strict commodity checking is enabled, and
 commodity "$" has not been declared.

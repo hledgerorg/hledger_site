@@ -117,3 +117,8 @@ summary {
 #mdbook-sidebar .chapter-link-wrapper > span:hover {
   color: var(--sidebar-active);
 }
+
+/* hledger's html reports (eg on the home page) mark total rows with this class. */
+.border-top-double {
+  border-top: 3px double;
+}
