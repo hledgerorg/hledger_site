@@ -174,7 +174,7 @@ table h2 { margin-top: 0.5em; }
 <style>
 /* The screenshot strip: same-sized thumbnails, each showing the top left of its image.
    A plain block, not flex, so that like #banner it centres in the column and not beside the floated coins. */
-#screenshots { max-width:740px; margin:1em auto 0; text-align:center; font-size:0; }
+#screenshots { max-width:740px; margin:1rem auto 1.5rem; text-align:center; font-size:0; }
 #screenshots img { width:140px; height:94px; margin:4px; vertical-align:top; object-fit:cover; object-position:left top; border-radius:4px; box-shadow:0 1px 4px #0004; }
 </style>
 <div id="screenshots">
