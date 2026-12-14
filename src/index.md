@@ -14,6 +14,10 @@
   margin: 1em 1em;
   float: right;
 }
+/* The coins take their space on the right, but text doesn't wrap around them (their float shape is empty),
+   so the title, tagline, banner, screenshots and quote all centre in the content area, overlapping the coins if need be. */
+#coins { shape-outside: inset(50%); }
+#heading, #banner, #screenshots, #quote { position:relative; }  /* (positioned, so drawn in front of the coins) */
 @media (max-width: 500px) {
   .content h1 { font-size:20vw; }
   .responsive-image {
@@ -23,11 +27,12 @@
       margin: 1em auto;
   }
 }
+#heading { text-align:center; }
 #tagline {
   font-size:xx-large;
   text-align:center;
   margin:0 0 0.5em;
-  display:grid;
+  display:inline-grid;  /* (inline, so like text it centres in the content area, not beside the coins) */
 }
 #tagline > span {
   grid-area:1 / 1;
@@ -207,6 +212,7 @@ window.addEventListener('keydown', function (e) {
 
 <br>
 <br>
+<div style="clear:both"></div>
 
 ----
 
