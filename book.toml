@@ -33,6 +33,7 @@ additional-js = [
   "js/jquery-1.11.0.min.js",
   "js/site.js",
   "js/quotes.js",
+  "js/keys.js",
 ]
 no-section-label = true
 git-repository-url = "https://github.com/hledgerorg/hledger_site"

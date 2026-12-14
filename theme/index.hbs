@@ -75,11 +75,14 @@
         <div id="mdbook-help-popup">
             <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
             <div>
-                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <!-- hledger customisation: our keys, from js/keys.js -->
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to step through pages</p>
+                <p>Press <kbd>s</kbd> to show or hide the sidebar</p>
                 {{#if search_enabled}}
-                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>f</kbd> or <kbd>/</kbd> to search the site</p>
                 {{/if}}
-                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>t</kbd> to change the theme</p>
+                <p>Press <kbd>h</kbd> or <kbd>?</kbd> to show or hide this help</p>
                 <p>Press <kbd>Esc</kbd> to hide this help</p>
             </div>
         </div>
@@ -153,12 +156,12 @@
                     <div class="left-buttons">
                         <!-- hledger customisation -->
                         <a href="https://github.com/hledgerorg/hledger_site/commits/master" accesskey="2" title="what's new"></a>
-                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents (s)" aria-label="Toggle Table of Contents" aria-keyshortcuts="s" aria-controls="mdbook-sidebar">
                             {{fa "solid" "bars"}}
                         </label>
                         <!-- hledger customisation: accesskey that clicks the label to trigger full sidebar toggle -->
                         <button id="mdbook-sidebar-accesskey" style="display:none" accesskey="s" onclick="document.getElementById('mdbook-sidebar-toggle').click()"></button>
-                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list" accesskey="t">
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme (t)" aria-label="Change theme" aria-keyshortcuts="t" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list" accesskey="t">
                             {{fa "solid" "paintbrush"}}
                         </button>
                         <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
@@ -170,7 +173,7 @@
                             <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
                         </ul>
                         {{#if search_enabled}}
-                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search. (Shortkey: f)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar" accesskey="f">
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (f or /)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="f /" aria-controls="mdbook-searchbar" accesskey="f">
                             {{fa "solid" "magnifying-glass"}}
                         </button>
                         {{/if}}

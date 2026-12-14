@@ -491,7 +491,13 @@ Toggle the useful navigation sidebar, with the three-lines button at top of page
 </li>
 <li> 
 
-[Access keys](https://en.wikipedia.org/wiki/Access_key#Access_in_different_browsers) available:
+Keyboard shortcuts:
+**h** or **?** help,
+**s** sidebar,
+**f** or **/** find,
+**t** theme,
+**left** or **right** arrow to step through pages. \
+[Access keys](https://en.wikipedia.org/wiki/Access_key#Access_in_different_browsers) also available:
 **1** home,
 **2** changes,
 **s** sidebar,
@@ -499,8 +505,7 @@ Toggle the useful navigation sidebar, with the three-lines button at top of page
 **f** find,
 **p** print,
 **r** repo,
-**e** edit. \
-You can also press the **left** or **right** arrow keys to step through pages.
+**e** edit.
 
 </li>
 <li>
