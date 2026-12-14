@@ -67,6 +67,13 @@ use-boolean-and = true
 heading-split-level = 4
 # copy-js = true
 
+# Leave the release notes and old news pages out of the search index, which was over mdbook's 10MB warning size.
+# (Keys are chapter paths as in SUMMARY.md; pages not listed there, like CHANGES-*.md, are not indexed anyway.)
+[output.html.search.chapter]
+#"relnotes.md" = { enable = false }
+"relnotes199.md" = { enable = false }
+"news.md" = { enable = false }
+
 [output.html.redirect]
 "/BENCHMARKS.html" = "PERFORMANCE.html"
 # "/appendices/bibliography.html" = "https://rustc-dev-guide.rust-lang.org/appendix/bibliography.html"
