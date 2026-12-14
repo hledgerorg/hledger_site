@@ -38,7 +38,7 @@ $ hledger -f examples/hbcexample.journal is -M -p 2026 cur:USD --chart --view
 
 And to collect several reports and charts into one page, use the `run` command with `--view`, eg
 `hledger run --view -- bs -M --chart -- is -M --chart`.
-Here is [a page of example charts](charts-demo.html) made that way, from `examples/bcexample.journal`,
+Here is [a page of example charts](charts-demo.html) made that way, from `examples/hbcexample.journal`,
 each with its command and (under Report details) its report.
 
 hledger-web shows the same charts, above the report on its All accounts, Balance sheet, Income statement,
