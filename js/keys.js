@@ -1,6 +1,6 @@
 // Site-wide keyboard shortcuts, like hledger-web's where they apply (installed via book.toml's additional-js):
 // s toggles the sidebar, f or / finds (focuses the search field), t opens the theme menu, h or ? toggles the help,
-// and the other accesskeys of theme/index.hbs work as plain keys too: 1 home, 2 what's new, p print, r repo, e edit this page.
+// and the data-key links of theme/index.hbs follow their keys: 1 home, 2 site changes, r repo, e edit this page.
 // mdbook's own keys still work: left and right arrows step through pages, Escape closes things.
 // The keys do nothing while typing in a field, or with Ctrl, Alt or Cmd; while the help is open, only h, ? and Escape work.
 // This listens before mdbook's handlers (which use s for search), and stops them seeing the keys it uses.
@@ -29,8 +29,8 @@
     return true;
   }
 
-  // Keys that follow the like-numbered accesskey links in the menu bar.
-  const LINK_KEYS = ['1', '2', 'p', 'r', 'e'];
+  // Keys that follow the menu bar's links with a matching data-key.
+  const LINK_KEYS = ['1', '2', 'r', 'e'];
 
   window.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
@@ -51,7 +51,7 @@
     } else if (e.key === 'f' || e.key === '/') {
       done = find();
     } else if (LINK_KEYS.includes(e.key)) {
-      const link = document.querySelector('a[accesskey="' + e.key + '"]');
+      const link = document.querySelector('a[data-key="' + e.key + '"]');
       if (link) { link.click(); done = true; }
     }
     if (done) {

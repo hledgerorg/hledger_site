@@ -82,8 +82,8 @@
                 <p>Press <kbd>f</kbd> or <kbd>/</kbd> to search the site</p>
                 {{/if}}
                 <p>Press <kbd>t</kbd> to change the theme</p>
-                <p>Press <kbd>1</kbd> for the home page, <kbd>2</kbd> for what's new</p>
-                <p>Press <kbd>p</kbd> to print, <kbd>r</kbd> for the git repository, <kbd>e</kbd> to edit this page</p>
+                <p>Press <kbd>1</kbd> for the home page, <kbd>2</kbd> for site changes</p>
+                <p>Press <kbd>r</kbd> for the git repository, <kbd>e</kbd> to edit this page</p>
                 <p>Press <kbd>h</kbd> or <kbd>?</kbd> to show or hide this help</p>
                 <p>Press <kbd>Esc</kbd> to hide this help</p>
             </div>
@@ -157,13 +157,11 @@
                 <div id="mdbook-menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
                         <!-- hledger customisation -->
-                        <a href="https://github.com/hledgerorg/hledger_site/commits/master" accesskey="2" title="what's new"></a>
+                        <a href="https://github.com/hledgerorg/hledger_site/commits/master" data-key="2" title="site changes"></a>
                         <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents (s)" aria-label="Toggle Table of Contents" aria-keyshortcuts="s" aria-controls="mdbook-sidebar">
                             {{fa "solid" "bars"}}
                         </label>
-                        <!-- hledger customisation: accesskey that clicks the label to trigger full sidebar toggle -->
-                        <button id="mdbook-sidebar-accesskey" style="display:none" accesskey="s" onclick="document.getElementById('mdbook-sidebar-toggle').click()"></button>
-                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme (t)" aria-label="Change theme" aria-keyshortcuts="t" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list" accesskey="t">
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme (t)" aria-label="Change theme" aria-keyshortcuts="t" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
                             {{fa "solid" "paintbrush"}}
                         </button>
                         <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
@@ -175,7 +173,7 @@
                             <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
                         </ul>
                         {{#if search_enabled}}
-                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (f or /)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="f /" aria-controls="mdbook-searchbar" accesskey="f">
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (f or /)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="f /" aria-controls="mdbook-searchbar">
                             {{fa "solid" "magnifying-glass"}}
                         </button>
                         {{/if}}
@@ -183,22 +181,22 @@
 
                     <!-- hledger customisation: linked menu title -->
                     <h1 class="menu-title">
-                        <a href="/" title="hledger home" accesskey="1" style="text-decoration:none; color:inherit;">{{ book_title }}</a>
+                        <a href="/" title="hledger home" data-key="1" style="text-decoration:none; color:inherit;">{{ book_title }}</a>
                     </h1>
 
                     <div class="right-buttons">
                         {{#if print_enable}}
-                        <a href="{{ path_to_root }}print.html" title="Print this book" aria-label="Print this book" accesskey="p">
+                        <a href="{{ path_to_root }}print.html" title="Print this book" aria-label="Print this book">
                             {{fa "solid" "print" "print-button"}}
                         </a>
                         {{/if}}
                         {{#if git_repository_url}}
-                        <a href="{{git_repository_url}}" title="Git repository" aria-label="Git repository" accesskey="r">
+                        <a href="{{git_repository_url}}" title="Git repository" aria-label="Git repository" data-key="r">
                             {{fa git_repository_icon_class git_repository_icon}}
                         </a>
                         {{/if}}
                         {{#if git_repository_edit_url}}
-                        <a href="{{git_repository_edit_url}}" title="Suggest an edit" aria-label="Suggest an edit" rel="edit" accesskey="e">
+                        <a href="{{git_repository_edit_url}}" title="Suggest an edit" aria-label="Suggest an edit" rel="edit" data-key="e">
                             {{fa "solid" "pencil" "git-edit-button"}}
                         </a>
                         {{/if}}

@@ -527,43 +527,12 @@ Would you like to help ?
 
 ### Site tips
 
-<ul>
-<li> 
-
-Toggle the useful navigation sidebar, with the three-lines button at top of page, or the **s** access key.
-
-</li>
-<li> 
-
-Keyboard shortcuts:
-**h** or **?** help,
-**s** sidebar,
-**f** or **/** find,
-**t** theme,
-**left** or **right** arrow to step through pages. \
-[Access keys](https://en.wikipedia.org/wiki/Access_key#Access_in_different_browsers) also available:
-**1** home,
-**2** changes,
-**s** sidebar,
-**t** theme,
-**f** find,
-**p** print,
-**r** repo,
-**e** edit.
-
-</li>
-<li>
-
-For quicker browsing, configure these bookmark keywords in your browser.
-
-<details><summary> Show: </summary>
-
-- **h** PAGE  -> `https://hledger.org/PAGE.html`
-- **hm** TOPIC -> `https://hledger.org/hledger.html#TOPIC`
-- **hs** TOPIC -> `https://hledger.org/?search=TOPIC`
-- **hi** NUM   -> `https://github.com/hledgerorg/hledger/issues/NUM`
-- **hinew**  -> `https://github.com/hledgerorg/hledger/issues/new`
-</details>
-</li>
-</ul>
-
+- Use the three-lines button at top left, or the **s** key, to toggle the navigation sidebar.
+- Press **h** or **?** to see keyboard shortcuts:
+  **s** sidebar, **f** find, **left** or **right** to navigate, etc.
+- Configure browser bookmark keywords for fast lookups:
+  - h PAGE   -> `https://hledger.org/PAGE.html`
+  - hm TOPIC -> `https://hledger.org/hledger.html#TOPIC`
+  - hs TOPIC -> `https://hledger.org/?search=TOPIC`
+  - hi NUM   -> `https://github.com/hledgerorg/hledger/issues/NUM`
+  - hinew    -> `https://github.com/hledgerorg/hledger/issues/new`
