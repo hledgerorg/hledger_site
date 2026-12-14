@@ -22,8 +22,9 @@
   }
 
   // mdbook's help opens with ? and closes with Escape (both handled on document); these send it those keys.
+  // Dispatched from body, not document, because mdbook's book.js reads the event target's classList.
   function helpSend(key) {
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true, cancelable: true }));
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true, cancelable: true }));
     return true;
   }
 
