@@ -73,6 +73,14 @@ heading-split-level = 4
 #"relnotes.md" = { enable = false }
 "relnotes199.md" = { enable = false }
 "news.md" = { enable = false }
+# Leave out the developer specs, which crowd user docs out of the results.
+# (PLAN-*.md and NOTE-*.md are not in SUMMARY.md, so not indexed.)
+"SPEC-journal.md" = { enable = false }
+"SPEC-finalising.md" = { enable = false }
+"SPEC-special-postings.md" = { enable = false }
+"SPEC-lots.md" = { enable = false }
+"SPEC-holdings.md" = { enable = false }
+"SPEC-print.md" = { enable = false }
 
 [output.html.redirect]
 "/BENCHMARKS.html" = "PERFORMANCE.html"
