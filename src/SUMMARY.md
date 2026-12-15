@@ -101,7 +101,7 @@
   - [Start tracking lots](start-tracking-lots.md)
   - [Other lot events](lot-events.md)
   - [Tracking investments by hand](investments.md)
-  - [Calculate unrealized gain](gain.md)
+  - [Calculate gain by hand](gain.md)
   - [Calculate return on investment](roi.md)
 - [Time tracking]()
   - [Converting time to money](time-to-money.md)
