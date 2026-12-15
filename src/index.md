@@ -175,9 +175,17 @@ table h2 { margin-top: 0.5em; }
 /* The screenshot strip: same-sized thumbnails, each showing the top left of its image.
    A plain block, not flex, so that like #banner it centres in the column and not beside the floated coins. */
 #screenshots { max-width:740px; margin:1rem auto 1.5rem; text-align:center; font-size:0; }
-#screenshots img { width:140px; height:94px; margin:4px; vertical-align:top; object-fit:cover; object-position:left top; border-radius:4px; box-shadow:0 1px 4px #0004; }
+#screenshots a { position:relative; display:inline-block; }
+#screenshots .tour-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:38px; height:38px; line-height:38px;
+  border-radius:50%; background:#000a; color:#fff; font-size:18px; text-indent:3px; pointer-events:none; }
+#tour-overlay { position:fixed; inset:0; z-index:1000; background:#000c; display:flex; align-items:center; justify-content:center; }
+#tour-overlay[hidden] { display:none; }
+#tour-player { width:min(96vw, 1200px); }
+#screenshots img { width:114px; height:76px; margin:4px; vertical-align:top; object-fit:cover; object-position:left top; border-radius:4px; box-shadow:0 1px 4px #0004; }
 </style>
 <div id="screenshots">
+<a  href="/demos/tour.cast" id="tour-tile" title="Play a short tour of hledger in the terminal" onclick="return showTour()"
+><img src="images/tour-poster.svg" alt="A short tour of hledger in the terminal (play it)."><span class="tour-play" aria-hidden="true">▶</span></a>
 <a  href="/images/home-cli.png"      class="highslide" onclick="return hs.expand(this, { captionText:'The command line interface, showing the holdings report: cost basis, value and gains of investments, tracked as lots.' })"
 ><img src="images/home-cli-thumb.png"      alt="The hledger command line interface, showing the holdings report."></a>
 <a  href="/images/charts/is.svg"     class="highslide" onclick="return hs.expand(this, { captionText:'Built-in charts, in the terminal, as SVG files, or in hledger-web. Here, a quarterly income statement.' })"
@@ -189,6 +197,48 @@ table h2 { margin-top: 0.5em; }
 <a  href="/images/home-web-dark.png" class="highslide" onclick="return hs.expand(this, { captionText:'hledger-web in dark mode, showing the holdings page, with gains and losses charted.' })"
 ><img src="images/home-web-dark-thumb.png" alt="hledger-web in dark mode, showing the holdings page."></a>
 </div>
+<div id="tour-overlay" hidden><div id="tour-player"></div></div>
+<script>
+// The tour: an asciinema cast (made by `just tour` in the hledger repo), played in an overlay.
+// The player's files are loaded on first use. Escape or a click outside the player closes it.
+let tourPlayer;
+function showTour() {
+  const overlay = document.getElementById('tour-overlay');
+  function play() {
+    tourPlayer = AsciinemaPlayer.create('/demos/tour.cast', document.getElementById('tour-player'),
+      { autoPlay: true, fit: 'width', theme: 'asciinema', poster: 'npt:0:1' });
+    overlay.hidden = false;
+    const el = document.querySelector('#tour-player .ap-wrapper');
+    if (el) el.focus();  // so the player gets keys like space (pause) and arrows (seek)
+  }
+  if (window.AsciinemaPlayer) play();
+  else {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = '/asciinema/asciinema-player.css';
+    document.head.appendChild(css);
+    const js = document.createElement('script');
+    js.src = '/asciinema/asciinema-player.min.js'; js.onload = play;
+    document.head.appendChild(js);
+  }
+  return false;
+}
+function hideTour() {
+  if (tourPlayer) { tourPlayer.dispose(); tourPlayer = null; }
+  document.getElementById('tour-overlay').hidden = true;
+}
+document.getElementById('tour-overlay').addEventListener('click', function (e) {
+  if (!document.getElementById('tour-player').contains(e.target)) hideTour();
+});
+// While the tour is shown, Escape closes it, and keys aimed outside the player do nothing.
+// (Keys aimed at the player are left to it; js/keys.js and theme/book.js ignore those.)
+window.addEventListener('keydown', function (e) {
+  if (document.getElementById('tour-overlay').hidden) return;
+  if (e.key === 'Escape') hideTour();
+  else if (document.getElementById('tour-player').contains(e.target)) return;
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
+</script>
 <script>
 // While a screenshot is expanded: right/down arrow shows the next one, left/up the previous one, Escape closes it.
 // (Our highslide build has no keyboard support of its own.) This listens before mdbook's arrow-key page navigation, and stops it.

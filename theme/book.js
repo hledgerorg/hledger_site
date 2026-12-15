@@ -31,6 +31,10 @@ function mdbook_something_else_has_focus(e) {
     if (target.classList.contains('checkbox-img')) {
         return false;
     }
+    // hledger customisation: also an asciinema player (eg the home page's tour), which has its own keys.
+    if (target.closest && target.closest('.ap-wrapper')) {
+        return true;
+    }
     return /^(?:input|select|textarea)$/i.test(target.nodeName);
 }
 

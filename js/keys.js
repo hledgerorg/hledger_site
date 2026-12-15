@@ -2,7 +2,7 @@
 // s toggles the sidebar, f or / finds (focuses the search field), t opens the theme menu, h or ? toggles the help,
 // and the data-key links of theme/index.hbs follow their keys: 1 home, 2 site changes, r repo, e edit this page.
 // mdbook's own keys still work: left and right arrows step through pages, Escape closes things.
-// The keys do nothing while typing in a field, or with Ctrl, Alt or Cmd; while the help is open, only h, ? and Escape work.
+// The keys do nothing while typing in a field, in an asciinema player, or with Ctrl, Alt or Cmd; while the help is open, only h, ? and Escape work.
 // This listens before mdbook's handlers (which use s for search), and stops them seeing the keys it uses.
 (function () {
   function click(id) {
@@ -34,7 +34,7 @@
 
   window.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable], .ap-wrapper')) return;
     const help = document.getElementById('mdbook-help-container');
     const helpOpen = !!help && getComputedStyle(help).display !== 'none';
     let done = false;
