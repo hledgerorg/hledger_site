@@ -278,7 +278,11 @@ or import data from banks and other places.
 
 hledger is Free Software created by [Simon Michael](https://joyful.com) and [contributors](CREDITS.md),
 supported and improving continuously since its first release in 2007.
-You can read more about it at **[Why hledger ?](why.md)** and **[FAQ](faq.md)**.
+
+- **[FAQs](faq.md)**, such as [Why hledger ?](why.md)
+- **[Install](install.md)** - quickly get hledger installed.
+- **[Docs](doc.md)** - many learning resources.
+- **[Support](support.md)** - get help, or give feedback.
 
 ### A quick example
 
@@ -556,14 +560,6 @@ with base url http://127.0.0.1:5000
 This server will exit after 2m with no browser windows open (or press ctrl-c)
 Opening web browser...
 ```
-
-### Get started
-
-Try it for yourself:
-
-- **[Install](install.md)** - quickly get hledger installed. Here are [release notes](relnotes.md).
-- **[Docs](doc.md)** - many learning resources. **[hledger by example](hbe.md)** is another good place to start.
-- **[Support](support.md)** - ask questions or share feedback.
 
 ### Get involved
 
