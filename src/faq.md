@@ -45,12 +45,12 @@ The <https://hledger.org> home page gives a quick tour.
 
 hledger aims to be:
 
-- **Dependable** - your data stays local, private, version-controlled and future-proof, and features work as you'd expect.
-- **Fast and light-weight** - starts instantly, processes thousands of transactions per second; a single executable, with no database or configuration needed.
-- **Versatile** - track money, investments, cryptocurrencies, time or any commodity, for personal, business or institutional accounting.
-- **Easy to understand and use** - simple core concepts, and several UIs.
-- **Scripting and automation friendly** - plain text data formats, command line interfaces, CSV and JSON support.
-- **Actively maintained** - regular releases since 2008 (quarterly since 2017), extensive documentation, active support and community.
+- Dependable - your data stays local, private, version-controlled and future-proof, and features work as you'd expect.
+- Fast and light-weight - starts instantly, processes thousands of transactions per second; a single executable, with no database or configuration needed.
+- Versatile - track money, investments, cryptocurrencies, time or any commodity, for personal, business or institutional accounting.
+- Easy to understand and use - simple core concepts, and several UIs.
+- Scripting and automation friendly - plain text data formats, command line interfaces, CSV and JSON support.
+- Actively maintained - regular releases since 2008 (quarterly since 2017), extensive documentation, active support and community.
 
 More: [Why hledger ?](why.md)
 
@@ -83,8 +83,8 @@ More: [How is it different from traditional accounting software ?](why.md#how-is
 
 ### How is it different from other plain text accounting apps ?
 
-hledger has for many years been the most actively developed and supported PTA app.
-It tries to also be the easiest to use, most robust, and best documented.
+hledger aims to be the easiest to use, most robust, and best documented PTA app,
+and has been one of the most actively developed and supported for many years.
 More: [hledger and Ledger](ledger.md), [hledger and Beancount](beancount.md), and [HLEDGER AND OTHER SOFTWARE](#hledger-and-other-software) below.
 
 ### What problems does hledger solve ?
