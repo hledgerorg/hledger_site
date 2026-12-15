@@ -23,7 +23,7 @@ Single executable, no database, no configuration required.
 
 **Scripting and automation friendly** - Plain text data formats, command line interfaces, CSV and JSON support.
 
-**Actively maintained** - New releases quarterly since 2008, extensive documentation, active support and community.
+**Actively maintained** - Regular releases since 2008 (quarterly since 2017), extensive documentation, active support and community.
 
 ## How is it different from traditional accounting software ?
 
@@ -278,7 +278,7 @@ hledger is not yet ..
 
 - easy for completely non-technical people to install and use without help
 - easy to use on a phone
-- equipped with mature, polished GUIs, or easy charts
+- equipped with mature, polished GUIs
 - able to download directly from banks and financial institutions
 - masterable in a day (or a week..)
 

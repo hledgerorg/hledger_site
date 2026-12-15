@@ -277,9 +277,9 @@ You can enter data with your favorite text editor, or use a UI,
 or import data from banks and other places.
 
 hledger is Free Software created by [Simon Michael](https://joyful.com) and [contributors](CREDITS.md),
-supported and improving continuously since its first release in 2007.
+supported and improving continuously since its first release in 2008.
 
-- **[FAQs](faq.md)**, such as [Why hledger ?](why.md)
+- **[Why hledger ?](faq.md#why-hledger)** and other **[FAQs](faq.md)**
 - **[Install](install.md)** - quickly get hledger installed.
 - **[Docs](doc.md)** - many learning resources.
 - **[Support](support.md)** - get help, or give feedback.
