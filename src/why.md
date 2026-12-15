@@ -90,7 +90,7 @@ hledger can:
 - show account hierarchies and subaccounts
 - show transactions affecting any account with running balances
 - make balance sheets, cashflow reports, income statements
-- show simple bar charts by period
+- chart balances, balance changes, account registers and investment holdings over time, in the terminal, as SVG or HTML, or in the web UI
 - show purchase costs/selling prices and market values in any currency
 - calculate rates of return for investments
 - make reports from timeclock, timedot, or CSV/SSV/TSV files
