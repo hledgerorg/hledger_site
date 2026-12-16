@@ -10,6 +10,14 @@
   font-style: italic;
 }
 
+/* A table of contents made by mdbook-toc (from a <!-- toc --> comment), inside <div class="pagetoc">:
+   sections in bold with their headings below, in columns when there's room. */
+.pagetoc > ul { columns: 22em; column-gap: 2em; padding-left: 1em; }
+.pagetoc > ul > li { break-inside: avoid; margin-bottom: 0.6em; }
+.pagetoc > ul > li > a { font-weight: bold; }
+.pagetoc ul ul { padding-left: 1.2em; }
+.content .pagetoc a[href] { white-space: normal; }
+
 .docversions a.displayed {
   font-weight:bold;
   background-color:red;

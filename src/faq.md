@@ -1,21 +1,12 @@
 # Frequently Asked Questions
 
-Quick table of contents:
+All the questions:
 
-- [WHY HLEDGER](#why-hledger)
-- [ACCOUNTING](#accounting)
-- [THE HLEDGER PROJECT](#the-hledger-project)
-- [HLEDGER AND PLAIN TEXT ACCOUNTING](#hledger-and-plain-text-accounting)
-- [HLEDGER AND OTHER SOFTWARE](#hledger-and-other-software)
-- [GETTING STARTED](#getting-started)
-- [JOURNALS](#journals)
-- [CSV](#csv)
-- [REPORTING](#reporting)
-- [CUSTOMISING](#customising)
-- [SCRIPTING](#scripting)
-- [HLEDGER-UI](#hledger-ui)
+<div class="pagetoc">
 
-The full TOC is in the site sidebar to the left; to open it, click the three-line button above.
+<!-- toc -->
+
+</div>
 
 <!--
 Here are a few VFAQs:

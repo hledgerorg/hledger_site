@@ -13,6 +13,12 @@ use-default-preprocessors = true
 
 [preprocessor.links]
 
+# Replaces a <!-- toc --> comment with a table of contents of the page's headings (h2 and h3).
+[preprocessor.toc]
+command = "mdbook-toc"
+renderer = ["html"]
+max-level = 3
+
 [output.html]
 theme = "theme"
 # default-theme = "light"
