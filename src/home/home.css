@@ -124,13 +124,29 @@
   font-style:italic;
   font-size:90%;
   cursor:pointer;
-  transition: opacity 0.5s ease;  /* keep in sync with HOURLY_FADE_MS in js/quotes.js */
+  transition: opacity 0.5s ease;  /* keep in sync with FADE_MS in js/quotes.js */
 }
 .quote-author { white-space:nowrap; }
 
+/* The rotating quote, closing the page: between short rules,
+   with a caption saying how to see another (shown by js/quotes.js, since that needs JS). */
+#quote-box { margin:3em 0 1em; text-align:center; }
+#quote-box::before, #quote-box::after { content:""; display:block; width:8em; margin:0 auto 1.5em; border-top:1px solid; opacity:0.25; }
+#quote-box::after { margin:1.5em auto 0; }
+#quote { font-size:100%; }
+#quote-caption { margin-top:0.8em; font-size:80%; opacity:0.6; cursor:pointer; }
+
 /* A few fixed quotes about reliability, side by side when there's room. */
 #endorsements { display:flex; flex-wrap:wrap; justify-content:center; gap:0 2em; margin:1.5em 0; }
-#endorsements .quote { flex:1 1 14em; max-width:22em; padding:0; margin:0.5em 0; cursor:auto; }
+/* short rules above and below, like the one above #quote-box (here full-width flex items, drawn by a gradient) */
+#endorsements::before, #endorsements::after {
+  content:""; flex:0 0 100%; height:1px; opacity:0.25;
+  background:linear-gradient(to right, transparent calc(50% - 4em), currentColor calc(50% - 4em),
+                                       currentColor calc(50% + 4em), transparent calc(50% + 4em));
+}
+#endorsements::before { margin-bottom:1em; }
+#endorsements::after  { margin-top:1em; }
+#endorsements .quote { flex:1 1 14em; max-width:22em; padding:0; margin:0.5em 0; font-size:100%; cursor:auto; }
 .quote em { font-style:normal; }
 .quote ul { display:table; margin:0.3em auto; padding-left:1.2em; text-align:left; }
 

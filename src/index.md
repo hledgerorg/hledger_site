@@ -78,9 +78,9 @@ hledger is Free Software created by [Simon Michael](https://joyful.com) and [con
 supported and improving continuously since its first release in 2008.
 
 <div id="endorsements">
-<div class="quote">I’m not encountering hledger bugs. It’s just one of the most solid things I’ve ever used. <span class="quote-author">-- Aankhen</span></div>
-<div class="quote">I have found [hledger] to be completely free of output error throughout an entire year of bookkeeping for my small business. <span class="quote-author">-- Christopher Gagnon</span></div>
-<div class="quote">I haven't noticed any bugs that affect me in years of using it. <span class="quote-author">-- JuniperMesos</span></div>
+<div class="quote"><span class="quote-text">I’m not encountering hledger bugs. It’s just one of the most solid things I’ve ever used.</span> <span class="quote-author">-- Aankhen</span></div>
+<div class="quote"><span class="quote-text">I have found [hledger] to be completely free of output error throughout an entire year of bookkeeping for my small business.</span> <span class="quote-author">-- Christopher Gagnon</span></div>
+<div class="quote"><span class="quote-text">I haven't noticed any bugs that affect me in years of using it.</span> <span class="quote-author">-- JuniperMesos</span></div>
 </div>
 
 ### A quick example
@@ -346,11 +346,6 @@ You can try a read-only instance with more complex data at **[demo.hledger.org](
 
 <div class="shot"><a class="highslide" href="/images/home-web.png" onclick="return hs.expand(this, { captionText:'The hledger-web web interface, showing a quarterly balance sheet valued in USD, with its chart.' })"><img src="images/home-web-thumb.png" alt="The hledger-web web interface, showing a quarterly balance sheet with a chart."></a></div>
 
-<div id="quote" class="quote" title="The quote updates on the hour (or, click for another).">
-  <span id="quote-text"></span> <span id="quote-author" class="quote-author"></span>
-  <noscript>Thank you for this remarkably beautiful and useful tool. <span class="quote-author">-- yse</span></noscript>
-</div>
-
 ### Get involved
 
 Would you like to help ?
@@ -372,3 +367,12 @@ Would you like to help ?
   - hs TOPIC -> `https://hledger.org/?search=TOPIC`
   - hi NUM   -> `https://github.com/hledgerorg/hledger/issues/NUM`
   - hinew    -> `https://github.com/hledgerorg/hledger/issues/new`
+
+<div id="quote-box">
+<div id="quote" class="quote" title="The quote changes every hour; click for another.">
+  <span id="quote-text" class="quote-text"></span> <span id="quote-author" class="quote-author"></span>
+  <noscript><span class="quote-text">Thank you for this remarkably beautiful and useful tool.</span> <span class="quote-author">-- yse</span></noscript>
+</div>
+<div id="quote-caption" hidden>From hledger users &middot; click for another</div>
+</div>
+

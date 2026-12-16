@@ -75,9 +75,12 @@ function showQuote(n) {
   }
 }
 
-// Fade duration in ms for the hourly quote change; keep in sync with the
+// Fade duration in ms when the quote changes; keep in sync with the
 // .quote opacity transition in src/home/home.css.
-const HOURLY_FADE_MS = 500;
+const FADE_MS = 500;
+
+// With reduced motion, quotes change without fading.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Show the current hourly quote instantly, and schedule an update on the next hour.
 function updateQuote() {
@@ -89,20 +92,24 @@ function updateQuote() {
   }
 }
 
-// Fade to the current hourly quote, and schedule an update on the next hour.
-function fadeToHourlyQuote() {
+// Fade out the quote, show the quote at the given index, and fade it back in.
+function fadeToQuote(n) {
   const quoteel = document.querySelector('#quote');
-  if (quoteel) {
-    quoteel.style.opacity = '0';
-    setTimeout(() => {
-      showQuote(getHourlyQuoteIndex());
-      quoteel.style.opacity = '1';
-    }, HOURLY_FADE_MS);
-    scheduleNextQuoteUpdate();
-  }
+  if (!quoteel) return;
+  if (reducedMotion) { showQuote(n); return; }
+  quoteel.style.opacity = '0';
+  setTimeout(() => {
+    showQuote(n);
+    quoteel.style.opacity = '1';
+  }, FADE_MS);
 }
 
-// Schedule a quote update on the next hour.
+// Fade to the current hourly quote.
+function fadeToHourlyQuote() {
+  fadeToQuote(getHourlyQuoteIndex());
+}
+
+// Schedule a quote update on the next hour, and every hour after that.
 function scheduleNextQuoteUpdate() {
   // Calculate milliseconds until next hour
   const now = new Date();
@@ -116,12 +123,18 @@ function scheduleNextQuoteUpdate() {
 }
 
 // On page load, show the current hourly quote, and start an hourly updater.
-// Clicking the quote shows a random one.
+// Clicking the quote, or its caption (which is shown only now, since it needs JS), fades to a random one.
 document.addEventListener('DOMContentLoaded', () => {
   const quoteel = document.querySelector('#quote');
   if (quoteel) {
     updateQuote();
-    quoteel.addEventListener('click', () => showQuote(getRandomQuoteIndex()));
+    const another = () => fadeToQuote(getRandomQuoteIndex());
+    quoteel.addEventListener('click', another);
+    const captionel = document.querySelector('#quote-caption');
+    if (captionel) {
+      captionel.hidden = false;
+      captionel.addEventListener('click', another);
+    }
   }
 });
 
