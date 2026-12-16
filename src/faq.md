@@ -32,8 +32,6 @@ Here are a few VFAQs:
 
 ## WHY HLEDGER
 
-<!-- These summarise sections of why.md; keep them in sync. -->
-
 ### What's hledger ?
 
 Free, user-friendly accounting software, for tracking money, investments, time, or any other commodity
@@ -41,70 +39,20 @@ with [double-entry bookkeeping](accounting.md) and plain text files.
 It's one of the most popular [plain text accounting](https://plaintextaccounting.org) apps.
 The <https://hledger.org> home page gives a quick tour.
 
+<!-- Anchors of the questions that moved to why.md, kept for old links. -->
+<a name="what-can-hledger-do-for-me-"></a>
+<a name="how-could-that-help-me-"></a>
+<a name="how-is-it-different-from-traditional-accounting-software-"></a>
+<a name="how-is-it-different-from-other-plain-text-accounting-apps-"></a>
+<a name="what-problems-does-hledger-solve-"></a>
+<a name="when-might-hledger-not-be-a-good-choice-"></a>
+
 ### Why hledger ?
 
-hledger aims to be:
-
-- Dependable - your data stays local, private, version-controlled and future-proof, and features work as you'd expect.
-- Fast and light-weight - starts instantly, processes thousands of transactions per second; a single executable, with no database or configuration needed.
-- Versatile - track money, investments, cryptocurrencies, time or any commodity, for personal, business or institutional accounting.
-- Easy to understand and use - simple core concepts, and several UIs.
-- Scripting and automation friendly - plain text data formats, command line interfaces, CSV and JSON support.
-- Actively maintained - regular releases since 2008 (quarterly since 2017), extensive documentation, active support and community.
-
-More: [Why hledger ?](why.md)
-
-### What can hledger do for me ?
-
-It can show balance sheets, income statements, cashflow and budget reports, account registers,
-investment costs, values and returns, forecasts, time reports and charts,
-from the command line, a terminal UI or a web UI.
-It can also help you enter transactions, or import them from CSV.
-More: [What can hledger do ?](why.md#what-can-hledger-do-)
-
-### How could that help me ?
-
-- More clarity, transparency and accountability, for yourself or others
-- Know what you owe, or who owes you
-- Know where the money went; steer your spending
-- Know how you spent your time; easy client invoicing
-- More foresight and ability to plan; avoid overdrafts, late fees, cashflow crunches
-- Know all the numbers you need for tax reporting; know how much to save for estimated taxes
-- Less stress, fear or overwhelm
-- More satisfaction, empowerment, and prosperity!
-
-### How is it different from traditional accounting software ?
-
-Your data is in human-readable text files that you own,
-can edit with any text editor, track with version control, and process with other tools.
-The software runs on your own computer and works offline.
-And the model is simple: put a log of transactions in, get reports out.
-More: [How is it different from traditional accounting software ?](why.md#how-is-it-different-from-traditional-accounting-software-)
-
-### How is it different from other plain text accounting apps ?
-
-hledger aims to be the easiest to use, most robust, and best documented PTA app,
-and has been one of the most actively developed and supported for many years.
-More: [hledger and Ledger](ledger.md), [hledger and Beancount](beancount.md), and [HLEDGER AND OTHER SOFTWARE](#hledger-and-other-software) below.
-
-### What problems does hledger solve ?
-
-Perhaps you have no accounting system and some financial chaos;
-or a spreadsheet that has grown too large and error-prone;
-or accounting software that is expensive, opaque, slow, online-only, or hard to leave.
-More: [What problems does hledger solve ?](why.md#what-problems-does-hledger-solve-)
-
-### When might hledger not be a good choice ?
-
-hledger is not yet
-
-- easy for completely non-technical people to install and use without help
-- easy to use on a phone
-- equipped with mature, polished GUIs
-- able to download directly from banks and financial institutions
-- masterable in a day (or a week..)
-
-More: [When might hledger not be a good choice ?](why.md#when-might-hledger-not-be-a-good-choice-)
+See **[Why hledger ?](why.md)**: what hledger aims to be, what it can do and how that could help you,
+how it differs from traditional accounting software and from other plain text accounting apps
+(also [HLEDGER AND OTHER SOFTWARE](#hledger-and-other-software) below),
+what problems it solves, and when it might not be a good choice.
 
 ## ACCOUNTING
 

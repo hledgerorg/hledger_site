@@ -1,6 +1,6 @@
 # Why hledger ?
 
-Why should you consider using hledger ? See below, and also the **[FAQ](faq.md#why-hledger)**.
+Why should you consider using hledger ? See below, and also the **[FAQ](faq.md)**.
 
 <!-- toc -->
 
@@ -53,7 +53,7 @@ See also [hledger and Ledger](ledger.md) and [hledger and Beancount](beancount.m
 
 hledger gives clarity and insight into your personal or business finances, time logs, or other dated quantitative data.
 You provide a list of transactions (plain text or CSV), and hledger generates reports and interactive views.
-(For how that might help you, see the [FAQ](faq.md#how-could-that-help-me-).)
+(For how that might help you, see [below](#how-could-that-help-me-).)
 
 <a name="for-your-goals"></a>
 <a name="core-capabilities"></a>
@@ -71,13 +71,24 @@ hledger can:
 - track investment lots and holdings, and calculate rates of return
 - chart balances, balance changes, account registers and investment holdings over time, in the terminal, as SVG or HTML, or in the web UI
 - read journal, timeclock, timedot, and CSV/SSV/TSV files, and combine several files
-- output text, HTML, CSV, TSV, JSON, or SQL
+- output text, HTML, CSV, TSV, FODS spreadsheets, JSON, SQL, or SVG charts, and write data as journal, Ledger or Beancount files
 - generate recurring transactions, forecasts, extra postings, and interest transactions by rule
 - help you enter transactions, or import them from banks and other sources
 - run as a live-updating terminal UI, a web app for remote or multi-user browsing and data entry, or a JSON web API
 - be used as a library in Haskell scripts or programs
 
 More examples: [Charts and Graphs](charts.md) • [HTML reports](report-examples.md#income-statement-2012-01-012014-10-11) • [Working with other software](doc.md#other-software) • [Investing and trading](doc.md#investing-and-trading) • [Scripts and addons](scripts.md)
+
+## How could that help me ?
+
+- More clarity, transparency and accountability, for yourself or others
+- Know what you owe, or who owes you
+- Know where the money went; steer your spending
+- Know how you spent your time; easy client invoicing
+- More foresight and ability to plan; avoid overdrafts, late fees, cashflow crunches
+- Know all the numbers you need for tax reporting; know how much to save for estimated taxes
+- Less stress, fear or overwhelm
+- More satisfaction, empowerment, and prosperity!
 
 ## What problems does hledger solve ?
 
