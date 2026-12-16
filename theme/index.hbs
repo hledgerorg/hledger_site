@@ -126,7 +126,8 @@
             const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
-                sidebar = sidebar || 'hidden';
+                // Unless the visitor has chosen, hide it on the home page (a landing page), show it elsewhere.
+                sidebar = sidebar || {{#if is_index}}'hidden'{{else}}'visible'{{/if}};
             } else {
                 sidebar = 'hidden';
                 sidebar_toggle.checked = false;
