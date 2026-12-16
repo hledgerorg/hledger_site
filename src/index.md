@@ -64,16 +64,16 @@
 **hledger** is dependable, cross-platform accounting software.
 It tracks money, investments, cryptocurrencies, time, inventory, or anything countable,
 using human-readable **[plain text data](https://plaintextaccounting.org)** that you control.
-It works well for both simple and complex needs.
+It handles any mix of currencies and commodities, showing them side by side or converted to the one you choose.
 
 With hledger, the same data always gives the same results, and its behaviour is pinned down by over 3000 functional tests.
 It checks your data for errors, changes your files only when explicitly asked,
 and works well with version control, so every change can be reviewed and undone.
 
-You can download one binary and use hledger with nothing else needed;
-or combine it with other tools, like version control, scripts, and LLMs.
-You can enter data with your favorite text editor, or use a UI,
-or import data from banks and other places.
+It's a single program needing nothing else, but combines well with add-ons, scripts and LLMs.
+You can enter data with your favorite text editor or a UI, or import it from banks and elsewhere.
+hledger's UI is available in 12 languages, and your data can be in any language too,
+with your local number formats and currency symbols.
 
 hledger is Free Software ([GPLv3+](https://github.com/simonmichael/hledger/blob/main/LICENSE)) created by [Simon Michael](https://joyful.com) and [contributors](CREDITS.md),
 supported and improving continuously since its first release in 2008.
