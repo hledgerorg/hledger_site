@@ -65,7 +65,7 @@ It tracks money, investments, cryptocurrencies, time, inventory, or anything cou
 using human-readable **[plain text data](https://plaintextaccounting.org)** that you control.
 It works well for both simple and complex needs.
 
-Its behaviour is pinned down by over 3000 functional tests.
+The same data always gives the same results, and its behaviour is pinned down by over 3000 functional tests.
 It checks your data for errors, changes your files only when explicitly asked,
 and works well with version control, so every change can be reviewed and undone.
 
