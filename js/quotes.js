@@ -76,7 +76,7 @@ function showQuote(n) {
 }
 
 // Fade duration in ms for the hourly quote change; keep in sync with the
-// .quote opacity transition in index.md.
+// .quote opacity transition in src/home/home.css.
 const HOURLY_FADE_MS = 500;
 
 // Show the current hourly quote instantly, and schedule an update on the next hour.

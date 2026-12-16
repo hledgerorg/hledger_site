@@ -1,0 +1,140 @@
+/* Styles for the home page (index.md). */
+
+/* Gabarito, served from this site (latin subset). License: GABARITO-OFL.txt */
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(gabarito-latin-400.woff2) format('woff2');
+}
+
+.content h1 {
+  font-family: Gabarito, sans-serif;
+  font-size: 6em;
+  font-weight: normal;
+  white-space:normal;
+  text-align:center;
+  margin: 0.5em 0 0;
+  display:block;
+}
+.responsive-image {
+  width: 25%;
+  margin: 1em 1em;
+  float: right;
+}
+/* The coins take their space on the right, but text doesn't wrap around them (their float shape is empty),
+   so the title, tagline, links, banner and screenshots all centre in the content area, overlapping the coins if need be. */
+#coins { shape-outside: inset(50%); }
+#heading, #cta, #banner, #screenshots { position:relative; }  /* (positioned, so drawn in front of the coins) */
+@media (max-width: 500px) {
+  .content h1 { font-size:20vw; }
+  .responsive-image {
+      float: none;
+      display: block;
+      width: 50%;
+      margin: 1em auto;
+  }
+}
+#heading { text-align:center; }
+#tagline {
+  font-size:xx-large;
+  text-align:center;
+  margin:0 0 0.5em;
+  display:inline-grid;  /* (inline, so like text it centres in the content area, not beside the coins) */
+}
+#tagline > span {
+  grid-area:1 / 1;
+  align-self:center;
+  opacity:0;
+  user-select:none;
+}
+#tagline.cycling > span { transition:opacity 1.5s ease-in-out; }
+#tagline > span.shown { opacity:1; user-select:auto; }
+
+/* The main links, under the tagline. */
+#cta {
+  text-align:center;
+  font-size:larger;
+  margin:0 0 1em;
+}
+#cta a { display:inline-block; margin:0.2em 0.5em; }
+#cta a.primary {
+  padding:0.25em 1em;
+  border-radius:8px;
+  background:var(--links);
+  color:var(--bg);
+  font-weight:bold;
+}
+#cta a.primary:hover { text-decoration:none; opacity:0.9; }
+
+#banner {
+  --gold: #b8860b;
+  --gold-light: #f2c94c;
+  --warm-bg: #fff7e0;
+  text-align:center;
+  font-size:larger;
+  margin:0 auto 1em;
+  padding:0.4em 1em;
+  max-width:36em;
+  border:4px solid transparent;
+  border-radius:12px;
+  background:
+    linear-gradient(var(--warm-bg), var(--warm-bg)) padding-box,
+    linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-light), var(--gold)) border-box;
+}
+.coal #banner, .navy #banner, .ayu #banner { --gold: #f2c94c; --gold-light: #8a6508; --warm-bg: #2e2614; }
+#numbers {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:0.3em 1.5em;
+  margin-top:0.5em;
+  font-size:smaller;
+}
+#numbers div { line-height:1.2; }
+#numbers b {
+  display:block;
+  font-family:Gabarito, sans-serif;
+  font-weight:normal;
+  font-size:xx-large;
+  font-variant-numeric:tabular-nums;
+  color:var(--gold);
+}
+#numbers a { color:inherit; }
+
+/* The screenshot strip: same-sized thumbnails, each showing the top left of its image.
+   A plain block, not flex, so that like #banner it centres in the column and not beside the floated coins. */
+#screenshots { max-width:740px; margin:1rem auto 1.5rem; text-align:center; font-size:0; }
+#screenshots a { position:relative; display:inline-block; }
+#screenshots .tour-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:38px; height:38px; line-height:38px;
+  border-radius:50%; background:#000a; color:#fff; font-size:18px; text-indent:3px; pointer-events:none; }
+#tour-overlay { position:fixed; inset:0; z-index:1000; background:#000c; display:flex; align-items:center; justify-content:center; }
+#tour-overlay[hidden] { display:none; }
+#tour-player { width:min(96vw, 1200px); }
+#screenshots img { width:114px; height:76px; margin:4px; vertical-align:top; object-fit:cover; object-position:left top; border-radius:4px; box-shadow:0 1px 4px #0004; }
+
+/* The end of the top section, below the floated coins. */
+#hero-end { clear:both; padding-top:1.5em; }
+
+.quote {
+  padding: 0 10%;
+  margin: 1.5em 0;
+  text-align:center;
+  font-style:italic;
+  font-size:90%;
+  cursor:pointer;
+  transition: opacity 0.5s ease;  /* keep in sync with HOURLY_FADE_MS in js/quotes.js */
+}
+.quote-author { white-space:nowrap; }
+.quote em { font-style:normal; }
+.quote ul { display:table; margin:0.3em auto; padding-left:1.2em; text-align:left; }
+
+/* In the examples, the first line of each code block (usually a command) is bold. */
+code::first-line {
+  font-weight:bold;
+}
+table h2 { margin-top: 0.5em; }
+
+/* A screenshot shown among the examples. */
+.shot img { width:420px; max-width:100%; margin:0.5em 0 1em; border-radius:4px; box-shadow:0 1px 4px #0004; }
