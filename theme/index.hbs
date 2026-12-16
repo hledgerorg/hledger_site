@@ -126,9 +126,10 @@
             const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
-                // Unless the visitor has chosen, show it only in the manuals (pages in a version directory, like 2.0/ or dev/),
-                // where it helps navigate a long reference; elsewhere, a newcomer would find it distracting.
-                sidebar = sidebar || (/^(dev|\d+\.\d+)\//.test("{{path}}") ? 'visible' : 'hidden');
+                // Unless the visitor has chosen, show it only in the manuals (pages in a version directory, like 2.0/ or dev/)
+                // and the release notes (relnotes*.md), where it helps navigate a long reference;
+                // elsewhere, a newcomer would find it distracting.
+                sidebar = sidebar || (/^((dev|\d+\.\d+)\/|relnotes\d*\.md$)/.test("{{path}}") ? 'visible' : 'hidden');
             } else {
                 sidebar = 'hidden';
                 sidebar_toggle.checked = false;
