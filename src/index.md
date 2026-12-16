@@ -32,6 +32,7 @@
 <b>hledger 2 🌋☀️ is here!</b>
 &nbsp; <a href="whatsnew.html">What's new</a>
 &middot; <a href="upgrading.html">Upgrading</a>
+&middot; <a href="sponsor.html">Sponsor</a>
 <div id="numbers">
 <div><b>2-3x</b>faster than hledger 1</div>
 <div><b>12</b>languages</div>
