@@ -13,7 +13,7 @@ Why should you consider using hledger ? See below, and also the **[FAQ](faq.md)*
 - **Dependable** - Your data stays local, private, version-controlled, and future-proof.
 Plain text files work with your favorite text tools and never lock you in.
 Features work as you'd expect, and are checked by thousands of automated tests.
-[We'll pay you $50](REGRESSIONS.md) if you find or fix a regression bug.
+Regressions are rare, and [listed publicly](REGRESSIONS.md).
 - **Fast and light-weight** - Starts instantly, processes thousands of transactions per second ([benchmark](ledger.md#performance)).
 Single executable, no database, no configuration required.
 - **Versatile** - Track money, investments, cryptocurrencies, time, or any commodity using

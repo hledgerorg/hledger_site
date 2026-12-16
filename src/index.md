@@ -60,10 +60,14 @@
 
 ----
 
-**hledger** is cross-platform accounting software.
-It tracks money, investments, cryptocurrencies, time - or anything else countable -
+**hledger** is dependable, cross-platform accounting software.
+It tracks money, investments, cryptocurrencies, time, inventory, or anything countable,
 using human-readable **[plain text data](https://plaintextaccounting.org)** that you control.
-It works well for both simple and complex finances.
+It works well for both simple and complex needs.
+
+Its behaviour is pinned down by over 3000 functional tests.
+It checks your data for errors, changes your files only when explicitly asked,
+and works well with version control, so every change can be reviewed and undone.
 
 You can download one binary and use hledger with nothing else needed;
 or combine it with other tools, like version control, scripts, and LLMs.
@@ -73,9 +77,10 @@ or import data from banks and other places.
 hledger is Free Software created by [Simon Michael](https://joyful.com) and [contributors](CREDITS.md),
 supported and improving continuously since its first release in 2008.
 
-<div id="quote" class="quote" title="The quote updates on the hour (or, click for another).">
-  <span id="quote-text"></span> <span id="quote-author" class="quote-author"></span>
-  <noscript>I’m not encountering hledger bugs. It’s just one of the most solid things I’ve ever used. <span class="quote-author">-- Aankhen</span></noscript>
+<div id="endorsements">
+<div class="quote">I’m not encountering hledger bugs. It’s just one of the most solid things I’ve ever used. <span class="quote-author">-- Aankhen</span></div>
+<div class="quote">I have found [hledger] to be completely free of output error throughout an entire year of bookkeeping for my small business. <span class="quote-author">-- Christopher Gagnon</span></div>
+<div class="quote">I haven't noticed any bugs that affect me in years of using it. <span class="quote-author">-- JuniperMesos</span></div>
 </div>
 
 ### A quick example
@@ -223,7 +228,9 @@ Holdings on 2026-12-12
                   ||                  1 VTI   $320.00                 $320.00      $350.00  100.0%  $30.00    9.4%  $140.00       
 ```
 
-#### Check your data
+<a name="check-your-data"></a>
+
+#### Rely on your data
 
 It can check that your data is correct, in many ways:
 
@@ -338,6 +345,11 @@ $ hledger help examples import
 You can try a read-only instance with more complex data at **[demo.hledger.org](https://demo.hledger.org)**.
 
 <div class="shot"><a class="highslide" href="/images/home-web.png" onclick="return hs.expand(this, { captionText:'The hledger-web web interface, showing a quarterly balance sheet valued in USD, with its chart.' })"><img src="images/home-web-thumb.png" alt="The hledger-web web interface, showing a quarterly balance sheet with a chart."></a></div>
+
+<div id="quote" class="quote" title="The quote updates on the hour (or, click for another).">
+  <span id="quote-text"></span> <span id="quote-author" class="quote-author"></span>
+  <noscript>Thank you for this remarkably beautiful and useful tool. <span class="quote-author">-- yse</span></noscript>
+</div>
 
 ### Get involved
 

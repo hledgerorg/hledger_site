@@ -127,6 +127,10 @@
   transition: opacity 0.5s ease;  /* keep in sync with HOURLY_FADE_MS in js/quotes.js */
 }
 .quote-author { white-space:nowrap; }
+
+/* A few fixed quotes about reliability, side by side when there's room. */
+#endorsements { display:flex; flex-wrap:wrap; justify-content:center; gap:0 2em; margin:1.5em 0; }
+#endorsements .quote { flex:1 1 14em; max-width:22em; padding:0; margin:0.5em 0; cursor:auto; }
 .quote em { font-style:normal; }
 .quote ul { display:table; margin:0.3em auto; padding-left:1.2em; text-align:left; }
 
