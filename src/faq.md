@@ -1,7 +1,5 @@
 # Frequently Asked Questions
 
-All the questions:
-
 <div class="pagetoc">
 
 <!-- toc -->
