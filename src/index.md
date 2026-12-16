@@ -70,7 +70,7 @@ With hledger, the same data always gives the same results, and its behaviour is 
 It checks your data for errors, changes your files only when explicitly asked,
 and works well with version control, so every change can be reviewed and undone.
 
-It's a single program needing nothing else, but combines well with add-ons, scripts and LLMs.
+It's a single program needing nothing else, but combines well with [add-ons](scripts.md), scripts and LLMs.
 You can enter data with your favorite text editor or a UI, or import it from banks and elsewhere.
 hledger's UI is available in 12 languages, and your data can be in any language too,
 with your local number formats and currency symbols.
