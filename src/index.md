@@ -74,7 +74,7 @@ or combine it with other tools, like version control, scripts, and LLMs.
 You can enter data with your favorite text editor, or use a UI,
 or import data from banks and other places.
 
-hledger is Free Software created by [Simon Michael](https://joyful.com) and [contributors](CREDITS.md),
+hledger is Free Software ([GPLv3+](https://github.com/simonmichael/hledger/blob/main/LICENSE)) created by [Simon Michael](https://joyful.com) and [contributors](CREDITS.md),
 supported and improving continuously since its first release in 2008.
 
 <div id="endorsements">
