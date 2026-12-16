@@ -1,42 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1141" height="256" viewBox="0 0 1141 256">
-<rect x="0" y="0" width="1141" height="256" rx="9" fill="#1e1f22" stroke="#00000033"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1141" height="274" viewBox="0 0 1141 274">
+<rect x="0" y="0" width="1141" height="274" rx="9" fill="#1e1f22" stroke="#00000033"/>
 <path d="M0 9a9 9 0 0 1 9 -9h1123a9 9 0 0 1 9 9v21h-1141z" fill="#2b2d31"/>
 <circle cx="18" cy="15.0" r="6" fill="#ff5f57"/>
 <circle cx="38" cy="15.0" r="6" fill="#febc2e"/>
 <circle cx="58" cy="15.0" r="6" fill="#28c840"/>
 <text x="570.5" y="19.5" text-anchor="middle" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#9a9da3">hledger</text>
 <g font-family="Menlo, 'DejaVu Sans Mono', Consolas, 'Liberation Mono', monospace" font-size="14">
-<text x="14.00" y="58" fill="#d4d4d4" xml:space="preserve" textLength="278.19" lengthAdjust="spacingAndGlyphs">$ hledger bal -M --chart expenses</text>
-<text x="14.00" y="76" fill="#d4d4d4" xml:space="preserve" textLength="354.06" lengthAdjust="spacingAndGlyphs">Balance changes in 2026-01-01..2026-06-30:</text>
-<text x="14.00" y="112" fill="#ff7b78" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">▓</text>
-<text x="22.43" y="112" fill="#d4d4d4" xml:space="preserve" textLength="134.88" lengthAdjust="spacingAndGlyphs"> expenses:food  </text>
-<text x="157.31" y="112" fill="#f0605e" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">▒</text>
-<text x="165.74" y="112" fill="#d4d4d4" xml:space="preserve" textLength="143.31" lengthAdjust="spacingAndGlyphs"> expenses:phone  </text>
-<text x="309.05" y="112" fill="#f0605e" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">█</text>
-<text x="317.48" y="112" fill="#d4d4d4" xml:space="preserve" textLength="118.02" lengthAdjust="spacingAndGlyphs"> expenses:rent</text>
-<text x="14.00" y="148" fill="#d4d4d4" xml:space="preserve" textLength="126.45" lengthAdjust="spacingAndGlyphs">Jan  $1442.95  </text>
-<text x="140.45" y="148" fill="#ff7b78" xml:space="preserve" textLength="134.88" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
-<text x="275.33" y="148" fill="#f0605e" xml:space="preserve" textLength="33.72" lengthAdjust="spacingAndGlyphs">▒▒▒▒</text>
-<text x="309.05" y="148" fill="#f0605e" xml:space="preserve" textLength="817.71" lengthAdjust="spacingAndGlyphs">█████████████████████████████████████████████████████████████████████████████████████████████████</text>
-<text x="14.00" y="166" fill="#d4d4d4" xml:space="preserve" textLength="126.45" lengthAdjust="spacingAndGlyphs">Feb  $1394.50  </text>
-<text x="140.45" y="166" fill="#ff7b78" xml:space="preserve" textLength="101.16" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓</text>
-<text x="241.61" y="166" fill="#f0605e" xml:space="preserve" textLength="33.72" lengthAdjust="spacingAndGlyphs">▒▒▒▒</text>
-<text x="275.33" y="166" fill="#f0605e" xml:space="preserve" textLength="817.71" lengthAdjust="spacingAndGlyphs">█████████████████████████████████████████████████████████████████████████████████████████████████</text>
-<text x="14.00" y="184" fill="#d4d4d4" xml:space="preserve" textLength="126.45" lengthAdjust="spacingAndGlyphs">Mar  $1424.95  </text>
-<text x="140.45" y="184" fill="#ff7b78" xml:space="preserve" textLength="126.45" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
-<text x="266.90" y="184" fill="#f0605e" xml:space="preserve" textLength="25.29" lengthAdjust="spacingAndGlyphs">▒▒▒</text>
-<text x="292.19" y="184" fill="#f0605e" xml:space="preserve" textLength="826.14" lengthAdjust="spacingAndGlyphs">██████████████████████████████████████████████████████████████████████████████████████████████████</text>
-<text x="14.00" y="202" fill="#d4d4d4" xml:space="preserve" textLength="126.45" lengthAdjust="spacingAndGlyphs">Apr  $1403.35  </text>
-<text x="140.45" y="202" fill="#ff7b78" xml:space="preserve" textLength="109.59" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
-<text x="250.04" y="202" fill="#f0605e" xml:space="preserve" textLength="25.29" lengthAdjust="spacingAndGlyphs">▒▒▒</text>
-<text x="275.33" y="202" fill="#f0605e" xml:space="preserve" textLength="826.14" lengthAdjust="spacingAndGlyphs">██████████████████████████████████████████████████████████████████████████████████████████████████</text>
-<text x="14.00" y="220" fill="#d4d4d4" xml:space="preserve" textLength="126.45" lengthAdjust="spacingAndGlyphs">May  $1401.45  </text>
-<text x="140.45" y="220" fill="#ff7b78" xml:space="preserve" textLength="109.59" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
-<text x="250.04" y="220" fill="#f0605e" xml:space="preserve" textLength="25.29" lengthAdjust="spacingAndGlyphs">▒▒▒</text>
-<text x="275.33" y="220" fill="#f0605e" xml:space="preserve" textLength="826.14" lengthAdjust="spacingAndGlyphs">██████████████████████████████████████████████████████████████████████████████████████████████████</text>
-<text x="14.00" y="238" fill="#d4d4d4" xml:space="preserve" textLength="126.45" lengthAdjust="spacingAndGlyphs">Jun  $1418.05  </text>
-<text x="140.45" y="238" fill="#ff7b78" xml:space="preserve" textLength="118.02" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
-<text x="258.47" y="238" fill="#f0605e" xml:space="preserve" textLength="33.72" lengthAdjust="spacingAndGlyphs">▒▒▒▒</text>
-<text x="292.19" y="238" fill="#f0605e" xml:space="preserve" textLength="817.71" lengthAdjust="spacingAndGlyphs">█████████████████████████████████████████████████████████████████████████████████████████████████</text>
+<text x="14.00" y="58" fill="#d4d4d4" xml:space="preserve" textLength="193.89" lengthAdjust="spacingAndGlyphs">$ hledger is -M --chart</text>
+<text x="14.00" y="76" fill="#d4d4d4" xml:space="preserve" textLength="396.21" lengthAdjust="spacingAndGlyphs">Monthly Income Statement 2026-01-01..2026-06-30</text>
+<text x="14.00" y="112" fill="#98e698" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">▓</text>
+<text x="22.43" y="112" fill="#d4d4d4" xml:space="preserve" textLength="151.74" lengthAdjust="spacingAndGlyphs"> revenues:salary  </text>
+<text x="174.17" y="112" fill="#ff7b78" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">▒</text>
+<text x="182.60" y="112" fill="#d4d4d4" xml:space="preserve" textLength="134.88" lengthAdjust="spacingAndGlyphs"> expenses:food  </text>
+<text x="317.48" y="112" fill="#f0605e" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">░</text>
+<text x="325.91" y="112" fill="#d4d4d4" xml:space="preserve" textLength="143.31" lengthAdjust="spacingAndGlyphs"> expenses:phone  </text>
+<text x="469.22" y="112" fill="#f0605e" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">█</text>
+<text x="477.65" y="112" fill="#d4d4d4" xml:space="preserve" textLength="118.02" lengthAdjust="spacingAndGlyphs"> expenses:rent</text>
+<text x="14.00" y="148" fill="#d4d4d4" xml:space="preserve" textLength="1112.76" lengthAdjust="spacingAndGlyphs">          Net  Expenses                                                                                                     Revenues</text>
+<text x="14.00" y="166" fill="#d4d4d4" xml:space="preserve" textLength="202.32" lengthAdjust="spacingAndGlyphs">Jan  $2557.05  $1442.95 </text>
+<text x="216.32" y="166" fill="#f0605e" xml:space="preserve" textLength="185.46" lengthAdjust="spacingAndGlyphs">██████████████████████</text>
+<text x="401.78" y="166" fill="#ff7b78" xml:space="preserve" textLength="33.72" lengthAdjust="spacingAndGlyphs">▒▒▒▒</text>
+<text x="435.50" y="166" fill="#d4d4d4" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="443.93" y="166" fill="#98e698" xml:space="preserve" textLength="606.96" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="1050.89" y="166" fill="#d4d4d4" xml:space="preserve" textLength="75.87" lengthAdjust="spacingAndGlyphs"> $4000.00</text>
+<text x="14.00" y="184" fill="#d4d4d4" xml:space="preserve" textLength="210.75" lengthAdjust="spacingAndGlyphs">Feb  $1605.50  $1394.50  </text>
+<text x="224.75" y="184" fill="#f0605e" xml:space="preserve" textLength="177.03" lengthAdjust="spacingAndGlyphs">█████████████████████</text>
+<text x="401.78" y="184" fill="#f0605e" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">░</text>
+<text x="410.21" y="184" fill="#ff7b78" xml:space="preserve" textLength="25.29" lengthAdjust="spacingAndGlyphs">▒▒▒</text>
+<text x="435.50" y="184" fill="#d4d4d4" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="443.93" y="184" fill="#98e698" xml:space="preserve" textLength="455.22" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="899.15" y="184" fill="#d4d4d4" xml:space="preserve" textLength="227.61" lengthAdjust="spacingAndGlyphs">                   $3000.00</text>
+<text x="14.00" y="202" fill="#d4d4d4" xml:space="preserve" textLength="202.32" lengthAdjust="spacingAndGlyphs">Mar  $1575.05  $1424.95 </text>
+<text x="216.32" y="202" fill="#f0605e" xml:space="preserve" textLength="185.46" lengthAdjust="spacingAndGlyphs">██████████████████████</text>
+<text x="401.78" y="202" fill="#f0605e" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">░</text>
+<text x="410.21" y="202" fill="#ff7b78" xml:space="preserve" textLength="25.29" lengthAdjust="spacingAndGlyphs">▒▒▒</text>
+<text x="435.50" y="202" fill="#d4d4d4" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="443.93" y="202" fill="#98e698" xml:space="preserve" textLength="455.22" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="899.15" y="202" fill="#d4d4d4" xml:space="preserve" textLength="227.61" lengthAdjust="spacingAndGlyphs">                   $3000.00</text>
+<text x="14.00" y="220" fill="#d4d4d4" xml:space="preserve" textLength="210.75" lengthAdjust="spacingAndGlyphs">Apr  $1596.65  $1403.35  </text>
+<text x="224.75" y="220" fill="#f0605e" xml:space="preserve" textLength="177.03" lengthAdjust="spacingAndGlyphs">█████████████████████</text>
+<text x="401.78" y="220" fill="#f0605e" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">░</text>
+<text x="410.21" y="220" fill="#ff7b78" xml:space="preserve" textLength="25.29" lengthAdjust="spacingAndGlyphs">▒▒▒</text>
+<text x="435.50" y="220" fill="#d4d4d4" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="443.93" y="220" fill="#98e698" xml:space="preserve" textLength="455.22" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="899.15" y="220" fill="#d4d4d4" xml:space="preserve" textLength="227.61" lengthAdjust="spacingAndGlyphs">                   $3000.00</text>
+<text x="14.00" y="238" fill="#d4d4d4" xml:space="preserve" textLength="210.75" lengthAdjust="spacingAndGlyphs">May  $1598.55  $1401.45  </text>
+<text x="224.75" y="238" fill="#f0605e" xml:space="preserve" textLength="177.03" lengthAdjust="spacingAndGlyphs">█████████████████████</text>
+<text x="401.78" y="238" fill="#f0605e" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">░</text>
+<text x="410.21" y="238" fill="#ff7b78" xml:space="preserve" textLength="25.29" lengthAdjust="spacingAndGlyphs">▒▒▒</text>
+<text x="435.50" y="238" fill="#d4d4d4" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="443.93" y="238" fill="#98e698" xml:space="preserve" textLength="455.22" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="899.15" y="238" fill="#d4d4d4" xml:space="preserve" textLength="227.61" lengthAdjust="spacingAndGlyphs">                   $3000.00</text>
+<text x="14.00" y="256" fill="#d4d4d4" xml:space="preserve" textLength="202.32" lengthAdjust="spacingAndGlyphs">Jun  $1581.95  $1418.05 </text>
+<text x="216.32" y="256" fill="#f0605e" xml:space="preserve" textLength="185.46" lengthAdjust="spacingAndGlyphs">██████████████████████</text>
+<text x="401.78" y="256" fill="#f0605e" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">░</text>
+<text x="410.21" y="256" fill="#ff7b78" xml:space="preserve" textLength="25.29" lengthAdjust="spacingAndGlyphs">▒▒▒</text>
+<text x="435.50" y="256" fill="#d4d4d4" xml:space="preserve" textLength="8.43" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="443.93" y="256" fill="#98e698" xml:space="preserve" textLength="455.22" lengthAdjust="spacingAndGlyphs">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</text>
+<text x="899.15" y="256" fill="#d4d4d4" xml:space="preserve" textLength="227.61" lengthAdjust="spacingAndGlyphs">                   $3000.00</text>
 </g>
 </svg>
