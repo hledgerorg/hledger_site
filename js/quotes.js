@@ -1092,4 +1092,11 @@ hledger is fantastic, and gets more impressive the more you use it.
 I love it, which is not something that I ever thought I would say about accounting software.
 --bsag
 
+We ran into the exact same QBO connector limits on our own books, so we built an internal plain-text ledger (WarrBooks, running on hledger) managed by our accounting Grok Bot, WarrTax.
+\
+Quick answers from running it day-to-day for our own company (strictly an internal setup for us, not a tool for other firms or companies):
+\
+• Statements & QBO limits: Moving our operating books to plain-text hledger removed the API blind spots. Every period carries hard balance assertions, so the ledger mathematically fails a check if a penny drifts.
+--Hold2 Strategies
+
 `; const quotes = quotesmd.trim().split('\n\n').map(q => q.replace(/^\*|\*$/g, '').trim());
