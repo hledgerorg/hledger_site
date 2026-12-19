@@ -5,6 +5,7 @@ This page helps you check that and fix any problems that may arise.
 It covers the changes since hledger 1.52 that can affect existing setups;
 for the new features, see [What's new in hledger 2](whatsnew.md),
 and for every change, the detailed [release notes](relnotes.md).
+If you are upgrading from a version older than 1.52, also check the earlier [breaking changes](relnotes.md#breaking-changes).
 
 hledger 1 still works well, and both versions can be installed side by side.
 
