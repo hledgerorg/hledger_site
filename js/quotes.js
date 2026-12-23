@@ -462,7 +462,7 @@ Simon is an amazing project owner. He and his documentation are the reasons I li
 
 Thank you for maintaining the compendium. I love hledger docs. --Aaron Fiore
 
-Emacs users should look into Flycheck integration, eg flycheck-hledger. Real time indication of parse and balance errors as you edit is nice! --sm
+Emacs users should look into flycheck-hledger or flymake-hledger. Real time indication of parse and balance errors as you edit is nice! --sm
 
 I use hledger only for the things I want reports of (taxes, utilities etc split with spouse, money spent on specific hobbies, etc; not restaurants etc).
 Entering everything into ledger is mind-numbingly boring.
