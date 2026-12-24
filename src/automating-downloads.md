@@ -14,6 +14,7 @@ Any other source which can be downloaded with a command will work similarly.
 **This page is for the current development version of hledger ([main](install.md#build-from-source)).**
 `import -g` works in hledger 2.0 too, but these things used below are new in main:
 `init --template get`, the `fetch` function in `getdata`, scripts asking for input, and the `dedup` rule.
+If you are using 2.0, see the [notes for hledger 2.0](#notes-for-hledger-20).
 
 This how-to assumes a unix-like system with bash, [curl](https://curl.se), [jq](https://jqlang.org) and python 3.
 
@@ -58,6 +59,13 @@ and add this line to your journal, so that reports can use the downloaded prices
 
 ```journal
 include prices/*.prices
+```
+
+Downloaded prices use standard currency codes. So if your journal uses a symbol like `$`, also declare the code as its alias
+(add the tag to your existing `commodity` directive if you have one):
+
+```journal
+commodity $1000.00  ; alias:USD
 ```
 
 ## 2. Install the download scripts
@@ -213,6 +221,28 @@ Add a `fetch` line to `data/getdata` for each download, and a rules file for eac
 If a bank has no way to automate downloading, download its CSV files with your web browser.
 `import` can still read those: `source` rules look in `~/Downloads` too, eg `source Checking1*.csv`.
 More example rules are in [examples/csv](https://github.com/hledgerorg/hledger/tree/main/examples/csv).
+
+## Notes for hledger 2.0
+
+You can follow this page with hledger 2.0, with these differences:
+
+- In step 1, get the current versions of the scripts, instead of the ones installed by `hledger init`:
+
+  - [getdata](https://github.com/hledgerorg/hledger/blob/main/hledger/embeddedfiles/file-layouts/default/data/getdata) - save this in `data/`
+  - [getprices](https://github.com/hledgerorg/hledger/blob/main/hledger/embeddedfiles/file-layouts/default/prices/getprices) - save this in `prices/`
+
+  and make them executable: `chmod +x data/getdata prices/getprices`.
+  (If you have customised your old scripts, copy your changes to the new ones.
+  Do replace `getprices` if it came from hledger 2.0 or 2.0.1, which had a [security problem](hledger.md#updating-getprices).)
+
+- If you are adding these to an existing journal, `init --template get` is not available;
+  create the `data`, `prices` and `rules` directories yourself.
+  Add the `include prices/*.prices` line after you have downloaded some prices, since it's an error if there are no matching files.
+
+- In step 4, leave out the `dedup` rule. New transactions will be detected by their date,
+  so any which the bank adds late, with an earlier date, could be missed.
+
+- Your `getdata` script can't ask for input, such as a password.
 
 ## Troubleshooting
 
