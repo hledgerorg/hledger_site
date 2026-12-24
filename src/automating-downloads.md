@@ -103,6 +103,7 @@ Now try it:
 $ hledger get --transactions
 Transactions: running data/getdata
 getdata: fetching simplefin.json
+  1 file saved: simplefin.json
 ```
 
 `data/simplefin.json` now contains the last 30 days' transactions from all accounts.
