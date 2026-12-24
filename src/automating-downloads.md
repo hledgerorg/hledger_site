@@ -11,8 +11,8 @@ This page shows how to set that up from scratch, using [SimpleFIN](simplefin.md)
 SimpleFIN has a public demo account, so you can try all of this before signing up for anything.
 Any other source which can be downloaded with a command will work similarly.
 
-**This page is for hledger 2.1, or the current development version ([main](install.md#build-from-source)).**
-`import -g` works in hledger 2.0 too, but these things used below are new in 2.1:
+**This page is for the current development version of hledger ([main](install.md#build-from-source)).**
+`import -g` works in hledger 2.0 too, but these things used below are new in main:
 `init --template get`, the `fetch` function in `getdata`, scripts asking for input, and the `dedup` rule.
 
 This how-to assumes a unix-like system with bash, [curl](https://curl.se), [jq](https://jqlang.org) and python 3.
