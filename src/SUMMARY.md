@@ -64,6 +64,7 @@
   - [Common journal entries](common-journal-entries.md)
   - [Getting prices](prices.md)
   - [Tutorial: Import CSV data](import-csv.md)
+  - [Automating downloads](automating-downloads.md)
 - [Reporting]()
   - [Report examples](report-examples.md)
   - [Rewrite account names](rewrite-account-names.md)

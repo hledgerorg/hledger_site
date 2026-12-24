@@ -170,6 +170,7 @@ Additional docs, tips, and notes, grouped by topic.
 - [Common journal entries](common-journal-entries.md)
 - [Getting prices](prices.md)
 - [Tutorial: Import CSV data](import-csv.md)
+- [Automating downloads](automating-downloads.md)
 - [examples/](https://github.com/hledgerorg/hledger/tree/main/examples) - examples and snippets, old and new
 - [examples/csv/](https://github.com/hledgerorg/hledger/tree/main/examples/csv) - hledger CSV rules library
 

@@ -9,23 +9,35 @@ but in practice you'll be using [SimpleFIN's server](https://beta-bridge.simplef
 You authenticate directly with your banks, operations are read only, SimpleFIN apparently sees only encrypted data
 (you can optionally grant temporary unencrypted access for diagnosing problems).
 
-## An example workflow
+## Setup
 
-Set up:
+1. Save the [simplefinsetup, simplefinjson and simplefincsv](scripts.md#simplefinsetup) scripts in your `PATH`.
+2. Sign up at [SimpleFIN's server](https://beta-bridge.simplefin.org), connect your banks, and create a setup token for a new app connection.
+3. Run `simplefinsetup`, and paste the setup token when asked. It prints your access url.
+   (A setup token works only once, so save the access url; and keep it secret.)
+4. Provide the access url to `simplefinjson`, in the `SIMPLEFIN_ACCESS_URL` environment variable.
+   (Older versions of the script don't read this; get the current one, or paste the url into the script.)
 
-1. Make a local copy of the [bin/simplefinsetup,simplefinjson,simplefincsv](https://github.com/hledgerorg/hledger/tree/main/bin#simplefinsetup) scripts.
-2. Sign up with SimpleFIN, and copy the setup token.
-3. Paste the setup token into your `simplefinsetup` script, and run it to get a custom access url.
-4. Paste the access url into your `simplefinjson` script. Keep this url secret.
-5. In a [rules file](hledger.md#csv) for each bank account, configure a [source rule](hledger.md#source) to read that account's data:
-    ```rules
-    source | simplefincsv data/simplefin.json 'my bank name.*checking'
-    ```
+## Downloading and importing
 
-Every day or as needed:
+With hledger 2.0 or newer, you can download and import everything with `hledger import -g`.
+[Automating downloads](automating-downloads.md) shows how to set this up (it is written for hledger 2.1).
+
+With hledger 1.50 or newer, you can do it in two steps. For each bank account, create a [rules file](hledger.md#csv) with
+a [source rule](hledger.md#source) which reads that account's data:
+
+```rules
+source ./simplefin.json | simplefincsv - 'my bank name.*checking'
+skip     2
+fields   date, amount, payee, description, memo, id
+currency $
+account1 assets:bank:checking
+```
+
+Then every day, or as needed, in the same directory:
 
 1. Download all accounts' recent transactions:\
-  `simplefinjson >data/simplefin.json`
+  `simplefinjson >simplefin.json`
 2. Import new transactions to your journal (or see a preview):\
   `hledger import *.rules [--dry-run]`
 
