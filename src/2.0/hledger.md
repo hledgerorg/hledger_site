@@ -35,7 +35,7 @@ accounting and a simple, editable file format. hledger is inspired by
 and largely compatible with ledger(1), and largely interconvertible with
 beancount(1).
 
-This manual is for hledger\'s command line interface, version 2.0. It
+This manual is for hledger\'s command line interface, version 2.0.1. It
 also describes the common options, file formats and concepts used by all
 hledger programs. It might accidentally teach you some
 bookkeeping/accounting as well! You don\'t need to know everything in
@@ -353,7 +353,7 @@ And the following general options are common to most hledger commands:
       -I                        shortcut for --ignore-assertions --ignore-lots
          --txn-tolerance=...    how much imbalance to allow in transactions:
                                 'entry':   - the entry's precision (default)
-                                'display': - display precision (legacy)
+                                'display': - display precision (deprecated)
          --infer-costs          infer costs from conversion equity postings
          --infer-equity         infer conversion equity postings from costs
          --infer-imbalance      add postings showing tolerated imbalances
@@ -502,7 +502,7 @@ the general section.) In this situation, you can run hledger 1 with
 
 In a config file you can also define command aliases: your own custom
 commands, which expand to a longer command line (similar to git\'s
-aliases). (Since 1.99.4.) Eg:
+aliases). (Since 2.0.) Eg:
 
 ``` conf
 [alias]
@@ -583,7 +583,7 @@ Some tips:
 6.  When you download hledger data from elsewhere, watch out for
     directories containing a `hledger.conf` file.
 7.  If hledger reports an error in a config file which should be fine,
-    you might be running an older hledger version. (Since 1.99.6, config
+    you might be running an older hledger version. (Since 2.0, config
     file errors show the hledger version; with older versions, check
     which hledger executables are in your PATH.)
 8.  A config file with errors doesn\'t stop help flags like `--help` or
@@ -1074,11 +1074,6 @@ Notes:
   repeated on amounts in the journal.
 - `add` creates entries in journal format; it won\'t work with timeclock
   or timedot files.
-- There is a known issue on Windows if this hledger version is built
-  from stackage: the prompts will show ANSI junk instead of colours
-  (#2410). You can avoid this by using official hledger release binaries
-  or by building it with haskeline \>=0.8.4; or by running `add` with
-  `--color=no`, perhaps configured in your config file.
 
 Examples:
 
@@ -1231,6 +1226,7 @@ Flags:
   -g --get                  fetch new data first by running the get command
      --catchup              just mark all transactions as already imported
      --dry-run              just show the transactions to be imported
+     --to=FILE              append to this journal file, not the main one
      --layout=hledger1|COL  how should posting amounts be aligned ?
                             hledger1 - right-align amounts, as in hledger 1
                             COL      - align decimal marks at column COL
@@ -1246,7 +1242,9 @@ common import source.
 
 The import destination is the default journal file, or another specified
 in the usual way with `$LEDGER_FILE` or `-f/--file`. It should be in
-journal format.
+journal format. The new transactions are appended to its main file, or
+with `--to`, to another of its files (see [Importing to an included
+file](#importing-to-an-included-file)).
 
 Before writing anything, `import` checks that the journal will still be
 readable with the new transactions added, as the next read with the same
@@ -1264,6 +1262,12 @@ $ hledger import bank1-checking.csv bank1-savings.csv
 ```
 $ hledger import *.csv
 ```
+
+A file argument can be a [glob pattern](#include-directive), which
+hledger expands itself. So `import *.csv` works on Windows too, where
+CMD and PowerShell leave wildcards to the program. On unix the shell
+usually expands them first; you can quote a pattern to let hledger do it
+instead. A pattern which matches no files is an error.
 
 ##### Default import sources
 
@@ -1357,8 +1361,12 @@ for most real-world CSV, where:
 3.  the order of same-date items is stable across imports
 4.  the newest items have the newest dates
 
-(Occasional violations of 2-4 are often harmless; you can reduce the
-chance of disruption by downloading and importing more often.)
+(Occasional violations of 2-3 are often harmless; you can reduce the
+chance of disruption by downloading and importing more often. But if
+your bank adds items late, with dates older than items it has already
+shown, violating 4, importing more often makes it more likely that those
+late items will be skipped. With such a bank, import less often, and
+check for missed items when reconciling (see below).)
 
 Overlap detection is automatic, and shouldn\'t require much attention
 from you, except perhaps at first import (see below). But here\'s how it
@@ -1393,7 +1401,7 @@ If this goes wrong, it\'s relatively easy to repair:
   `import --catchup FILE`.
 - Download and import more often, eg twice a week, at least while you
   are learning. It\'s easier to review and troubleshoot when there are
-  fewer transactions.
+  fewer transactions. (But not if your bank adds items late; see above.)
 
 ##### First import
 
@@ -1424,10 +1432,22 @@ would repeat the date that many times:
 Then `hledger import foobank.csv [--dry-run]` will import only the newer
 records.
 
+##### Imported amounts
+
+Journal entries added by import have the amounts that the rules (or the
+imported file) gave them. A posting given no amount is written without
+one, and its amount is inferred when the journal is read, using the
+whole journal. Eg a sale whose rules set `account3 revenues:gains` with
+no `amount3` gets its gain calculated from the
+[lots](https://hledger.org/hledger.html#lots-and-capital-gains) it
+sells. Likewise, inferred costs are not added, amounts in a [commodity
+alias](#commodity-aliases) are not converted, and lot postings get no
+lot subaccounts: the journal does those things when it is read.
+
 ##### Importing balance assignments
 
-Journal entries added by import will have all posting amounts made
-explicit (like `print -x`).
+Journal entries added by import have balance assignments\' amounts made
+explicit.
 
 This means that any [balance
 assignments](https://hledger.org/hledger.html#balance-assignments) in
@@ -1454,9 +1474,68 @@ that and send a pull request.)
 Amounts in entries added by import will be formatted according to the
 journal\'s canonical [commodity styles](#commodity-display-style), as
 declared by [`commodity` directives](#commodity-directive) or inferred
-from the journal\'s amounts.
+from the journal\'s amounts. But their decimal mark is always the one
+the receiving file will read them with, as declared by a
+[`decimal-mark`](#decimal-mark-directive), `commodity` or
+[`D`](#d-directive) directive, so that they are read back unchanged.
+(And `import` checks this: if an amount would be read back differently,
+it stops with an error.)
 
 Related: [CSV \> Amount decimal places](#amount-decimal-places).
+
+##### Import and declarations
+
+The new entries are read with some of the main journal\'s declarations
+in effect, as if the data file was included by the main journal:
+
+- [Account types](#account-types). So eg an entry with [equity
+  conversion postings](#equity-conversion-postings) to an account which
+  the main journal declares as type `V` is recognised as such, and
+  balances, even when the account name isn\'t one that hledger
+  recognises by itself.
+- [Lot tracking](#lots-and-capital-gains) (`lots:` tags on commodities
+  and accounts). So eg a sale of a lot-tracked commodity is recognised
+  as a disposal, and a gain amount written by the rules is checked
+  against the lots, not counted when balancing the entry. (The new
+  entries\' lots are calculated when the whole journal is checked, after
+  reading them, since their earlier lots are in the journal.)
+- [Commodity aliases](#commodity-aliases). So eg a purchase priced in
+  GBX and paid in GBP (`10 VOD @ 150 GBX`, `-15 GBP`) balances, when the
+  main journal declares GBX as an alias of GBP.
+
+[Account aliases](#account-aliases) are not applied when reading the new
+entries (as with an included file, which gets them only after it has
+been read). So they won\'t help an entry balance, eg by renaming an
+account to a conversion account; use the right account names in your CSV
+rules.
+
+##### Importing to an included file
+
+If your journal is split into several files, eg a main file which
+includes one file per year, you can append the new entries to one of
+those files with `--to`:
+
+```
+$ hledger -f main.journal import --to transactions/2026.journal bank.csv
+```
+
+The whole journal is still read, and checked with the new entries added,
+so the entries can rely on declarations and history in the other files
+(eg commodity aliases, or lots bought in earlier years). Only the place
+they are written to changes. The `rules/`, `data/` and `data/archive/`
+directories are still the ones next to the main file.
+
+The file must be one of the journal\'s files, so that the next read of
+the journal sees the new entries. If it is included by a glob pattern
+(eg `include transactions/*.journal`), create it before the first import
+to it. A relative path is relative to the current directory.
+
+This is different from importing with `-f transactions/2026.journal`,
+which reads and checks that file (and any files it includes) on its own.
+That works only if the file is a complete journal by itself.
+
+You could put `--to` in an `[import]` section of your [config
+file](#config-files), and update it at the start of each year.
 
 ##### Import archiving
 
@@ -3883,31 +3962,31 @@ gains](#lots-and-capital-gains)), and their performance, as of the
 report end date. An example:
 
 ```
-$ hledger holdings -e 2023-04-02
-Holdings on 2023-04-01
+$ hledger holdings -e 2023-07-07
+Holdings on 2023-07-06
 
                            ||       Date   Age    Units  Avg cost  Unit price  Total cost  Total value  Weight        UGain   UGain%     RGain     XIRR 
 ===========================++===========================================================================================================================
- assets:investments:stocks || 2022-04-07  359d  10 INFY    2.00 ₹    100.00 ₹     20.00 ₹   1,000.00 ₹    6.4%     980.00 ₹  4900.0%            5252.4% 
- assets:investments:stocks ||                   73 LTTS    4.79 ₹    200.00 ₹    350.00 ₹  14,600.00 ₹   93.6%  14,250.00 ₹  4071.4%  140.00 ₹  4290.2% 
+ assets:investments:stocks || 2022-04-07  1.2y  10 INFY    2.00 ₹    100.00 ₹     20.00 ₹   1,000.00 ₹    6.4%     980.00 ₹  4900.0%            2211.2% 
+ assets:investments:stocks ||                   73 LTTS    4.79 ₹    200.00 ₹    350.00 ₹  14,600.00 ₹   93.6%  14,250.00 ₹  4071.4%  140.00 ₹  1871.7% 
 ---------------------------++---------------------------------------------------------------------------------------------------------------------------
-                           ||                                                    370.00 ₹  15,600.00 ₹  100.0%  15,230.00 ₹  4116.2%  140.00 ₹  4342.1% 
+                           ||                                                    370.00 ₹  15,600.00 ₹  100.0%  15,230.00 ₹  4116.2%  140.00 ₹  1890.0% 
 ```
 
 With `--lots`, the individual lots are shown:
 
 ```
-$ hledger holdings --lots -e 2023-04-02
-Holdings on 2023-04-01
+$ hledger holdings --lots -e 2023-07-07
+Holdings on 2023-07-06
 
                                                          ||       Date   Age    Units  Unit cost  Unit price  Total cost  Total value  Weight        UGain   UGain%     RGain     XIRR 
 =========================================================++============================================================================================================================
- assets:investments:stocks:{2022-04-06, "0002", 10.00 ₹} || 2022-04-06  360d  13 LTTS    10.00 ₹    200.00 ₹    130.00 ₹   2,600.00 ₹   16.7%   2,470.00 ₹  1900.0%  140.00 ₹  3876.1% 
- assets:investments:stocks:{2022-04-07, 2.00 ₹}          || 2022-04-07  359d  10 INFY     2.00 ₹    100.00 ₹     20.00 ₹   1,000.00 ₹    6.4%     980.00 ₹  4900.0%            5252.4% 
- assets:investments:stocks:{2022-05-06, "0002", 11.00 ₹} || 2022-05-06  330d  20 LTTS    11.00 ₹    200.00 ₹    220.00 ₹   4,000.00 ₹   25.6%   3,780.00 ₹  1718.2%            5032.7% 
- assets:investments:stocks:{2022-06-06, "0002", 0.00 ₹}  || 2022-06-06  299d  40 LTTS          0    200.00 ₹           0   8,000.00 ₹   51.3%   8,000.00 ₹                             
+ assets:investments:stocks:{2022-04-06, "0002", 10.00 ₹} || 2022-04-06  1.2y  13 LTTS    10.00 ₹    200.00 ₹    130.00 ₹   2,600.00 ₹   16.7%   2,470.00 ₹  1900.0%  140.00 ₹  1571.9% 
+ assets:investments:stocks:{2022-04-07, 2.00 ₹}          || 2022-04-07  1.2y  10 INFY     2.00 ₹    100.00 ₹     20.00 ₹   1,000.00 ₹    6.4%     980.00 ₹  4900.0%            2211.2% 
+ assets:investments:stocks:{2022-05-06, "0002", 11.00 ₹} || 2022-05-06  1.2y  20 LTTS    11.00 ₹    200.00 ₹    220.00 ₹   4,000.00 ₹   25.6%   3,780.00 ₹  1718.2%            1721.8% 
+ assets:investments:stocks:{2022-06-06, "0002", 0.00 ₹}  || 2022-06-06  1.1y  40 LTTS          0    200.00 ₹      0.00 ₹   8,000.00 ₹   51.3%   8,000.00 ₹                             
 ---------------------------------------------------------++----------------------------------------------------------------------------------------------------------------------------
-                                                         ||                                                     370.00 ₹  15,600.00 ₹  100.0%  15,230.00 ₹  4116.2%  140.00 ₹  4342.1% 
+                                                         ||                                                     370.00 ₹  15,600.00 ₹  100.0%  15,230.00 ₹  4116.2%  140.00 ₹  1890.0% 
 ```
 
 The columns show:
@@ -3928,9 +4007,13 @@ The columns show:
 - the realised gain from disposals so far (RGain)
 - and the annualised rate of return, as of the report end date (XIRR,
   calculated from the holding\'s dated cashflows and current value, like
-  roi\'s IRR; it includes realised gains). Lots received without a
-  transacted cost (eg transferred from another account) count as
-  invested at their cost basis on their acquisition date.
+  roi\'s IRR; it includes realised gains). It is left blank when the
+  cashflows span less than a year: annualising a shorter period\'s
+  return would extrapolate it, often to a huge, meaningless rate
+  (performance reporting standards, like GIPS, don\'t do it). UGain%
+  shows the un-annualised gain. Lots received without a transacted cost
+  (eg transferred from another account) count as invested at their cost
+  basis on their acquisition date.
 
 Fully disposed commodities and accounts (\"closed positions\") are not
 shown, unless you add `-E/--empty`. But the totals row\'s RGain and XIRR
@@ -4043,9 +4126,9 @@ show holdings as of the report end date. But:
   before the start date, plus the net cost added since.
 - RGain is the realised gain from disposals during the period.
 - XIRR is the annualised rate of return for the period, counting the
-  value on the day before the start date as invested then. For a short
-  period this can be a very large number (or blank, when too large to
-  calculate); UGain% shows the period\'s un-annualised gain.
+  value on the day before the start date as invested then. It is blank
+  for a period shorter than a year; UGain% shows the period\'s
+  un-annualised gain.
 
 The start date is the first day of the period, so gains are measured
 from the previous day\'s closing prices: `-p today` shows today\'s gains
@@ -4068,7 +4151,9 @@ With a [report interval](#report-intervals) (eg `-M`, `-Q`, `-Y`),
 holdings shows how your holdings changed: their totals at the end of
 each period, each computed as on that date (eg valued at its market
 prices). When the holdings are all of one commodity (eg with a `cur:`
-query), their Units, Avg cost and Unit price are shown too.
+query), their Units, Avg cost and Unit price are shown too. The XIRR
+column is shown when some period has one (its cashflows span at least a
+year; eg not with `--change -M`).
 
 The gain columns\' period is selected as in other periodic reports
 ([accumulation mode](#accumulation-mode)):
@@ -4093,11 +4178,11 @@ excluded from its totals for having no market price.
 $ hledger holdings -M -e 2026-04-01
 Monthly holdings, 2026-01-31..2026-03-31
 
-            ||  Units  Avg cost  Unit price  Total cost  Total value  UGain  UGain%  RGain     XIRR 
-============++======================================================================================
- 2026-01-31 || 10 AAA       $10         $12        $100         $120    $20   20.0%          820.5% 
- 2026-02-28 ||  6 AAA       $10         $15         $60          $90    $30   50.0%    $20  1566.4% 
- 2026-03-31 ||  6 AAA       $10          $9         $60          $54    $-6  -10.0%    $20   108.0% 
+            ||  Units  Avg cost  Unit price  Total cost  Total value  UGain  UGain%  RGain 
+============++=============================================================================
+ 2026-01-31 || 10 AAA       $10         $12        $100         $120    $20   20.0%        
+ 2026-02-28 ||  6 AAA       $10         $15         $60          $90    $30   50.0%    $20 
+ 2026-03-31 ||  6 AAA       $10          $9         $60          $54    $-6  -10.0%    $20 
 ```
 
 ##### Holdings charts
@@ -4613,8 +4698,13 @@ directives (unless `--export` is used). Lot entries are printed with
 their inferred cost basis annotations, so they can still be read without
 the commodity\'s `lots:` declaration when the default cost basis method
 is used; but with other methods, or `lots: NONE` accounts, the missing
-declarations will change how they are read. (`--export` output keeps lot
-entries as written, since it reproduces the declarations.) To suppress
+declarations will change how they are read. Likewise, entries that rely
+on declared [account types](#account-types) may be read differently, or
+fail to balance: eg [equity conversion
+postings](#equity-conversion-postings) recognised by a declared
+Conversion account (type `V`), or gain postings by a declared Gain
+account (type `G`). (`--export` output keeps lot entries as written, and
+reproduces the declarations, so it is read the same way.) To suppress
 errors from these, we often use the `-I` flag (short for
 `--ignore-assertions --ignore-lots`). So any time you are reading from
 standard input with `-f-`, consider adding `-I` also.
@@ -5369,14 +5459,22 @@ It also shows some performance statistics:
 
 - how long the program ran for
 - the number of transactions processed per second
-- the peak live memory in use by the program to do its work
-- the peak allocated memory as seen by the program
+- the megabytes of input processed per second (this depends less on the
+  data\'s shape, eg for a journal with many market prices)
+- the most system memory the program used (when available)
 
 By default, the output is reasonably discreet; it reveals the main file
 name, your activity level, and the speed of your machine.
 
 With `-v/--verbose`, more details are shown: the full paths of all
 files, and the names of the commodities you work with.
+
+\"Commodities\" counts the commodities used in the period\'s
+transactions. \"Market prices\" counts the P directives in the period,
+and the commodities they give prices for (which can be many more, eg
+with a downloaded price feed). Where the requested period is open-ended,
+prices before or after the transactions are counted too, so with no
+period, all of them are.
 
 With `-q/--oneline`, only one line of output is shown, in a
 machine-friendly tab-separated format: the program version, the main
@@ -5399,13 +5497,13 @@ Payees/descriptions : 1000
 Accounts            : 1000 (depth 10)
 Commodities         : 26
 Base currency       : B
-Market prices       : 1000
-Runtime stats       : 0.12 s elapsed, 8266 txns/s, 4 MB live, 16 MB alloc
+Market prices       : 1000 (1 commodity)
+Runtime stats       : 0.04 s elapsed, 28458 txns/s, 4.5 MB/s, 10 MB used
 ```
 
 ```
 $ hledger stats -q -f examples/10ktxns-1kaccts.journal
-1.50.99-g0835a2485-20251119, mac-aarch64    10ktxns-1kaccts.journal 0.66 s elapsed  15244 txns/s    28 MB live  86 MB alloc
+2.0.99-g130a619db-20261212, mac-aarch64 10ktxns-1kaccts.journal 0.12 s elapsed  82723 txns/s    13.4 MB/s   55 MB used
 ```
 
 This command supports the
@@ -6878,6 +6976,9 @@ Scientific E notation is allowed:
     1E-6
     EUR 1E3
 
+(Exponents larger than 1000000 are rejected, since typos could produce
+very large numbers using up a lot of time or memory.)
+
 <a name="decimal-marks-digit-group-marks"></a>
 
 ##### Decimal marks
@@ -7439,6 +7540,8 @@ They are explained elsewhere, but here\'s a quick reference:
      lotsplit-posting       -- appears on the parts of a posting split across several lots (with --lots)
      lot-parent-assertion   -- appears on postings carrying a balance assertion moved
                                from a posting that was split across several lots
+     atcost-disposal        -- appears on the postings of a lot disposal without a price
+                               (a fee or gift paid in kind..), which are priced at cost basis
 
 The second group above (generated-transaction, etc.) are normally
 hidden, with a `_` prefix added. This means `print` doesn\'t show them
@@ -7521,6 +7624,18 @@ So you can combine file trees that weren\'t designed to work together.
 The interactions to watch for are conflicting display styles, account
 types, and market prices.
 
+These declarations reach other file trees only after each has been read
+and balanced; they affect reports and [strict mode](#strict-mode)
+checks, not how entries are read. Eg an account type declared in one
+file tree is shown in reports and matched by `type:` queries everywhere,
+but it doesn\'t help another file tree\'s entries balance, or get their
+[equity conversion postings](#equity-conversion-postings) recognised.
+For that, declare it in the same file tree, eg by
+[including](#include-directive) the other file (a CSV file can be
+included too). ([`import`](#import) is an exception: it reads the new
+entries with the main journal\'s account types, lot tracking and
+commodity aliases in effect.)
+
 ##### Directives summary
 
 | directive | what it does | scope |
@@ -7534,7 +7649,7 @@ types, and market prices.
 | **[`commodity`](#commodity-directive)** sample amount | Declares the decimal mark for parsing following amounts of this commodity (`decimal-mark` can override). | rest of file tree |
 |  | <br>**Declares data:** |  |
 | **[`account`](#account-directive)** | Declares an account, and its [display order](#account-display-order). | all files |
-| **[`account`](#account-directive)** `type:` tag | Declares the [account\'s type](#account-types). | all files |
+| **[`account`](#account-directive)** `type:` tag | Declares the [account\'s type](#account-types). (Other file trees see it in reports only: see [combining file trees](#combining-file-trees).) | all files |
 | **[`account`](#account-directive)** `lots:` tag | Declares the account\'s [cost basis method](#cost-basis-methods). | file tree |
 | **[`commodity`](#commodity-directive)** | Declares a commodity symbol. | all files |
 | **[`commodity`](#commodity-directive)** sample amount | Declares the commodity\'s [display style](#commodity-display-style). | all files |
@@ -7808,6 +7923,10 @@ Tips:
   type. Having some types declared and some inferred can disrupt certain
   reports.
 
+- Once you declare any account with a type (say `type:G`), hledger stops
+  inferring that type from the names of other accounts. Inferring types
+  from account names is only done as a fallback.
+
 - The rules for inferring types from account names are as follows (using
   [Regular expressions](#regular-expressions)).\
   If they don\'t work for you, just ignore them and declare your types
@@ -7819,7 +7938,7 @@ Tips:
       ^assets?(:|$)                                                       | Asset
       ^(debts?|liabilit(y|ies))(:|$)                                      | Liability
       ^equity:(trad(e|ing)|conversion)s?(:|$)                             | Conversion
-      ^equity:unreali[sz]ed([- ](capital[- ])?gains?)?(:|$)               | UnrealisedGain
+      ^equity:unreali[sz]ed([- ]?(capital[- ]?)?gains?)?(:|$)              | UnrealisedGain
       ^equity:imbalances?(:|$)                                            | Imbalance
       ^equity(:|$)                                                        | Equity
       ^(income|revenue)s?:(capital[- ]?)?(gains?|loss(es)?)(:|$)          | Gain
@@ -7977,6 +8096,19 @@ In other words, for (an account name in) a given journal entry:
 This gives nearby aliases precedence over distant ones, and helps
 provide semantic stability - aliases will keep working the same way
 independent of which files are being read and in which order.
+
+So an alias that normalises account names for the others, such as one
+letting you write `.` instead of `:`, usually belongs last, just above
+the entries, where it is applied first. The other aliases then see
+normalised names, and should use `:` in their replacements:
+
+```
+alias ow = w:ow
+alias /\./ = :
+
+2025-01-01
+  (ow.aaa)  1   ; -> w:ow:aaa
+```
 
 In case of trouble, adding `--debug=6` to the command line will show
 which aliases are being applied when.
@@ -8729,15 +8861,10 @@ dates).
 Partial or relative dates (like `12/31`, `25`, `tomorrow`, `last week`,
 `next quarter`) are usually not recommended in periodic rules, since the
 results will change as time passes. If used, they will be interpreted
-relative to, in order of preference:
-
-1.  the first day of the default year specified by a recent `Y`
-    directive
-2.  or the date specified with `--today`
-3.  or the date on which you are running the report.
-
-They will not be affected at all by report period or forecast period
-dates.
+relative to the date on which you are running the report (or the date
+specified with `--today`), except that a `Y` directive in effect sets
+their year. They will not be affected at all by report period or
+forecast period dates.
 
 ##### Two spaces between period expression and description!
 
@@ -8916,7 +9043,7 @@ decide if you want to use them.
 
 ##### Amount expressions
 
-AKA \"inline math\". *Since 1.99.6*
+AKA \"inline math\". *Since 2.0*
 
 A posting amount can also be a simple arithmetic expression, which
 hledger calculates when reading the journal. This saves doing sums by
@@ -9399,10 +9526,13 @@ lot\'s [cost basis](#cost-basis): `{LOTUNITCOST}` or `{{LOTTOTALCOST}}`,
 `[LOTDATE]`, and/or `(LOTNOTE)`. hledger will read these, as an
 alternative to its own [cost basis syntax](#cost-basis).
 
-We also read Ledger\'s [fixed
+Ledger\'s [fixed
 price](https://www.ledger-cli.org/3.0/doc/ledger3.html#Fixing-Lot-Prices)
-syntax, `{=LOTUNITCOST}` or `{{=LOTTOTALCOST}}`, treating it as
-equivalent to `{LOTUNITCOST}` or `{{LOTTOTALCOST}}`.
+syntax, `{=LOTUNITCOST}`, `{{=LOTTOTALCOST}}`, `@ =UNITCOST` or
+`@@ =TOTALCOST`, is not supported, and gives a parse error. Use an
+ordinary cost (`@ UNITCOST`) or cost basis (`{LOTUNITCOST}`) instead; or
+for a value that doesn\'t follow market prices, a separate commodity
+with a single P price.
 
 <a name="csv-format"></a>
 
@@ -10031,7 +10161,7 @@ account1 assets:%(type)checking
 
 ##### Functions
 
-*Since 1.99.6; experimental*
+*Since 2.0; experimental*
 
 To transform a value while interpolating it, write a `%{...}` expression
 calling one of the built-in functions below. Eg:
@@ -10280,6 +10410,11 @@ different situations.
     analogous to `amount-in` and `amount-out`, and those tips also apply
     here.
 
+    If a record has values for both a numbered and an unnumbered amount
+    rule for the same posting (posting 1 or 2), the numbered one is
+    used. Eg with `amount %a` and `amount2 %b`, posting 2\'s amount is
+    `%b`, or the negated `%a` in records where `%b` is empty.
+
 5.  Remember that `fields` can also do assignments. So if you name a CSV
     field \"amount\" in `fields`, that counts as assigning to `amount`.
     (If you don\'t want that, call it something else there, like
@@ -10411,6 +10546,10 @@ will choose:
 2.  otherwise, the style inferred from EUR amounts in the journal
 3.  otherwise, the style inferred from EUR amounts generated by the CSV
     rules.
+
+But the decimal mark is always the one the receiving file will read them
+with (declared by a `decimal-mark`, `commodity` or `D` directive), so
+that they are read back unchanged.
 
 TLDR: if `import` is not generating the precisions or styles you want,
 add a `commodity` directive to specify them.
@@ -12299,10 +12438,12 @@ Some special cases:
   account hierarchy.
 - When pivoting a posting that has multiple values for a tag, the tag\'s
   first value will be used as the pivoted value.
-- When a posting has multiple commodities, the pivoted value of
-  \"comm\"/\"cur\" will be \"\". Also when an unrecognised tag name or
-  field is provided, its pivoted value will be \"\". (If this causes
-  confusing output, consider excluding those postings from the report.)
+- When a posting has no value for the field or tag (eg the tag is absent
+  or empty, or \"comm\"/\"cur\" is pivoted on a posting with multiple
+  commodities), its pivoted value will be `-`. So pivoted account names
+  are never empty, and `print --pivot` output remains a valid journal.
+  (If the `-` values are distracting, consider excluding those postings
+  from the report.)
 
 Examples:
 
@@ -12326,7 +12467,7 @@ Pivoted balance report, using member: tag values instead:
 
 ```
 $ hledger balance --pivot member
-               2 EUR
+               2 EUR  -
               -2 EUR  John Doe
 --------------------
                    0
@@ -12346,7 +12487,7 @@ Another way (the acct: query matches against the pivoted \"account
 name\"):
 
 ```
-$ hledger balance --pivot member acct:.
+$ hledger balance --pivot member not:acct:^-$
               -2 EUR  John Doe
 --------------------
               -2 EUR
@@ -12657,19 +12798,18 @@ the balancing precision, instead of the precision in the entry. This
 masked larger imbalances, and made balancing depend on display settings
 (see issue #2402). So some journal entries (or CSV rules) that worked
 with hledger \<1.50 are now rejected with an \"unbalanced transaction\"
-error. If you hit this, you can:
+error. If you hit this, please fix the problem entries, in one of these
+ways:
 
-- restore the old behaviour, by adding `--txn-tolerance=display`
-  (formerly `--txn-balancing=old`) to the command or to your
-  `~/.hledger.conf` file. This lets you keep using old journals
-  unchanged.
+1.  make cost amounts more precise (add more or better decimal digits)
+2.  or make non-cost amounts less precise (remove unnecessary decimal
+    digits that are raising the precision)
+3.  or add a posting to absorb the imbalance, as described above.
 
-- or fix the problem entries (recommended), in one of these ways:
-
-  1.  make cost amounts more precise (add more or better decimal digits)
-  2.  or make non-cost amounts less precise (remove unnecessary decimal
-      digits that are raising the precision)
-  3.  or add a posting to absorb the imbalance, as described above.
+Or, you can restore the old behaviour by adding
+`--txn-tolerance=display` (formerly `--txn-balancing=old`) to the
+command or to your `~/.hledger.conf` file. This lets you keep using old
+journals unchanged, but it is deprecated.
 
 ### Amount formatting
 
@@ -13007,17 +13147,19 @@ $ hledger print --infer-equity
 2022-01-01
     assets:dollars                    $-135
     assets:euros               €100 @ $1.35
-    equity:conversion:$-€:€           €-100
-    equity:conversion:$-€:$         $135.00
+    equity:conversion:$-€             €-100
+    equity:conversion:$-€           $135.00
 ```
 
-The equity account names will be \"equity:conversion:A-B:A\" and
-\"equity:conversion:A-B:B\" where A is the alphabetically first
-commodity symbol. You can customise the \"equity:conversion\" part by
-declaring an account with the `V`/`Conversion` [account
-type](#account-types) (the first-declared one, if there are several; or
-if none is declared, the alphabetically first account whose type is
-inferred as V, such as `equity:trading`, is used).
+Each pair of commodities gets one equity account, named
+\"equity:conversion:A-B\", where A is the alphabetically first commodity
+symbol; it holds both commodities. (Before hledger 2.0.1, each commodity
+had its own subaccount, \"equity:conversion:A-B:A\" and
+\"equity:conversion:A-B:B\".) You can customise the
+\"equity:conversion\" part by declaring an account with the
+`V`/`Conversion` [account type](#account-types) (the first-declared one,
+if there are several; or if none is declared, the alphabetically first
+account whose type is inferred as V, such as `equity:trading`, is used).
 
 For a [lot](#lots-and-capital-gains) disposal, the conversion postings
 record the units sold at their cost basis, not at the sale price, so
@@ -13040,15 +13182,28 @@ commodity AAPL  ; lots:
 $ hledger print --infer-equity desc:sell
 2026-01-03 sell
     assets:stock                     -4 AAPL {2026-01-02, $100} @@ $600
-    equity:conversion:$-AAPL:AAPL     4 AAPL
-    equity:conversion:$-AAPL:$      $-400
+    equity:conversion:$-AAPL          4 AAPL
+    equity:conversion:$-AAPL         $-400
     assets:cash                      $600
     revenues:gain                   $-200
 ```
 
 If you write such an entry yourself, write the conversion postings at
 cost basis like this, and keep the transacted cost (`@`/`@@`) on the
-disposal posting, since the gain is calculated from it.
+disposal posting, since the gain is calculated from it. The cost basis
+on the disposal posting can be written in full, left for hledger to fill
+in (`{}`), or omitted. Include the gain posting; its amount can be
+omitted. Conversion postings which don\'t match the cost basis (eg
+recording the sale price instead) are reported as an error. Or, with
+[`--infer-costs`](#requirements-for-detecting-equity-conversion-postings),
+you can write the gain amount(s) and omit the transacted cost; it will
+be inferred as the cost basis plus the gain. (This requires that the
+entry has just one lot disposal, and that its gain postings are in the
+cost\'s commodity. Without gain postings, the disposal is assumed to be
+at cost.) With conversion postings, the gain posting must use a [Gain
+account](#gain-accounts) (type `G`, declared or inferred from its name);
+a posting to any other account is taken for an ordinary revenue or
+expense, such as a fee.
 
 The generated equity conversion accounts need not be
 [declared](#account-error-checking), even in strict mode. (And unlike
@@ -13098,9 +13253,12 @@ Downsides:
 `--infer-costs` has certain requirements (unlike `--infer-equity`, which
 always works). It will infer costs only in transactions with:
 
-- Two non-equity postings, in different commodities. If one of them is
-  [lotful](#lots-and-capital-gains), the cost will be added to that one;
-  otherwise it will be added to the first (top) one.
+- Two non-equity postings, in different commodities. If one of them
+  acquires or disposes of a [lot](#lots-and-capital-gains), the cost
+  will be added to that one; otherwise it will be added to the first
+  (top) one. (A lot disposal\'s conversion postings record its cost
+  basis, so its cost is inferred as that plus any gain postings, as
+  described [above](#inferring-equity-conversion-postings).)
 
 - Two postings to equity conversion accounts, next to one another, which
   balance the two non-equity postings. This balancing is checked to the
@@ -13113,16 +13271,19 @@ always works). It will infer costs only in transactions with:
     `equity:trading`, or their subaccounts.
 
 And multiple such four-posting groups can coexist within a single
-transaction. When `--infer-costs` fails, it does not infer a cost in
-that transaction, and does not raise an error (ie, it infers costs where
-it can).
+transaction, even identical ones. When several postings could match a
+pair of conversion postings, they are matched in order: the first pair
+of conversion postings with the first matching posting, the second pair
+with the next one, and so on. When `--infer-costs` fails, it does not
+infer a cost in that transaction, and does not raise an error (ie, it
+infers costs where it can).
 
 Reading variant 5 journal entries, combining cost notation and equity
 postings, has all the same requirements. When reading such an entry
 fails, hledger raises an \"unbalanced transaction\" error. For a
-[lot](#lots-and-capital-gains) disposal, the conversion postings may
-balance the disposal\'s cost basis instead of its transacted cost, as
-described [above](#inferring-equity-conversion-postings).
+[lot](#lots-and-capital-gains) disposal, the conversion postings balance
+the disposal\'s cost basis instead of its transacted cost, as described
+[above](#inferring-equity-conversion-postings).
 
 <a name="valuation"></a>
 
@@ -13149,18 +13310,16 @@ Use this when you want to (eg) show everything in your base currency as
 far as possible. (Commodities for which no conversion rate can be found,
 will not be converted.)
 
-COMM should be the commodity symbol exactly as written in the journal\'s
-amounts or market prices (eg `$`, not `USD`, if the journal uses `$`);
-ISO currency codes are not matched to symbols. If no conversion price to
-COMM can be found, a warning is printed, suggesting an equivalent
-journal commodity if one exists. Remember to quote [special shell
-characters](#special-characters), if needed. Some examples:
+If no conversion price to COMM can be found, a warning is printed,
+suggesting an equivalent journal commodity if one exists. Remember to
+quote [special shell characters](#special-characters), if needed. Some
+examples:
 
-- `-X€`
-- `-X$` (nothing after \$, no quoting needed)
-- `-X CNY` (the space after -X is optional)
+- `-X €`
+- `-X \$`
+- `-X$` (with no space, quoting \$ is not needed)
+- `-X CNY`
 - `-X 'red apples'`
-- `-X 'r&r'`
 
 #### -V: Value in default commodity(s)
 
@@ -13728,34 +13887,34 @@ internal rate of return). To see all of these, add at least one market
 price declaration, eg:
 
 ```
-P 2026-03-31 AAPL $72
+P 2027-01-15 AAPL $72
 ```
 
 Then:
 
 ```
-$ hledger holdings -e 2026-04-01
-Holdings on 2026-03-31
+$ hledger holdings -e 2027-01-16
+Holdings on 2027-01-15
 
-               ||       Date  Age   Units  Avg cost  Unit price  Total cost  Total value  Weight  UGain  UGain%  RGain     XIRR 
+               ||       Date   Age   Units  Avg cost  Unit price  Total cost  Total value  Weight  UGain  UGain%  RGain    XIRR 
 ===============++===============================================================================================================
- assets:stocks || 2026-01-15  75d  5 AAPL       $50         $72        $250         $360  100.0%   $110   44.0%   $100  1865.3% 
+ assets:stocks || 2026-01-15  1.0y  5 AAPL       $50         $72        $250         $360  100.0%   $110   44.0%   $100  121.4% 
 ---------------++---------------------------------------------------------------------------------------------------------------
-               ||                  5 AAPL       $50                    $250         $360  100.0%   $110   44.0%   $100  1865.3% 
+               ||                   5 AAPL       $50                    $250         $360  100.0%   $110   44.0%   $100  121.4% 
 ```
 
 You can add `--lots` to see the individual lots (this works with all
 reports):
 
 ```
-$ hledger holdings -e 2026-04-01 --lots
-Holdings on 2026-03-31
+$ hledger holdings -e 2027-01-16 --lots
+Holdings on 2027-01-15
 
-                                 ||       Date  Age   Units  Unit cost  Unit price  Total cost  Total value  Weight  UGain  UGain%  RGain     XIRR 
+                                 ||       Date   Age   Units  Unit cost  Unit price  Total cost  Total value  Weight  UGain  UGain%  RGain    XIRR 
 =================================++================================================================================================================
- assets:stocks:{2026-01-15, $50} || 2026-01-15  75d  5 AAPL        $50         $72        $250         $360  100.0%   $110   44.0%   $100  1865.3% 
+ assets:stocks:{2026-01-15, $50} || 2026-01-15  1.0y  5 AAPL        $50         $72        $250         $360  100.0%   $110   44.0%   $100  121.4% 
 ---------------------------------++----------------------------------------------------------------------------------------------------------------
-                                 ||                  5 AAPL        $50                    $250         $360  100.0%   $110   44.0%   $100  1865.3% 
+                                 ||                   5 AAPL        $50                    $250         $360  100.0%   $110   44.0%   $100  121.4% 
 ```
 
 #### Writing lot entries
@@ -13845,7 +14004,13 @@ $ hledger print
 A final account name part enclosed in `{` and `}` is reserved for lot
 subaccounts, and it must be a valid lot subaccount name (unless using
 `-I` or `--ignore-lots`). Lot subaccount names must be complete,
-including all cost basis parts - date, label if any, and cost.
+including all cost basis parts - date, label if any, and cost. hledger
+shows the cost in lot names, and in cost basis annotations, without
+digit group marks (eg `{2026-01-15, $1500}`), so that they can be read
+back unambiguously. Digit group marks written in a lot name are still
+accepted, and an ambiguous number like `$1,500` is read like other
+amounts, using the `decimal-mark` and `commodity` directives in effect
+(see [Decimal marks](#decimal-marks)).
 
 When [strictly checking account names](#account-error-checking), lot
 subaccounts are ignored - you only need to declare the base account (eg
@@ -13925,8 +14090,9 @@ account assets:ira      ; lots: NONE
 Postings in such accounts are not lot-tracked and get no lot subaccounts
 or gain postings, unless they have explicit lot annotations, which
 always enable tracking. Moving a lotful commodity from a tracked account
-into such an account is a disposal; moving it out again needs a cost
-basis or price on the receiving posting.
+into such an account is a disposal (at cost basis, if you don\'t write a
+price); moving it out again needs a cost basis or price on the receiving
+posting.
 
 Sometimes you may want to disable lots/gains processing entirely, to
 silence lot-related errors when you are working with incomplete journals
@@ -14121,9 +14287,10 @@ several fee postings which together make up the difference also work.
 hledger reads the fee as a small disposal (consuming lots in the usual
 [cost basis method](#cost-basis-methods) order, before the transfer) and
 transfers the rest. With a price, the fee disposal gets a gain
-calculated; without one, it doesn\'t. Otherwise, mismatched
-sent/received totals are an error. `print --lots` (or `print -a`) shows
-how the entry was read.
+calculated; without one, it is recorded at cost basis, with no gain (see
+[Dispose](#dispose) below). Otherwise, mismatched sent/received totals
+are an error. `print --lots` (or `print -a`) shows how the entry was
+read.
 
 Conversely, if the destination receives *more* than the source sends (eg
 a reclaimed fee, or dust from a past bookkeeping error), a fee can\'t
@@ -14185,13 +14352,39 @@ either explicit or inferred: \$90 here.
 One exception: an *in-kind disposal*, where the entry\'s non-asset
 postings receive the disposed units (the same commodity, in the same
 total quantity, possibly split across postings), may be priceless. Eg a
-transfer fee deducted in the commodity, or an in-kind donation. This is
-a simple way to record such outflows when you don\'t need a gain
-calculated: the disposed units leave their lot(s) carrying their own
-cost basis, so the remaining units\' basis is unchanged, but no gain or
-loss is recognised, and the receiving posting holds unpriced commodity
-units. To have the gain calculated, give the receiving posting a
-transacted price.
+transfer fee deducted in the commodity, a gift or donation, or inventory
+used. This is recorded as a disposal at cost: the disposed units are
+priced at their lots\' cost basis, and the receiving postings get the
+same total cost, so there is no gain or loss, and the entry balances at
+cost (in `-B`, `-V` and `--infer-equity` reports, too). Eg
+
+```
+2026-08-02 a gift
+    assets:broker2     -1 ETSY
+    expenses:gifts      1 ETSY
+```
+
+is read (as `print -x` shows) as
+
+```
+2026-08-02 a gift
+    assets:broker2     -1 ETSY {2026-01-15, $50} @ $50
+    expenses:gifts      1 ETSY @@ $50
+```
+
+At cost is often the right record: for gifts and donations (not a sale
+for the giver in many tax jurisdictions), inventory expensed as cost of
+goods sold, losses or theft, fees inside accounts whose gains don\'t
+matter. But when you pay with an appreciated asset in a taxable account
+(a fee paid in kind, spending), you may need to recognise the realised
+gain: then give the receiving posting a transacted price, eg
+`expenses:fees  0.001 ETH @ $3000`, and the gain will be calculated as
+for a sale. (Your net income is the same either way; only its split
+between gain and expense differs.)
+
+To review the disposals recorded at cost, query their hidden
+`_atcost-disposal` tag, eg `hledger print tag:_atcost-disposal`, or
+`hledger reg tag:_atcost-disposal cur:ETH`.
 
 When the gain posting is inferred, it is calculated from the entry\'s
 dispose postings only (the quantity times the difference between selling
@@ -14262,9 +14455,8 @@ error, since it is usually a mistake.
 Other real-world events - a gift received with a carryover cost basis,
 bonus shares, a stock split, capitalising an in-kind transfer fee - can
 be recorded as combinations of acquires, transfers and disposals. [Other
-lot events](/investments.html#other-lot-events-hledger-2) on hledger.org
-has worked examples. The right treatment varies by jurisdiction, so
-check your local tax rules.
+lot events](/lot-events.html) on hledger.org has worked examples. The
+right treatment varies by jurisdiction, so check your local tax rules.
 
 #### Cost basis methods
 
@@ -14313,11 +14505,15 @@ meaningful for holding periods. Lot names omit the cost
 (`{2026-01-15}`), the average appears in the [holdings](#holdings) Avg
 cost column and in disposal postings shown by `print -x`, and
 transferring lots into or out of the pool carries the average with them
-(a lot\'s original cost can\'t be recovered from a pool). [close
-\--lots](#close) writes each lot with the pool\'s average cost as of the
-closing date (`{2026-01-15, $55}`), so that its output can be read back,
-eg to start a new file. (`print --lots` output for AVERAGE lots can\'t
-be read back yet.)
+(a lot\'s original cost can\'t be recovered from a pool). Balance
+reports add up postings, which keep the costs as written, so
+`balance --lots` with `-B` or `--gain` divides an account\'s cost (and
+gain) between its lots by their purchase costs, not by the average; the
+account totals are right, and `holdings --lots` shows each lot at the
+average cost. [close \--lots](#close) writes each lot with the pool\'s
+average cost as of the closing date (`{2026-01-15, $55}`), so that its
+output can be read back, eg to start a new file. (`print --lots` output
+for AVERAGE lots can\'t be read back yet.)
 
 The **\*ALL** variants additionally check that the lots selected are the
 ones that would be chosen across all accounts holding the commodity, and
@@ -14610,8 +14806,9 @@ Internally, each lot is identified by its cost basis date plus an
 optional label. Lots of a commodity acquired on the same date (even in
 different accounts) must have unique labels to help identify them. If
 you don\'t provide these, hledger adds sequential labels automatically
-(`"0001"`, `"0002"`, ..). Labels are used for sorting, so if you write
-your own, make them sortable.
+(`"0001"`, `"0002"`, ..). `print -x` shows these on the acquiring
+postings, as well as on later postings referring to those lots. Labels
+are used for sorting, so if you write your own, make them sortable.
 
 Automatic labels depend on which transactions hledger reads, so the same
 lot can get a different label when files are combined (eg yearly files
@@ -14857,8 +15054,17 @@ The forecast period starts on:
   - the start date in `--forecast`\'s argument
 - otherwise (if those are not available): the later of
   - the report start date specified with `-b`/`-p`/`date:`
-  - the day after the latest ordinary transaction in the journal
+  - the day after the latest ordinary transaction in the same file tree
 - otherwise (if none of these are available): today.
+
+When you read several file trees (with several `-f` options), each
+one\'s forecast is generated separately (see [Combining file
+trees](#combining-file-trees)). So a file containing only periodic
+transaction rules, read alongside a file of ordinary transactions, will
+forecast from today, not from the other file\'s latest transaction. To
+forecast from the latest ordinary transaction, read both files in one
+file tree, using a parent file which [includes](#include-directive)
+them; or set the start date explicitly with `--forecast=START..`.
 
 The forecast period ends on:
 
@@ -14926,6 +15132,7 @@ or `-a/--all` flags.
 | `ptype:dispose` | Negative postings with lot annotations, or in a lotful commodity, with no matching counterposting (positive, in a liability account: covering a short position) | Selects and reduces existing lots |
 | `ptype:transfer-from` | The negative posting of a pair of counterpostings, at least one with lot annotation or a lotful commodity; or a negative lot posting with an equity counterpart (equity transfer) | Moves lots between accounts, preserving cost basis |
 | `ptype:transfer-to` | The positive posting of a transfer pair; or a positive lot posting with an equity counterpart (equity transfer, e.g. opening balances) | As above |
+| `atcost-disposal` | The dispose postings, and the receiving non-asset postings, of an in-kind disposal without a price (a fee, gift..) | Prices them at cost basis, so the entry balances at cost with no gain |
 | `ptype:gain` | In a disposal: a user-written posting to a `Gain`-type account (or, failing that, a non-asset/liability/equity posting without which the entry balances); or the realised-gain posting hledger generates | Records the realised capital gain/loss; set aside by the transaction balancer, so the disposal balances at cost basis |
 
 ## PART 5: MORE ABOUT THE COMMAND LINE
@@ -15498,6 +15705,23 @@ reference:
 | In `repl` or a `run` script | Use single or double quotes, enclosing all or part of an argument |
 | In `ghci` (the Haskell REPL) | Use double quotes, and enclose the whole argument |
 
+##### Wildcards
+
+On unix, the shell expands wildcards like `*.csv` into matching file
+names before hledger sees them. (So quote query arguments containing
+`*`, `?` or `[`, in case they match some files.) Windows CMD and
+PowerShell don\'t do that; they pass wildcards to the program.
+
+So hledger expands glob patterns itself in some places: the
+[import](#import) command\'s file arguments (all matched files), `-f`
+and `LEDGER_FILE` (the first matched file only), and the
+[`include`](#include-directive) directive and CSV [`source`](#source)
+rule.
+
+To read several files with `-f` on Windows, list them
+(`-f a.journal -f b.journal`), or [include](#include-directive) them
+from one file.
+
 #### Unicode characters
 
 hledger is expected to handle non-ascii characters correctly:
@@ -15840,9 +16064,10 @@ If using version control, don\'t forget to `git add` the new file.
 
 ### hledger 1 and hledger 2
 
-hledger 2 reads hledger 1 data, and most hledger 1 journals work unchanged. hledger 1 (1.52.x)
-continues to receive essential fixes, and both can be installed side by
-side (eg by renaming the hledger 1 executable to `hledger1`).
+hledger 2 reads hledger 1 data, and most hledger 1 journals work
+unchanged. hledger 1 (1.52.x) continues to receive essential fixes, and
+both can be installed side by side (eg by renaming the hledger 1
+executable to `hledger1`).
 
 To upgrade from hledger 1:
 
@@ -15894,12 +16119,14 @@ error), and see memory and garbage collection statistics with
 `+RTS -c -RTS` to use the compacting garbage collector; on large
 journals this can reduce memory use by 20-40%, while running 40-60%
 slower. (A RTS `-M` limit also enables this automatically, as memory use
-approaches the limit.) A multi-period report with more than 10,000
-periods, or a `--forecast` that would generate more than 100,000
-transactions (which in practice means a mistyped date somewhere, making
-the report or the forecast span thousands of years), prints a warning
-before starting, since it may need a lot of memory, so that you can
-cancel it.
+approaches the limit.) To keep a typo (such as a mistyped year) from
+making hledger hang or use up all memory, hledger limits how much it
+will generate, to one million of each of these: report periods;
+multi-period balance report cells (accounts times periods); transactions
+generated by `--forecast`; and days in a timeclock session. Exceeding
+one is an error, which helps you find the mistyped date or narrow the
+report. (Numbers in amounts are also limited, to exponents of one
+million, eg `1e1000000`.)
 
 ### Troubleshooting
 

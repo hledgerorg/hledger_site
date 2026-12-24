@@ -27,7 +27,7 @@ or\
 
 ## DESCRIPTION
 
-This manual is for hledger\'s web interface, version 2.0. See also the
+This manual is for hledger\'s web interface, version 2.0.1. See also the
 hledger manual for common concepts and file formats.
 
 hledger is a robust, user-friendly, cross-platform set of programs for
@@ -168,7 +168,7 @@ options](hledger.md#options):
       -I                        shortcut for --ignore-assertions --ignore-lots
          --txn-tolerance=...    how much imbalance to allow in transactions:
                                 'entry':   - the entry's precision (default)
-                                'display': - display precision (legacy)
+                                'display': - display precision (deprecated)
          --infer-costs          infer costs from conversion equity postings
          --infer-equity         infer conversion equity postings from costs
          --infer-imbalance      add postings showing tolerated imbalances

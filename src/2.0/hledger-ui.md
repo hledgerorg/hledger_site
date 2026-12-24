@@ -27,8 +27,8 @@ or\
 
 ## DESCRIPTION
 
-This manual is for hledger\'s terminal interface, version 2.0. See also
-the hledger manual for common concepts and file formats.
+This manual is for hledger\'s terminal interface, version 2.0.1. See
+also the hledger manual for common concepts and file formats.
 
 hledger is a robust, user-friendly, cross-platform set of programs for
 tracking money, time, or any other commodity, using double-entry
@@ -123,7 +123,7 @@ options](hledger.md#options):
       -I                        shortcut for --ignore-assertions --ignore-lots
          --txn-tolerance=...    how much imbalance to allow in transactions:
                                 'entry':   - the entry's precision (default)
-                                'display': - display precision (legacy)
+                                'display': - display precision (deprecated)
          --infer-costs          infer costs from conversion equity postings
          --infer-equity         infer conversion equity postings from costs
          --infer-imbalance      add postings showing tolerated imbalances
@@ -486,7 +486,7 @@ startup or after a reload, until the next key press.
 ## WATCH MODE
 
 hledger-ui immediately shows the effect of any file changes, reloading
-automatically. (This is enabled by default since 1.99.5.)
+automatically. (This is enabled by default since 2.0.)
 
 If you don\'t want this - eg because your data is very large or
 constantly changing, or because file notifications don\'t work well on
