@@ -246,6 +246,8 @@ You can follow this page with hledger 2.0, with these differences:
 
 ## Troubleshooting
 
+`hledger setup` (in main) checks for common problems with the scripts and prices files. Also:
+
 - **"some data could not be fetched"**: see the messages above that. Often it's a temporary problem at the provider, so try again later.
   Meanwhile, `import -g` imports what it can.
 - **"getdata is not executable"**: run the `chmod` command shown.
