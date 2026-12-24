@@ -1,6 +1,6 @@
 # Install
 
-The current hledger release is **2.0.1**; <!-- comment needed for the setup command: "current hledger release" -->
+The current hledger release is **2.0.2**; <!-- comment needed for the setup command: "current hledger release" -->
 see [What's new in hledger 2](whatsnew.md), or the full [release notes](relnotes.md).
 You can install it by any of these methods:
 
@@ -20,10 +20,10 @@ or copy-paste the install command from [Get hledger installed](get-hledger-insta
 or use a download tool like [eget](https://github.com/zyedidia/eget?tab=readme-ov-file#how-to-get-eget):
 <!-- ([![RSS](images/rss.png) RSS feed](https://github.com/hledgerorg/hledger/releases.atom)). -->
 
-[![hledger release binaries](https://img.shields.io/badge/hledger_release_binaries-2.0.1-brightgreen.svg)][release binaries]
+[![hledger release binaries](https://img.shields.io/badge/hledger_release_binaries-2.0.2-brightgreen.svg)][release binaries]
 `eget hledgerorg/hledger --all`
 
-[release binaries]: https://github.com/hledgerorg/hledger/releases/tag/2.0.1
+[release binaries]: https://github.com/hledgerorg/hledger/releases/tag/2.0.2
 
 ## Packaged binaries
 
@@ -147,7 +147,7 @@ to check your installation. If this doesn't work, read on..
 After installing, try to run the hledger tools (hledger, hledger-ui, hledger-web) and look for the expected versions. Eg:
 
     $ hledger --version
-    hledger 2.0.1-...-20261223, mac-aarch64
+    hledger 2.0.2-...-20261224, mac-aarch64
 
 If this doesn't work, you may need to add the binaries' install directory to your shell's PATH.
 
@@ -363,7 +363,7 @@ Get the [hledger source code](https://github.com/hledgerorg/hledger/commits/main
 
     git clone https://github.com/hledgerorg/hledger
     cd hledger
-    git checkout 2.0.1   # switch to the latest release tag (optional)
+    git checkout 2.0.2   # switch to the latest release tag (optional)
 
 Then build and install with stack:
 
@@ -402,7 +402,7 @@ Get the hledger source:
 
     git clone https://github.com/hledgerorg/hledger
     cd hledger
-    git checkout 2.0.1   # switch to the latest release tag (optional)
+    git checkout 2.0.2   # switch to the latest release tag (optional)
 
 Build and install hledger:
 
