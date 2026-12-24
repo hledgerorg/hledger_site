@@ -39,7 +39,7 @@ The end result should be that you can run `hledger --version` and see the curren
 (the one shown at the top of the [Install](install.md) page):
 ```
 $ hledger --version
-hledger 2.0 ...
+hledger 2.0.1 ...
 ```
 
 The examples in this book were tested with hledger 1, and most will be the same with hledger 2 (see [Upgrading to hledger 2](upgrading.md)).
