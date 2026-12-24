@@ -199,7 +199,8 @@ because the older transactions are missing. Add an [opening balances](5-minute-q
 ## Prices
 
 `get` also downloads daily market prices, if your journal contains more than one currency or commodity.
-The `prices/getprices` script installed by `init` uses [pricehist](prices.md#pricehist), which you can install with, eg:
+The `prices/getprices` script installed by `init` can download currencies' prices without further setup.
+For stock and cryptocurrency prices, it uses [pricehist](prices.md#pricehist), which you can install with, eg:
 
 ```cli
 $ uv tool install pricehist
