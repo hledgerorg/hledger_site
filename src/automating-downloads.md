@@ -87,7 +87,7 @@ SimpleFIN needs an access url, which contains a password.
 The demo account's is public: `https://demo:demo@beta-bridge.simplefin.org/simplefin`.
 To get your own later, see [hledger and SimpleFIN](simplefin.md#setup).
 
-Edit `data/getdata`. Remove the "sample stub script" message, and uncomment and adjust the SimpleFIN lines:
+Edit `data/getdata`. Remove the "nothing to download yet" message, and uncomment and adjust the SimpleFIN lines:
 
 ```bash
 export SIMPLEFIN_ACCESS_URL='https://demo:demo@beta-bridge.simplefin.org/simplefin'
@@ -101,7 +101,7 @@ Now try it:
 
 ```cli
 $ hledger get --transactions
-running: cd ~/finance/data && getdata
+Transactions: running data/getdata
 getdata: fetching simplefin.json
 ```
 
@@ -248,7 +248,7 @@ You can follow this page with hledger 2.0, with these differences:
 
 `hledger setup` (in main) checks for common problems with the scripts and prices files. Also:
 
-- **"some data could not be fetched"**: see the messages above that. Often it's a temporary problem at the provider, so try again later.
+- **"failed", or "some data could not be fetched"**: see the messages near that. Often it's a temporary problem at the provider, so try again later.
   Meanwhile, `import -g` imports what it can.
 - **"getdata is not executable"**: run the `chmod` command shown.
 - **"command not found"**: install the script or program mentioned, somewhere in your `PATH`.
