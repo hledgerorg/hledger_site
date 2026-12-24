@@ -15,7 +15,7 @@ Any other source which can be downloaded with a command will work similarly.
 `import -g` works in hledger 2.0 too, but these things used below are new in 2.1:
 `init --template get`, the `fetch` function in `getdata`, scripts asking for input, and the `dedup` rule.
 
-You'll need a unix-like system with bash, [curl](https://curl.se), [jq](https://jqlang.org) and python 3.
+This how-to assumes a unix-like system with bash, [curl](https://curl.se), [jq](https://jqlang.org) and python 3.
 
 If you are new to importing CSV, you might like to read the [CSV tutorial](import-csv.md) first.
 
@@ -50,7 +50,7 @@ $ rm data/bankofireland-checking.csv rules/bankofireland-checking.csv.rules
 Or if you already have a journal, go to its directory and add just the scripts (existing files won't be changed):
 
 ```cli
-$ hledger init --template get .
+$ hledger init --template=get .
 $ mkdir -p rules
 ```
 
@@ -198,7 +198,7 @@ $ uv tool install pricehist
 ```
 
 `get` runs the script for each commodity, and saves the prices in `prices/COMMODITY.prices`.
-You can fetch only prices with `hledger get --prices`, and see them in reports with [`-V`](dev/hledger.md#value-reporting), eg `hledger bal -V`.
+You can fetch only prices with `hledger get --prices`, and use them in reports with [`-V` or `-X`](dev/hledger.md#value-reporting), eg `hledger bal -V`.
 Some currencies and commodities may need another price provider, or an API key; customise the script as needed.
 See also [Getting prices](prices.md).
 
