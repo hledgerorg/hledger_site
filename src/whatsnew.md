@@ -163,7 +163,7 @@ Our [AI policy](AI.md) gives more reasoning, rules, and evolving thoughts on the
 
 If you prefer to avoid hledger 2, hledger 1 is still a great tool,
 and has had no AI-assisted development up to 1.52.1.
-(hledger-web 1.52.2+ contains a few small but necessary security fixes backported from hledger 2.)
+(hledger-web 1.52.2+, and hledger 1.52.5+, contain a few small but necessary security fixes made with AI assistance.)
 
 ## Next steps
 
