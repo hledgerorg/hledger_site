@@ -224,6 +224,27 @@ If a bank has no way to automate downloading, download its CSV files with your w
 `import` can still read those: `source` rules look in `~/Downloads` too, eg `source Checking1*.csv`.
 More example rules are in [examples/csv](https://github.com/hledgerorg/hledger/tree/main/examples/csv).
 
+## Updating the scripts
+
+Upgrading hledger does not update your copies of these scripts.
+Improvements to them are mentioned in the [release notes](relnotes.md).
+
+| Script                                                                          | Usually installed in | To update                                    |
+|---------------------------------------------------------------------------------|----------------------|----------------------------------------------|
+| `getdata`                                                                       | `data/`              | Merge, since it contains your downloads      |
+| `getprices`                                                                     | `prices/`            | Replace; or merge, if you have customised it |
+| `simplefinsetup`, `simplefinjson`, `simplefincsv`, <br>`paypaljson`, `paypalcsv` | your `PATH`          | Replace                                      |
+
+To merge `getdata` or `getprices`: rename your old script, run `hledger init --template=get .` to install the new one
+(in the directory containing your main journal file), and copy your customisations to it.
+
+To replace the others: repeat the download in step 2, with the names of the scripts you use.
+But if your `simplefinjson` or `paypaljson` came from hledger 2.0.2 or older, they may contain your credentials.
+Move those to `getdata` first, as in step 3.
+
+Then check the results with `hledger get`, and `hledger import --dry-run`.
+If a script's CSV output has changed, you may need to update your rules files.
+
 ## Notes for hledger 2.0
 
 You can follow this page with hledger 2.0, with these differences:
