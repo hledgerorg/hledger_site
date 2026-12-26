@@ -114,7 +114,9 @@ Scripts run by `get` can use the terminal, so it's fine if your password manager
 
 ## 4. Write rules files
 
-First, what are the accounts called ? `simplefincsv` converts the JSON to CSV,
+`data/simplefin.json` holds the data of all your accounts together (in the demo, a savings and a checking account).
+Each account needs its own rules file, which selects just that account's data, by name.
+So first, look up the accounts' names. `simplefincsv` converts the JSON to CSV,
 beginning each account with an "account" line, showing the balance, institution, account name, currency, and id:
 
 ```cli
@@ -123,7 +125,7 @@ $ simplefincsv data/simplefin.json | grep '^"account"'
 "account","24302.23","SimpleFIN Demo","SimpleFIN Checking","USD","Demo Checking"
 ```
 
-Each account needs a rules file. They have much in common, so put that in a shared file, `rules/_simplefin.rules`.
+The rules files will have much in common, so put that in a shared file, `rules/_simplefin.rules`.
 (`import` ignores files whose name begins with `_`.)
 
 ```rules
@@ -157,9 +159,11 @@ include   _simplefin.rules
 account1  assets:bank:savings
 ```
 
-The [`source`](dev/hledger.md#source) rule reads `data/simplefin.json`, and extracts one account's transactions from it.
-The text in quotes is a case-insensitive regular expression, matching the institution, account name, and id shown above.
-It should match just one account.
+In each file, the [`source`](dev/hledger.md#source) rule reads the same `data/simplefin.json`,
+and `simplefincsv` extracts one account's transactions from it.
+The text in quotes says which account: it is a case-insensitive regular expression,
+matched against the institution, account name, and id shown above (eg `'simplefin savings'` matches "SimpleFIN Savings").
+Make sure that it matches just one account.
 
 (Don't add an [`archive`](dev/hledger.md#archive) rule here. It would move `simplefin.json` away after the first account was imported.)
 
