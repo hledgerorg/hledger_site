@@ -240,6 +240,11 @@ summary {
   padding-left:0;
 }
 
+/* Folding the current page in the sidebar hides its headings too, not just its child pages. */
+#mdbook-sidebar .chapter-item:not(.expanded) > .on-this-page {
+  display: none;
+}
+
 /* Sidebar group headings (draft chapters, which fold/unfold their pages):
    use the regular link colour instead of the dim "non-existent page" colour,
    and look clickable (site.js makes clicking them toggle the fold). */
