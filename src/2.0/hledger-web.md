@@ -27,7 +27,7 @@ or\
 
 ## DESCRIPTION
 
-This manual is for hledger\'s web interface, version 2.0.2. See also the
+This manual is for hledger\'s web interface, version 2.0.3. See also the
 hledger manual for common concepts and file formats.
 
 hledger is a robust, user-friendly, cross-platform set of programs for
@@ -135,6 +135,21 @@ integrating hledger-web within a larger website. The default is
 `http://HOST:PORT/` using the server\'s configured host address and TCP
 port (or `http://HOST` if PORT is 80). Note this affects url generation
 but not route parsing.
+
+For security, hledger-web answers only requests made to a host name it
+recognises:
+
+- an IP address
+- a local name: `localhost`, a name with no dots, or one ending in
+  `.localhost`, `.local`, `.internal` or `.home.arpa`
+- the host name in `--base-url`, or one given to `--host`.
+
+Other requests are refused, with status 403. This stops malicious web
+sites using \"DNS rebinding\" to reach your hledger-web through your
+browser. So if you access hledger-web by a public domain name, directly
+or through a reverse proxy, use `--base-url` to specify it (eg
+`--base-url=https://hledger.example.com`). This check is not done with
+`--socket` or `--allow=sandstorm`, where it isn\'t needed.
 
 hledger-web also supports many of hledger\'s [general
 options](hledger.md#options):
@@ -763,10 +778,12 @@ JSON representation of a hledger transaction (partial data won\'t do).
 The journal must still be readable with the transaction added, with
 hledger-web\'s startup options (see [Editing, uploading,
 downloading](#editing-uploading-downloading)); if not, the response has
-status 400 and the error message, and the journal is not changed. You
-can get sample JSON from hledger-web\'s `/transactions` or
-`/accounttransactions`, or from hledger\'s print command. Eg, this saves
-the first transaction of the sample journal to `txn.json`:
+status 400 and the error message, and the journal is not changed.
+Newlines are allowed only in comments; elsewhere they are replaced with
+spaces, or the transaction is refused. You can get sample JSON from
+hledger-web\'s `/transactions` or `/accounttransactions`, or from
+hledger\'s print command. Eg, this saves the first transaction of the
+sample journal to `txn.json`:
 
 ```
 $ hledger -f examples/sample.journal print -O json | python3 -c 'import json,sys; json.dump(json.load(sys.stdin)[0], sys.stdout, indent=4)' > txn.json
