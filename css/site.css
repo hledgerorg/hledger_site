@@ -230,6 +230,15 @@ summary {
   padding-left: 0.5em;
   margin-block-start: 0;
 }
+/* Space all rows evenly, page links and headings alike, whatever their depth;
+   with the lines of a wrapped one slightly closer together. */
+#mdbook-sidebar .header-item {
+  margin-block-end: 0;
+}
+#mdbook-sidebar .chapter-link-wrapper {
+  line-height: 1.3;
+  padding-block: 0.1em;
+}
 #mdbook-sidebar .section {
   line-height: normal;
   padding-inline-start: 1em;
