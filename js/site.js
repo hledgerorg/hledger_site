@@ -84,3 +84,19 @@ if (!window.hledgerSidebarGroupsClickable) {
     if (heading) heading.parentElement.parentElement.classList.toggle('expanded');
   });
 }
+
+// Give the current page a fold/unfold arrow in the sidebar if its headings are listed there.
+// (mdbook adds one only to pages with child pages; site.css makes it hide the headings too.)
+// This runs after mdbook's toc.js has added the headings.
+document.addEventListener('DOMContentLoaded', function () {
+  var headings = document.querySelector('#mdbook-sidebar .on-this-page');
+  if (!headings) return;
+  var item = headings.parentElement;
+  var row = item.querySelector(':scope > .chapter-link-wrapper');
+  if (!row || row.querySelector('.chapter-fold-toggle')) return;
+  var arrow = document.createElement('a');
+  arrow.className = 'chapter-fold-toggle';
+  arrow.innerHTML = '<div>❱</div>';
+  arrow.addEventListener('click', function () { item.classList.toggle('expanded'); });
+  row.appendChild(arrow);
+});
