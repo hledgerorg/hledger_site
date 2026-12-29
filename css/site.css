@@ -122,10 +122,12 @@ html {
   font-size: 0.9em;
   padding: 0 0.15em;
 }
-.content :is(h1, h2, h3, h4) { line-height: 1.25; }
+.content :is(h1, h2, h3, h4, h5, h6) { line-height: 1.25; }
 .content h2 { font-size: 1.7em; margin-block: 2em 0.6em; }
 .content h3 { font-size: 1.4em; margin-block: 1.8em 0.5em; }
-.content h4 { font-size: 1.15em; margin-block: 1.5em 0.4em; }
+.content h4 { font-size: 1.2em; margin-block: 1.5em 0.4em; }
+.content h5 { font-size: 1.1em; margin-block: 1.4em 0.4em; }
+.content h6 { font-size: 1em; margin-block: 1.4em 0.4em; }
 .content .header:is(:link, :visited) {
   color: var(--heading-fg);
 }
