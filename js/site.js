@@ -74,9 +74,9 @@ function highlightCurrentDocVersion() {
   });
 }
 
-// In command line examples, show the commands (lines beginning with "$ ", and any lines continuing them
-// after a backslash) in bold, to distinguish them from their output.
-document.querySelectorAll('pre > code.language-cli').forEach(function (code) {
+// In code blocks, show command lines (beginning with "$ ", and any lines continuing them after a backslash)
+// in bold, to distinguish them from their output.
+document.querySelectorAll('pre > code').forEach(function (code) {
   code.innerHTML = code.innerHTML.replace(/^\$ (.*\\\n)*.*/gm, '<b>$&</b>');
 });
 
