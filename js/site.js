@@ -74,6 +74,12 @@ function highlightCurrentDocVersion() {
   });
 }
 
+// In command line examples, show the commands (lines beginning with "$ ", and any lines continuing them
+// after a backslash) in bold, to distinguish them from their output.
+document.querySelectorAll('pre > code.language-cli').forEach(function (code) {
+  code.innerHTML = code.innerHTML.replace(/^\$ (.*\\\n)*.*/gm, '<b>$&</b>');
+});
+
 // Make the sidebar's group headings (draft chapters) fold/unfold when their text is clicked,
 // not just when their arrow is clicked. (mdbook's own handler is on the arrow only.)
 // Guarded, since this file is included twice and a doubled handler would toggle twice.
