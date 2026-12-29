@@ -159,8 +159,10 @@ pre {
   margin: 1em;
 }
 
-/* Code blocks have no border, and a background colour showing the kind of file:
+/* Code has no border or background, except that hledger's file formats have a background colour:
    pale in the light themes, dark in the dark themes (and, without javascript, when showing dark colours). */
+.hljs { background: none; }
+.rust { --inline-code-color: #55524a; } /* darker, to stay readable without a background */
 :root {
   --journal-bg: #e9f7e1;
   --csv-bg: #fbe4e8;
