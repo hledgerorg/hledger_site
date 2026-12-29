@@ -158,38 +158,37 @@ code {
 pre {
   margin: 1em;
 }
-pre > code.hljs {
-  border:thin solid lightgrey;
+
+/* Code blocks have no border, and a background colour showing the kind of file:
+   pale in the light themes, dark in the dark themes (and, without javascript, when showing dark colours). */
+:root {
+  --journal-bg: #e9f7e1;
+  --csv-bg: #fbe4e8;
+  --rules-bg: #efe7fb;
+  --timeclock-bg: #e3edfb;
+  --timedot-bg: #dff4f4;
 }
-pre > code.language-cli {
-  border:none;
-  font-weight: bold;
+:is(.coal, .navy, .ayu) {
+  --journal-bg: #1b2f1e;
+  --csv-bg: #3a2029;
+  --rules-bg: #2f2347;
+  --timeclock-bg: #1c2b45;
+  --timedot-bg: #153236;
 }
-pre > code.language-journal {
-  border:thin solid green;
-  background-color: #e0ffd0;
-  color:black !important;
+@media (prefers-color-scheme: dark) {
+  html:not(.js) {
+    --journal-bg: #1b2f1e;
+    --csv-bg: #3a2029;
+    --rules-bg: #2f2347;
+    --timeclock-bg: #1c2b45;
+    --timedot-bg: #153236;
+  }
 }
-pre > code.language-csv {
-  border:thin solid darkred;
-  background-color: lightpink;
-  color:black !important;
-}
-pre > code.language-rules {
-  border:thin solid palevioletred;
-  background-color: #fdd;
-  color:black !important;
-}
-pre > code.language-timeclock {
-  border:thin solid darkblue;
-  background-color: lightblue;
-  color:black !important;
-}
-pre > code.language-timedot {
-  border:thin solid darkcyan;
-  background-color: lightcyan;
-  color:black !important;
-}
+pre > code.language-journal { background-color: var(--journal-bg); }
+pre > code.language-csv { background-color: var(--csv-bg); }
+pre > code.language-rules { background-color: var(--rules-bg); }
+pre > code.language-timeclock { background-color: var(--timeclock-bg); }
+pre > code.language-timedot { background-color: var(--timedot-bg); }
 
 /* .screenshot-right { 
   float:right; 
