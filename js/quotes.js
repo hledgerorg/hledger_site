@@ -1099,4 +1099,8 @@ Quick answers from running it day-to-day for our own company (strictly an intern
 • Statements & QBO limits: Moving our operating books to plain-text hledger removed the API blind spots. Every period carries hard balance assertions, so the ledger mathematically fails a check if a penny drifts.
 --Hold2 Strategies
 
+I've been introduced to haskell, just, emacs, and now matrix through the project. I've been watching development from the outside mostly through reading the docs (which are phenomenal), but I needed to send a personal thank you to you all.  
+I'm very impressed by the 2.0 release.  I do not use hledger for investments tracking (because that's what I pay my financial advisor for!) but I've learned a lot about some of the accounting nuances my advisor tells me that I don't understand just by reading these docs about your implementation.
+--zjr
+
 `; const quotes = quotesmd.trim().split('\n\n').map(q => q.replace(/^\*|\*$/g, '').trim());
