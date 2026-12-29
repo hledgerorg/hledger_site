@@ -61,7 +61,7 @@ with a date field.
 Here is a small journal file, describing some starting balances and two
 transactions:
 
-```
+``` journal
 2025-01-01 * opening balances
   assets:bank:checking             $1000 = $1000
   assets:cash                       $100 = $100
@@ -103,7 +103,7 @@ To get started, run `hledger add` and follow the prompts, or save some
 entries like the above in `$HOME/.hledger.journal`, then try commands
 like:
 
-```
+``` cli
 $ hledger print -x
 $ hledger aregister assets
 $ hledger balance
@@ -130,7 +130,7 @@ bank, closing a file at end of year, or migrating between hledger 1 and
 hledger reads one or more data files, each time you run it. You can
 specify a file with `-f`, like so
 
-```
+``` cli
 $ hledger -f FILE [-f FILE2 ...] print
 ```
 
@@ -193,7 +193,7 @@ You can also force a specific reader/format by prefixing the file path
 with the format and a colon. Eg, to read a .dat file containing tab
 separated values:
 
-```
+``` cli
 $ hledger -f tsv:/some/file.dat stats
 ```
 
@@ -201,14 +201,14 @@ $ hledger -f tsv:/some/file.dat stats
 
 The file name `-` means standard input:
 
-```
+``` cli
 $ cat FILE | hledger -f- print
 ```
 
 If reading non-journal data in this way, you\'ll need to write the
 format as a prefix, like `timeclock:` here:
 
-```
+``` cli
 $ echo 'i 2009/13/1 08:00:00' | hledger print -f timeclock:-
 ```
 
@@ -718,7 +718,7 @@ Next, these commands are described in detail.
 
 Show some part of hledger\'s documentation.
 
-```
+``` flags
 Flags:
   -i                       use info when showing the manual
   -m                       use man when showing the manual
@@ -763,7 +763,7 @@ to stdout.
 
 Examples:
 
-```
+``` cli
 $ hledger help                    # show the quick reference
 $ hledger help -h                 # show the help command's options
 $ hledger help commands           # list all commands
@@ -780,7 +780,7 @@ $ hledger help examples add       # show examples for the add command
 Start an interactive prompt for running hledger commands. Input files
 are reloaded only when they change, so commands run faster.
 
-```
+``` flags
 Flags:
      --no-watch             disable automatic reloading of changed input
                             files, config aliases and addon commands
@@ -844,7 +844,7 @@ To exit the REPL, use control-D or `q` or `quit` or `exit`.
 
 Start the REPL and enter some commands:
 
-```
+``` cli
 $ hledger repl 
 hledger 1.52
 Enter hledger commands. To exit, enter 'quit' or 'exit', or send EOF / control-d.
@@ -861,7 +861,7 @@ Main file           : .../2025.journal
 
 or:
 
-```
+``` cli
 $ hledger repl -f some.journal
 hledger 1.52
 Enter hledger commands. To exit, enter 'quit' or 'exit', or send EOF / control-d.
@@ -878,7 +878,7 @@ some> bs -f other.journal
 Run a sequence of hledger commands, provided as files or command line
 arguments. Input files are parsed just once, so the commands run faster.
 
-```
+``` flags
 Flags:
   -O --output-format=FMT    select the output format. Supported formats:
                             html.
@@ -945,7 +945,7 @@ folded; and a heading for each `echo`. Commands which can produce HTML
 destination](#output-destination)), which is a convenient way to see
 several reports, or charts, at once:
 
-```
+``` cli
 $ hledger run --view -- echo Overview -- is -M --chart -- bs -Q --chart -- reg expenses -p thismonth
 ```
 
@@ -962,7 +962,7 @@ name.
 
 Run commands from the command line:
 
-```
+``` cli
 hledger -f some.journal run -- balance assets --depth 2 -- balance liabilities -f /some/other.journal --depth 3 --transpose -- stats
 ```
 
@@ -972,13 +972,13 @@ then run `balance liabilities --depth 3 --transpose` on
 
 Run commands from standard input:
 
-```
+``` cli
 (echo "files"; echo "stats") | hledger -f some.journal run
 ```
 
 Run commands as a script:
 
-```
+``` cli
 $ cat report
 #!/usr/bin/env -S hledger run -f some.journal
 
@@ -995,7 +995,7 @@ echo "Commands from another.script, applied to another.journal"
 run -f another.journal another.script
 ```
 
-```
+``` cli
 $ chmod +x report
 $ ./report
 List of accounts in some.journal
@@ -1016,7 +1016,7 @@ Runs [hledger-web](hledger-web.md), a web UI (if installed).
 
 Add new transactions to a journal file, with interactive prompting.
 
-```
+``` flags
 Flags:
      --no-new-accounts      don't allow creating new accounts
      --layout=hledger1|COL  how should posting amounts be aligned ?
@@ -1124,7 +1124,7 @@ Fetch new transactions and market prices for the journal, by running
 prices files automatically; new transaction data is just saved, for
 later conversion & import by `import`.
 
-```
+``` flags
 Flags:
      --transactions         fetch transactions only
      --prices               fetch prices only
@@ -1240,7 +1240,7 @@ this:
 Import new transactions from one or more data files to the main journal.
 Or with no arguments, import from the rules files in `rules/`.
 
-```
+``` flags
 Flags:
   -g --get                  fetch new data first by running the get command
      --catchup              just mark all transactions as already imported
@@ -1274,11 +1274,11 @@ dry run does this check too.
 
 Examples:
 
-```
+``` cli
 $ hledger import bank1-checking.csv bank1-savings.csv
 ```
 
-```
+``` cli
 $ hledger import *.csv
 ```
 
@@ -1325,7 +1325,7 @@ It\'s useful to preview the import by running first with `--dry-run`, to
 sanity check the range of dates being imported, and to check the effect
 of your conversion rules if converting from CSV. Eg:
 
-```
+``` cli
 $ hledger import bank.csv --dry-run
 ```
 
@@ -1338,14 +1338,14 @@ The dry run output is valid journal format, so hledger can re-parse it.
 If the output is large, you could show just the uncategorised
 transactions like so:
 
-```
+``` cli
 $ hledger import --dry-run bank.csv | hledger -f- -I print unknown
 ```
 
 You could also run this repeatedly to see the effect of edits to your
 conversion rules:
 
-```
+``` cli
 $ watchexec -- "hledger import --dry-run bank.csv | hledger -f- -I print unknown"
 ```
 
@@ -1353,7 +1353,7 @@ Once the conversion and dates look good enough to import to your
 journal, perhaps with some manual fixups to follow, you would do the
 actual import:
 
-```
+``` cli
 $ hledger import bank.csv
 ```
 
@@ -1481,7 +1481,7 @@ you can import with [`print`](#print), which leaves implicit amounts
 implicit. (`print` can also do overlap detection like import, with the
 `--new` flag):
 
-```
+``` cli
 $ hledger print --new -f bank.csv >> $LEDGER_FILE
 ```
 
@@ -1534,7 +1534,7 @@ If your journal is split into several files, eg a main file which
 includes one file per year, you can append the new entries to one of
 those files with `--to`:
 
-```
+``` cli
 $ hledger -f main.journal import --to transactions/2026.journal bank.csv
 ```
 
@@ -1659,7 +1659,7 @@ archive first `bank.csv`, then `bank (2).csv`.
 
 List the account names used or declared in the journal.
 
-```
+``` flags
 Flags:
   -u --used                 list accounts used
   -d --declared             list accounts declared
@@ -1720,7 +1720,7 @@ depth-clipped with `depth:N` or `--depth N` or `-N`.
 
 Examples:
 
-```
+``` cli
 $ hledger accounts
 assets:bank:checking
 assets:bank:saving
@@ -1732,7 +1732,7 @@ income:salary
 liabilities:debts
 ```
 
-```
+``` cli
 $ hledger accounts --undeclared --directives >> $LEDGER_FILE
 $ hledger check accounts
 ```
@@ -1742,7 +1742,7 @@ $ hledger check accounts
 Show a bar chart of transaction counts per week, or other report
 interval.
 
-```
+``` flags
 Flags:
   -O --output-format=FMT    select the output format. Supported formats:
                             txt, svg, html, csv, tsv, json.
@@ -1792,7 +1792,7 @@ show the total count and the average count per period below the chart
 
 Examples:
 
-```
+``` cli
 $ hledger activity -M -T -A -w 40
 Transaction counts in 2008:
 
@@ -1812,7 +1812,7 @@ Dec  1  █
 Total 5, Average 0.4
 ```
 
-```
+``` cli
 $ hledger activity -M --postings -1 -w 40
 Posting counts in 2008:
 
@@ -1840,7 +1840,7 @@ Dec  2  ▓▒
 Show the transactions and running balances in one account, with one
 entry per transaction.
 
-```
+``` flags
 Flags:
      --txn-dates            filter strictly by transaction date, not posting
                             date. Warning: this can show a wrong running
@@ -1916,7 +1916,7 @@ real-world running balance.
 An example: this shows the transactions and historical running balance
 during july, in the first account whose name contains \"checking\":
 
-```
+``` cli
 $ hledger areg checking date:jul
 ```
 
@@ -1935,7 +1935,7 @@ shows the matched accounts instead: this account, or the subaccounts of
 it that were posted to. This is useful when the account has subaccounts,
 eg:
 
-```
+``` cli
 $ hledger areg expenses --matched
 ```
 
@@ -2004,7 +2004,7 @@ Show accounts with some kind of summed numeric data: balance changes per
 period, end balances on period end dates, simple capital gains, budget
 goal performance, etc.
 
-```
+``` flags
 Flags:
      --sum                     calculation mode: show sum of posting amounts
                                (default)
@@ -2190,7 +2190,7 @@ Accounts are sorted by [declaration order](#account-directive) if any,
 and then alphabetically by account name. For instance (using
 [examples/sample.journal](https://github.com/hledgerorg/hledger/blob/main/examples/sample.journal)):
 
-```
+``` cli
 $ hledger -f examples/sample.journal bal
                   $1  assets:bank:saving
                  $-2  assets:cash
@@ -2207,7 +2207,7 @@ Accounts with a zero balance (and no non-zero subaccounts, in tree
 mode - see below) are hidden by default. Use `-E/--empty` to show them
 (revealing `assets:bank:checking` here):
 
-```
+``` cli
 $ hledger -f examples/sample.journal bal  -E
                    0  assets:bank:checking
                   $1  assets:bank:saving
@@ -2230,7 +2230,7 @@ For single-period balance reports displayed in the terminal (only), you
 can use `--format FMT` to customise the format and content of each line.
 Eg:
 
-```
+``` cli
 $ hledger -f examples/sample.journal balance --format "%20(account) %12(total)"
               assets          $-1
          bank:saving           $1
@@ -2294,7 +2294,7 @@ cleared transactions only, etc. by using [query](#queries) arguments or
 [options](#report-start--end-date) to limit the postings being matched.
 Eg:
 
-```
+``` cli
 $ hledger -f examples/sample.journal bal --cleared assets date:200806
                  $-2  assets:cash
 --------------------
@@ -2309,7 +2309,7 @@ their full names visible, as in the examples above.
 With `-t/--tree`, the account hierarchy is shown, with subaccounts\'
 \"leaf\" names indented below their parent:
 
-```
+``` cli
 $ hledger -f examples/sample.journal balance
                  $-1  assets
                   $1    bank:saving
@@ -2348,7 +2348,7 @@ own, so `-E/--empty` is usually also needed to make them visible.
 Together, these flags guarantee a complete table of all posted-to
 accounts and their parents, with full names:
 
-```
+``` cli
 $ hledger -f examples/sample.journal balance --no-elide -E
                    0  assets
                    0  assets:bank
@@ -2375,7 +2375,7 @@ indenting leaf names, while keeping tree mode\'s inclusive balances. So
 `--tree --no-elide --full-names -E` shows the same complete table as
 above, but with inclusive balances:
 
-```
+``` cli
 $ hledger -f examples/sample.journal balance --tree --no-elide --full-names -E
                  $-1  assets
                   $1  assets:bank
@@ -2407,7 +2407,7 @@ overview without too much detail.
 Account balances at the depth limit always include the balances from any
 deeper subaccounts (even in list mode). Eg, limiting to depth 1:
 
-```
+``` cli
 $ hledger -f examples/sample.journal balance -1
                  $-1  assets
                   $2  expenses
@@ -2423,7 +2423,7 @@ You can also hide one or more top-level account name parts, using
 `--drop NUM`. This can be useful for hiding repetitive top-level account
 names:
 
-```
+``` cli
 $ hledger -f examples/sample.journal bal expenses --drop 1
                   $1  food
                   $1  supplies
@@ -2473,7 +2473,7 @@ Note it is not useful to calculate percentages if the amounts in a
 column have mixed signs. In this case, make a separate report for each
 sign, eg:
 
-```
+``` cli
 $ hledger bal -% amt:`>0`
 $ hledger bal -% amt:`<0`
 ```
@@ -2482,7 +2482,7 @@ Similarly, if the amounts in a column have mixed commodities, convert
 them to one commodity with `-B`, `-V`, `-X` or `--value`, or make a
 separate report for each commodity:
 
-```
+``` cli
 $ hledger bal -% cur:\\$
 $ hledger bal -% cur:€
 ```
@@ -2494,7 +2494,7 @@ With a [report interval](#report-intervals) (set by the `-D/--daily`,
 `-p/--period` flag), `balance` shows a tabular report, with columns
 representing successive time periods (and a title):
 
-```
+``` cli
 $ hledger -f examples/sample.journal bal --quarterly income expenses -E
 Balance changes in 2008:
 
@@ -2704,7 +2704,7 @@ usage, etc.
 used to define budget goals. For example, here\'s a periodic rule
 defining monthly goals for bus travel and food expenses:
 
-```
+``` journal
 ;; Budget
 ~ monthly
   (expenses:bus)              $30
@@ -2713,7 +2713,7 @@ defining monthly goals for bus travel and food expenses:
 
 After recording some actual expenses,
 
-```
+``` journal
 ;; Two months worth of expenses
 2017-11-01
   income                   $-1950
@@ -2734,7 +2734,7 @@ After recording some actual expenses,
 
 we can see a budget report like this:
 
-```
+``` cli
 $ hledger bal -M --budget
 Budget performance in 2017-11-01..2017-12-31:
 
@@ -2822,7 +2822,7 @@ the following journal and report, the first period appears to have no
 `expenses:food` budget. (Also the `<unbudgeted>` account should be
 excluded by the `expenses` query, but isn\'t.):
 
-```
+``` journal
 ~ monthly in 2020
   (expenses:food)  $500
 
@@ -2831,7 +2831,7 @@ excluded by the `expenses` query, but isn\'t.):
   assets:checking
 ```
 
-```
+``` cli
 $ hledger bal --budget expenses
 Budget performance in 2020-01-15:
 
@@ -2929,7 +2929,7 @@ Examples:
 
 With many commodities, reports can be very wide:
 
-```
+``` cli
 $ hledger -f examples/bcexample.journal bal assets:us:etrade -3 -T -Y --layout=wide
 Balance changes in 2012-01-01..2014-12-31:
 
@@ -2942,7 +2942,7 @@ Balance changes in 2012-01-01..2014-12-31:
 
 A width limit reduces the width, but some commodities will be hidden:
 
-```
+``` cli
 $ hledger -f examples/bcexample.journal bal assets:us:etrade -3 -T -Y --layout=wide,32
 Balance changes in 2012-01-01..2014-12-31:
 
@@ -2958,7 +2958,7 @@ Balance changes in 2012-01-01..2014-12-31:
 Each commodity gets a new line (may be different in each column), and
 account names are repeated:
 
-```
+``` cli
 $ hledger -f examples/bcexample.journal bal assets:us:etrade -3 -T -Y --layout=tall
 Balance changes in 2012-01-01..2014-12-31:
 
@@ -2982,7 +2982,7 @@ Balance changes in 2012-01-01..2014-12-31:
 Commodity symbols are kept in one column, each commodity has its own
 row, amounts are bare numbers, account names are repeated:
 
-```
+``` cli
 $ hledger -f examples/bcexample.journal bal assets:us:etrade -3 -T -Y --layout=bare
 Balance changes in 2012-01-01..2014-12-31:
 
@@ -3004,7 +3004,7 @@ Balance changes in 2012-01-01..2014-12-31:
 Bare layout also affects [CSV output](#output-format), which is useful
 for producing data that is easier to consume, eg for making charts:
 
-```
+``` cli
 $ hledger -f examples/bcexample.journal bal assets:us:etrade -3 -O csv --layout=bare
 "account","commodity","balance"
 "Assets:US:ETrade","GLD","70.00"
@@ -3031,7 +3031,7 @@ its own column, all column groups share the same set of commodities even
 if in one commodity column all values are zero. For consistency you may
 think of layout `bare` as `baretall`.
 
-```
+``` cli
 $ hledger -f examples/bcexample.journal bal assets:us:etrade -3 -T -Y --layout=barewide
 Balance changes in 2012-01-01..2014-12-31:
 
@@ -3055,7 +3055,7 @@ where every variable has its own column and each row represents a single
 data point. This is the easiest kind of data for other software to
 consume:
 
-```
+``` cli
 $ hledger -f examples/bcexample.journal bal assets:us:etrade -3 -Y -O csv --layout=tidy
 "account","period","start_date","end_date","commodity","value"
 "Assets:US:ETrade","2012","2012-01-01","2012-12-31","GLD","0"
@@ -3103,7 +3103,7 @@ With `--chart`, `balance` shows a chart of the report instead of a
 table, choosing a useful kind of chart automatically. In the terminal,
 this is a bar chart drawn with text characters:
 
-```
+``` cli
 $ hledger -f examples/bcexample.journal bal -M expenses:food -b 2013 -e 2013-04 cur:USD --chart -w 70
 Balance changes in 2013Q1:
 
@@ -3257,7 +3257,7 @@ role (`item`, `other` or `total`), mark (`bar`, `line` or `marker`), x
 `-T` or `-A`, each commodity\'s total or average follows, with role
 `rowtotal` or `average`, and an empty mark and x. Eg:
 
-```
+``` cli
 $ hledger -f examples/sample.journal bal -M expenses -N --chart -O csv
 "commodity","series","role","mark","x","value"
 "$","expenses:food","item","bar","Jan","0"
@@ -3312,7 +3312,7 @@ Also:
 Show the end balances in asset and liability accounts. Amounts are shown
 with normal positive sign, as in conventional financial statements.
 
-```
+``` flags
 Flags:
      --sum                     calculation mode: show sum of posting amounts
                                (default)
@@ -3401,7 +3401,7 @@ subaccounts.
 
 Example:
 
-```
+``` cli
 $ hledger balancesheet
 Balance Sheet 2008-12-31
 
@@ -3444,7 +3444,7 @@ with historical ending balances of asset, liability and equity accounts.
 Amounts are shown with normal positive sign, as in conventional
 financial statements.
 
-```
+``` flags
 Flags:
      --sum                     calculation mode: show sum of posting amounts
                                (default)
@@ -3529,7 +3529,7 @@ subaccounts.
 
 Example:
 
-```
+``` cli
 $ hledger balancesheetequity
 Balance Sheet With Equity 2008-12-31
 
@@ -3586,7 +3586,7 @@ inflows and outflows affecting \"cash\" (ie, liquid, easily convertible)
 assets. Amounts are shown with normal positive sign, as in conventional
 financial statements.
 
-```
+``` flags
 Flags:
      --sum                     calculation mode: show sum of posting amounts
                                (default)
@@ -3680,7 +3680,7 @@ and their subaccounts.
 
 An example cashflow report:
 
-```
+``` cli
 $ hledger cashflow
 Cashflow Statement 2008
 
@@ -3710,7 +3710,7 @@ are `txt`, `csv`, `tsv`, `html`, `json`, and `svg` (a chart; see
 
 List the codes seen in transactions, in the order parsed.
 
-```
+``` flags
 Flags:
 no command-specific flags
 ```
@@ -3728,7 +3728,7 @@ You can add a query to select a subset of transactions.
 
 Examples:
 
-```
+``` journal
 2022/1/1 (123) Supermarket   
  Food       $5.00
  Checking    
@@ -3746,14 +3746,14 @@ Examples:
  Checking
 ```
 
-```
+``` cli
 $ hledger codes
 123
 124
 126
 ```
 
-```
+``` cli
 $ hledger codes -E
 123
 124
@@ -3767,7 +3767,7 @@ $ hledger codes -E
 
 List the commodity symbols used or declared in the journal.
 
-```
+``` flags
 Flags:
      --used                 list commodities used in transactions
      --priced               list commodities appearing in P directives
@@ -3801,7 +3801,7 @@ follows:
 
 Example:
 
-```
+``` cli
 $ hledger commodities
 $
 AAPL
@@ -3814,7 +3814,7 @@ EUR
 
 List the unique descriptions used in transactions.
 
-```
+``` flags
 Flags:
 no command-specific flags
 ```
@@ -3825,7 +3825,7 @@ transactions.
 
 Example:
 
-```
+``` cli
 $ hledger descriptions
 Store Name
 Gas Station | Petrol
@@ -3860,7 +3860,7 @@ included more than once appears at each place it is included. With a
 REGEX argument (which is matched against full paths), the files
 including a matched file are also shown.
 
-```
+``` flags
 Flags:
   -l --flat                 list/tree mode: show files as a flat list
                             (default)
@@ -3883,18 +3883,18 @@ selects just the matching files.
 
 Examples:
 
-```
+``` cli
 $ hledger -f main.journal files
 /home/user/finance/main.journal
 /home/user/finance/2024.journal
 ```
 
-```
+``` cli
 $ hledger -f main.journal files 2024
 /home/user/finance/2024.journal
 ```
 
-```
+``` cli
 $ hledger -f main.journal files --tree
 /home/user/finance/main.journal
   2024.journal
@@ -3905,7 +3905,7 @@ $ hledger -f main.journal files --tree
     data/checking.csv
 ```
 
-```
+``` cli
 $ hledger -f main.journal files -O json checking
 [
   {
@@ -3927,7 +3927,7 @@ $ hledger -f main.journal files -O json checking
 
 Show a report of investment holdings.
 
-```
+``` flags
 Flags:
   -l --flat                 list/tree mode: show accounts as a flat list
                             (default). Amounts exclude subaccount amounts,
@@ -3980,7 +3980,7 @@ This command shows your lot-tracked assets (see [Lots and capital
 gains](#lots-and-capital-gains)), and their performance, as of the
 report end date. An example:
 
-```
+``` cli
 $ hledger holdings -e 2023-07-07
 Holdings on 2023-07-06
 
@@ -3994,7 +3994,7 @@ Holdings on 2023-07-06
 
 With `--lots`, the individual lots are shown:
 
-```
+``` cli
 $ hledger holdings --lots -e 2023-07-07
 Holdings on 2023-07-06
 
@@ -4127,7 +4127,7 @@ acquired. With a report start date (eg `-b`, `-p`, or `date:`), they
 show the gains during the report period instead, and the report title
 says so (eg \"gains in 2026-11\"):
 
-```
+``` cli
 $ hledger holdings -p today           # today's gains
 $ hledger holdings -p thisyear        # this year's gains so far
 $ hledger holdings -b 2026-10-01      # gains since a date (until today)
@@ -4193,7 +4193,7 @@ totals, and are ignored. With `-O csv`, `tsv` or `json`, there is one
 record per period end, whose `unpriced` field lists the commodities
 excluded from its totals for having no market price.
 
-```
+``` cli
 $ hledger holdings -M -e 2026-04-01
 Monthly holdings, 2026-01-31..2026-03-31
 
@@ -4236,7 +4236,7 @@ With [SVG output](#svg-output) (eg `-o holdings.svg`, or `--view`) it is
 a graphical chart, and with HTML output it is shown above the report\'s
 table. See [Charts](#charts) for more.
 
-```
+``` cli
 $ hledger holdings --chart -w 70
 Holdings on 2024-12-31
 
@@ -4256,7 +4256,7 @@ Show revenue inflows and expense outflows during the report period.
 Amounts are shown with normal positive sign, as in conventional
 financial statements.
 
-```
+``` flags
 Flags:
      --sum                     calculation mode: show sum of posting amounts
                                (default)
@@ -4344,7 +4344,7 @@ and their subaccounts.
 
 Example:
 
-```
+``` cli
 $ hledger incomestatement
 Income Statement 2008
 
@@ -4383,7 +4383,7 @@ are `txt`, `csv`, `tsv`, `html`, `json`, and `svg` (a chart; see
 
 List the unique notes that appear in transactions.
 
-```
+``` flags
 Flags:
 no command-specific flags
 ```
@@ -4395,7 +4395,7 @@ a \| character (or if there is no \|, the whole description).
 
 Example:
 
-```
+``` cli
 $ hledger notes
 Petrol
 Snacks
@@ -4405,7 +4405,7 @@ Snacks
 
 List the payee/payer names used or declared in the journal.
 
-```
+``` flags
 Flags:
      --used                 list payees used
      --declared             list payees declared
@@ -4435,7 +4435,7 @@ field.
 
 Example:
 
-```
+``` cli
 $ hledger payees
 Store Name
 Gas Station
@@ -4451,7 +4451,7 @@ additional prices inferred by reversing known prices. With
 \--show-aliases, also show the exchange rates provided by [commodity
 aliases](hledger.md#commodity-aliases).
 
-```
+``` flags
 Flags:
      --show-reverse         also show the prices inferred by reversing known
                             prices
@@ -4489,14 +4489,14 @@ those directly by running the value report with \--debug=2.
 
 Examples:
 
-```
+``` cli
 $ hledger prices
 P 2024-01-01 AAPL $150
 P 2024-02-01 AAPL $160
 P 2024-02-01 EUR $1.08
 ```
 
-```
+``` cli
 $ hledger prices --infer-market-prices
 P 2024-01-01 AAPL $150
 P 2024-01-05 AAPL $150
@@ -4531,7 +4531,7 @@ prices that are summarised.
 Show transactions\' journal entries, or export journal data to another
 format.
 
-```
+``` flags
 Flags:
   -a --all                  show all details (--explicit --lots
                             --verbose-tags)
@@ -4586,7 +4586,7 @@ directives and comments, use `--export` (see below).
 
 Eg:
 
-```
+``` cli
 $ hledger print -f examples/sample.journal date:200806
 2008/06/01 gift
     assets:bank:checking            $1
@@ -4683,14 +4683,14 @@ Usually, print\'s output is a valid [hledger journal](#journal), which
 you can pipe into a second hledger command for further processing. This
 is sometimes convenient for rewriting journal entries:
 
-```
+``` cli
 # Make today's shopping entry explicit. (-f - means read from standard input.)
 $ hledger print date:today desc:shop | hledger -f- print -x
 ```
 
 or for achieving certain kinds of query:
 
-```
+``` cli
 # Show running total of food expenses paid from cash.
 $ hledger print assets:cash | hledger -f- reg expenses:food
 ```
@@ -4849,7 +4849,7 @@ Beancount comments.
 
 Here\'s an example of print\'s CSV output:
 
-```
+``` cli
 $ hledger print -Ocsv
 "txnidx","date","date2","status","code","description","comment","account","amount","commodity","debit","credit","posting-status","posting-comment"
 "1","2008/01/01","","","","income","","assets:bank:checking","1","$","1","","",""
@@ -4884,7 +4884,7 @@ $ hledger print -Ocsv
 
 Show postings & running total across accounts.
 
-```
+``` flags
 Flags:
      --cumulative           accumulation mode: show running total from report
                             start date (default)
@@ -4934,7 +4934,7 @@ amounts will occupy multiple lines (one line per commodity).
 It is typically used with a [query](#queries) selecting a particular
 account, to see that account\'s activity:
 
-```
+``` cli
 $ hledger register checking
 2008/01/01 income               assets:bank:checking            $1           $1
 2008/06/01 gift                 assets:bank:checking            $1           $2
@@ -4958,7 +4958,7 @@ The `--historical`/`-H` flag adds the balance from any undisplayed prior
 postings to the running total. This is useful when you want to see only
 recent activity, with a historically accurate running balance:
 
-```
+``` cli
 $ hledger register checking -b 2008/6 --historical
 2008/06/01 gift                 assets:bank:checking            $1           $2
 2008/06/02 save                 assets:bank:checking           $-1           $1
@@ -4991,14 +4991,14 @@ amount. Each field can be negated by a preceding `-`, so
 `--sort -amount` will show transactions ordered from smallest amount to
 largest amount.
 
-```
+``` cli
 $ hledger register --related --invert assets:checking
 ```
 
 With a [reporting interval](#report-intervals), register shows summary
 postings, one per interval, aggregating the postings to each account:
 
-```
+``` cli
 $ hledger register --monthly income
 2008/01                 income:salary                          $-1          $-1
 2008/06                 income:gifts                           $-1          $-2
@@ -5008,7 +5008,7 @@ Here too, periods with no activity, and summary postings with a zero
 amount, are not shown by default; use the `--empty`/`-E` flag to see
 them:
 
-```
+``` cli
 $ hledger register --monthly income -E
 2008/01                 income:salary                          $-1          $-1
 2008/02                                                          0          $-1
@@ -5027,7 +5027,7 @@ $ hledger register --monthly income -E
 Often, you\'ll want to see just one line per interval. The `--depth`
 option helps with this, causing subaccounts to be aggregated:
 
-```
+``` cli
 $ hledger register --monthly assets --depth 1
 2008/01                 assets                                  $1           $1
 2008/06                 assets                                 $-1            0
@@ -5042,7 +5042,7 @@ length and comparable to the others in the report.
 If you have a deeply nested account tree some reports might benefit from
 trimming leading segments from the account names using `--drop`.
 
-```
+``` cli
 $ hledger register --monthly income --drop 1
 2008/01                 salary                                 $-1          $-1
 2008/06                 gifts                                  $-1          $-2
@@ -5070,7 +5070,7 @@ description width as part of \--width\'s argument, comma-separated:
 
 and some examples:
 
-```
+``` cli
 $ hledger reg                     # use terminal width (or 80 on windows)
 $ hledger reg -w 100              # use width 100
 $ hledger reg -w 100,40           # set overall width 100, description width 40
@@ -5101,7 +5101,7 @@ it shows the chart\'s data. See also [Balance charts](#balance-charts).
 Show the money-weighted (IRR) and time-weighted (TWR) rate of return on
 your investments.
 
-```
+``` flags
 Flags:
      --cashflow                 show all amounts that were used to compute
                                 returns
@@ -5191,14 +5191,14 @@ To indicate that all search terms form single command-line argument, you
 will need to put them in quotes (see [Special
 characters](https://hledger.org/hledger.html#special-characters)):
 
-```
+``` cli
 $ hledger roi --inv 'term1 term2 term3 ...'
 ```
 
 If any query terms contain spaces themselves, you will need an extra
 level of nested quoting, eg:
 
-```
+``` cli
 $ hledger roi --inv="'Assets:Test 1' cur:USD" --pnl="'Equity:Unrealized Profit and Loss'"
 ```
 
@@ -5217,7 +5217,7 @@ contributions and which is due to the return on investment.
   assets, or otherwise converting between your investment commodity and
   any other commodity. Example:
 
-  ```
+  ``` journal
   2019-01-01 Investing in Snake Oil
     assets:cash          -$100
     investment:snake oil
@@ -5229,7 +5229,7 @@ contributions and which is due to the return on investment.
 
 - \"Profit and loss\" is change in the value of your investment:
 
-  ```
+  ``` journal
   2019-06-01 Snake Oil falls in value
     investment:snake oil  = $57
     equity:unrealized profit or loss
@@ -5253,7 +5253,7 @@ investment at all. With `--pnl expenses`, the fee counts as part of the
 investment\'s return instead: the cash flow is a \$101 deposit, of which
 \$1 is immediately lost (shown as profit/loss of -\$1):
 
-```
+``` journal
 2019-01-01 Buying Snake Oil, with a fee
   assets:cash          -$101
   expenses:fees           $1
@@ -5263,7 +5263,7 @@ investment\'s return instead: the cash flow is a \$101 deposit, of which
 Example: if you use `--inv snake --pnl equity:unrealized`, then postings
 in the example below would be classifed as:
 
-```
+``` journal
 2019-01-01 Snake Oil #1
   assets:cash          -$100   ; cash flow posting
   investment:snake oil         ; investment posting
@@ -5424,7 +5424,7 @@ of a day D is the investment\'s historical balance at the end of that
 day, valued then. For example, if you ran `roi --value=then,$`, check
 the value at the end of day D with:
 
-```
+``` cli
 $ hledger balance --historical --value=end,$ -e D+1 INVESTMENTQUERY
 ```
 
@@ -5463,7 +5463,7 @@ References:
 
 Show journal and performance statistics.
 
-```
+``` flags
 Flags:
   -q --oneline              show a single line of output
   -v --verbose              show more detailed output
@@ -5503,7 +5503,7 @@ The run time of `stats` is similar to that of a balance report.
 
 Example:
 
-```
+``` cli
 $ hledger stats -f examples/1ktxns-1kaccts.journal 
 Main file           : .../1ktxns-1kaccts.journal
 Included files      : 0
@@ -5520,7 +5520,7 @@ Market prices       : 1000 (1 commodity)
 Runtime stats       : 0.04 s elapsed, 28458 txns/s, 4.5 MB/s, 10 MB used
 ```
 
-```
+``` cli
 $ hledger stats -q -f examples/10ktxns-1kaccts.journal
 2.0.99-g130a619db-20261212, mac-aarch64 10ktxns-1kaccts.journal 0.12 s elapsed  82723 txns/s    13.4 MB/s   55 MB used
 ```
@@ -5533,7 +5533,7 @@ This command supports the
 
 List the tag names used or declared in the journal, or their values.
 
-```
+``` flags
 Flags:
      --used                 list tags used
      --declared             list tags declared
@@ -5577,14 +5577,14 @@ also acquire tags from their postings.
 
 Examples:
 
-```
+``` cli
 $ hledger tags
 broker
 receipt
 trip
 ```
 
-```
+``` cli
 $ hledger tags --values
 acme
 paris
@@ -5596,7 +5596,7 @@ paris
 
 List transactions, one per line.
 
-```
+``` flags
 Flags:
   -m --match=DESC           fuzzy search for one recent transaction with
                             description closest to DESC
@@ -5610,7 +5610,7 @@ entries, use the [`print`](#print) command.)
 
 Example:
 
-```
+``` cli
 $ hledger transactions -f examples/sample.journal
 2008-01-01 income
 2008-06-01 gift
@@ -5625,7 +5625,7 @@ $ hledger transactions -f examples/sample.journal
 
 Check the status of the hledger installation.
 
-```
+``` flags
 Flags:
 no command-specific flags
 ```
@@ -5646,7 +5646,7 @@ simple).
 
 Example:
 
-```
+``` cli
 $ hledger setup
 Checking your setup (and contacting hledger.org to find out the current release):
 hledger
@@ -5675,7 +5675,7 @@ journal
 Create starter files for a new hledger setup, or add missing ones to an
 existing setup.
 
-```
+``` flags
 Flags:
      --layout=LAYOUT       which file layout to write: simple, default, years
                            (default: default)
@@ -5739,7 +5739,7 @@ directory.
 
 Examples:
 
-```
+``` cli
 $ hledger init --dry-run       # show what would be created in the current directory
 $ hledger init ~/finance       # create a standard setup in ~/finance
 $ hledger init --layout years ~/finance  # create a setup with a journal per year in ~/finance
@@ -5751,7 +5751,7 @@ $ hledger init 2026.journal    # create a single journal file
 Check that your data is valid, using hledger\'s built-in correctness
 checks.
 
-```
+``` flags
 Flags:
 no command-specific flags
 ```
@@ -5762,7 +5762,7 @@ when you enable `--strict` mode; or you can run any of them on demand by
 providing them as arguments to the `check` command. `check` produces no
 output and a zero exit code if all is well. Eg:
 
-```
+``` cli
 hledger check                      # run default checks
 hledger check -s                   # run default and strict checks
 hledger check ordereddates payees  # run default checks and two others
@@ -5881,7 +5881,7 @@ directives](#assert-directive). Give each one as a single quoted
 argument, written exactly as the directive would be written in the
 journal. Eg:
 
-```
+``` cli
 hledger check 'assert none daily  type:A balance:<0'
 hledger check 'assert some monthly  income:salary' 'assert none  assets:oldbank date:2025-'
 ```
@@ -5909,7 +5909,7 @@ Compare a particular account\'s transactions in two input files. It
 shows any transactions to this account which are in one file but not in
 the other.
 
-```
+``` flags
 Flags:
 no command-specific flags
 ```
@@ -5930,7 +5930,7 @@ your journal to find out the cause.
 
 Examples:
 
-```
+``` cli
 $ hledger diff -f $LEDGER_FILE -f bank.csv assets:bank:giro 
 These transactions are in the first file only:
 
@@ -5954,7 +5954,7 @@ earnings into equity, consolidating balances, or viewing lot costs. Like
 `print`, it prints valid journal entries. You can copy these into your
 journal file(s) when you are happy with how they look.
 
-```
+``` flags
 Flags:
      --clopen[=TAGVAL]      show closing and opening balances transactions,
                             for AL accounts by default
@@ -6161,7 +6161,7 @@ these.
 Transactions with multiple dates (eg posting dates) spanning the file
 boundary also can disrupt the balance assertions:
 
-```
+``` journal
 2023-12-30 a purchase made in december, cleared in january
     expenses:food          5
     assets:bank:checking  -5  ; date: 2023-01-02
@@ -6171,7 +6171,7 @@ To solve this you can transfer the money to and from a temporary
 account, splitting the multi-day transaction into two single-day
 transactions:
 
-```
+``` journal
 ; in 2022.journal:
 2022-12-30 a purchase made in december, cleared in january
     expenses:food          5
@@ -6190,14 +6190,14 @@ transactions:
 Record 2022\'s revenues/expenses as retained earnings on 2022-12-31,
 appending the generated transaction to the journal:
 
-```
+``` cli
 $ hledger close --retain -f 2022.journal -p 2022 >> 2022.journal
 ```
 
 After this, to see 2022\'s revenues and expenses you must exclude the
 retain earnings transaction:
 
-```
+``` cli
 $ hledger -f 2022.journal is not:desc:'retain earnings'
 ```
 
@@ -6205,7 +6205,7 @@ $ hledger -f 2022.journal is not:desc:'retain earnings'
 
 Close assets/liabilities on 2022-12-31 and re-open them on 2023-01-01:
 
-```
+``` cli
 $ hledger close --clopen -f 2022.journal -p 2022
 # copy/paste the closing transaction to the end of 2022.journal
 # copy/paste the opening transaction to the start of 2023.journal
@@ -6214,7 +6214,7 @@ $ hledger close --clopen -f 2022.journal -p 2022
 After this, to see 2022\'s end-of-year balances you must exclude the
 closing balances transaction:
 
-```
+``` cli
 $ hledger -f 2022.journal bs not:desc:'closing balances'
 ```
 
@@ -6222,7 +6222,7 @@ For more flexibility, it helps to tag closing and opening transactions
 with eg `clopen:NEWYEAR`, then you can ensure correct balances by
 excluding all opening/closing transactions except the first, like so:
 
-```
+``` cli
 $ hledger bs -Y -f 2021.j -f 2022.j -f 2023.j expr:'tag:clopen=2021 or not tag:clopen'
 $ hledger bs -Y -f 2021.j -f 2022.j           expr:'tag:clopen=2021 or not tag:clopen'
 $ hledger bs -Y -f 2022.j -f 2023.j           expr:'tag:clopen=2022 or not tag:clopen'
@@ -6241,7 +6241,7 @@ See
 Print all transactions, adding auto postings to some of them. For now
 the only rewrite available is adding new postings, like print \--auto.
 
-```
+``` flags
 Flags:
      --add-posting='ACCT  AMTEXPR'  add a posting to ACCT, which may be
                                     parenthesised. AMTEXPR is either a literal
@@ -6268,7 +6268,7 @@ transaction\'s first posting amount.
 
 Examples:
 
-```
+``` cli
 $ hledger-rewrite.hs ^income --add-posting '(liabilities:tax)  *.33  ; income tax' --add-posting '(reserve:gifts)  $100'
 $ hledger-rewrite.hs expenses:gifts --add-posting '(reserve:gifts)  *-1"'
 $ hledger-rewrite.hs -f rewrites.hledger
@@ -6276,7 +6276,7 @@ $ hledger-rewrite.hs -f rewrites.hledger
 
 rewrites.hledger may consist of entries like:
 
-```
+``` journal
 = ^income amt:<0 date:2017
   (liabilities:tax)  *0.33  ; tax on income
   (reserve:grocery)  *0.25  ; reserve 25% for grocery
@@ -6288,7 +6288,7 @@ spaces between account and amount.
 
 More:
 
-```
+``` cli
 $ hledger rewrite [QUERY]        --add-posting "ACCT  AMTEXPR" ...
 $ hledger rewrite ^income        --add-posting '(liabilities:tax)  *.33'
 $ hledger rewrite expenses:gifts --add-posting '(budget:gifts)  *-1"'
@@ -6309,13 +6309,13 @@ Transactions\"](http://ledger-cli.org/3.0/doc/ledger3.html#Automated-Transaction
 found in any journal it process. I.e instead of specifying this
 operations in command line you can put them in a journal file.
 
-```
+``` cli
 $ rewrite-rules.journal
 ```
 
 Make contents look like this:
 
-```
+``` journal
 = ^income
     (liabilities:tax)  *.33
 
@@ -6328,13 +6328,13 @@ Note that `'='` (equality symbol) that is used instead of date in
 transactions you usually write. It indicates the query by which you want
 to match the posting to add new ones.
 
-```
+``` cli
 $ hledger rewrite -f input.journal -f rewrite-rules.journal > rewritten-tidy-output.journal
 ```
 
 This is something similar to the commands pipeline:
 
-```
+``` cli
 $ hledger rewrite -f input.journal '^income' --add-posting '(liabilities:tax)  *.33' \
   | hledger rewrite -f - expenses:gifts      --add-posting 'budget:gifts  *-1'       \
                                                 --add-posting 'assets:budget  *1'       \
@@ -6350,7 +6350,7 @@ postings.
 To use this tool for batch modification of your journal files you may
 find useful output in form of unified diff.
 
-```
+``` cli
 $ hledger rewrite --diff -f examples/sample.journal '^income' --add-posting '(liabilities:tax)  *.33'
 ```
 
@@ -6487,7 +6487,7 @@ cheatsheet/overview, followed by detailed descriptions of each part.
 
 #### Journal cheatsheet
 
-```
+``` journal
 # Here is the main syntax of hledger's journal format
 # (omitting extra Ledger compatibility syntax).
 
@@ -6634,7 +6634,7 @@ choosing between them:
 
 Eg:
 
-```
+``` journal
 # a comment line
 ; another commentline
 comment
@@ -6673,7 +6673,7 @@ the following optional fields, separated by spaces:
 
 Here\'s a simple journal file containing one transaction:
 
-```
+``` journal
 2008/01/01 income
   assets:bank:checking   $1
   income:salary         $-1
@@ -6705,18 +6705,18 @@ This is probably the best way to control posting dates precisely. Eg in
 this example the expense should appear in May reports, and the deduction
 from checking should be reported on 6/1 for easy bank reconciliation:
 
-```
+``` journal
 2015/5/30
     expenses:food     $10  ; food purchased on saturday 5/30
     assets:checking        ; bank cleared it on monday, date:6/1
 ```
 
-```
+``` cli
 $ hledger -f t.j register food
 2015-05-30                      expenses:food                  $10           $10
 ```
 
-```
+``` cli
 $ hledger -f t.j register checking
 2015-06-01                      assets:checking               $-10          $-10
 ```
@@ -6824,7 +6824,7 @@ lines immediately below it, form comments for that transaction. They are
 reproduced by `print` but otherwise ignored, except they may contain
 [tags](#tags-1), which are not ignored.
 
-```
+``` journal
 2012-01-01 something  ; a transaction comment
     ; a second line of transaction comment
     expenses   1
@@ -7086,7 +7086,7 @@ posting amount. (hledger docs generically call this a \"cost\", whether
 buying or selling, though \"cost\" is an overloaded word. \"Transacted
 cost\" or \"transacted price\" is more precise.) Eg:
 
-```
+``` journal
 2026-01-01 buy euros
   assets:dollars     $-123
   assets:euros        €100 @ $1.23    ; unit cost (exchange rate)
@@ -7094,7 +7094,7 @@ cost\" or \"transacted price\" is more precise.) Eg:
 
 or:
 
-```
+``` journal
 2026-01-01 buy euros
   assets:dollars     $-123
   assets:euros        €100 @@ $123    ; total cost
@@ -7110,7 +7110,7 @@ amounts are converted to their cost before checking if the transaction
 is balanced. So you could also write the above less redundantly, like
 so:
 
-```
+``` journal
 2026-01-01 buy euros
   assets:dollars                      ; $-123 is inferred
   assets:euros        €100 @ $1.23
@@ -7118,7 +7118,7 @@ so:
 
 or:
 
-```
+``` journal
 2026-01-01 buy euros
   assets:dollars                      ; $-123 is inferred
   assets:euros        €100 @@ $123
@@ -7126,7 +7126,7 @@ or:
 
 or even:
 
-```
+``` journal
 2026-01-01 buy euros
   assets:euros        €100            ;  @@ $123 is inferred
   assets:dollars     $-123
@@ -7198,7 +7198,7 @@ in journal files. These look like, for example, `= EXPECTEDBALANCE`
 following a posting\'s amount. Eg here we assert the expected dollar
 balance in accounts a and b after each posting:
 
-```
+``` journal
 2013/1/1
   a   $1 =  $1
   b      = $-1
@@ -7255,7 +7255,7 @@ pass.
 Balance assertions ignore [costs](#costs), and should normally be
 written without one:
 
-```
+``` journal
 2019/1/1
   (a)     $1 @ €1 = $1
 ```
@@ -7278,7 +7278,7 @@ If an account contains multiple commodities, you can assert their
 balances by writing multiple postings with balance assertions, one for
 each commodity:
 
-```
+``` journal
 2013/1/1
   usd   $-1
   eur   €-1
@@ -7307,7 +7307,7 @@ specified commodities and no others. It can be done by
 2.  and also asserting there are no commodities in the parent account
     itself:
 
-```
+``` journal
 2013/1/1
   usd       $-1
   eur       €-1
@@ -7325,7 +7325,7 @@ balances that exist in deeper subaccounts.
 In hledger you can make \"**subaccount-inclusive balance assertions**\"
 by adding a star after the equals (`=*` or `==*`):
 
-```
+``` journal
 2019/1/1
   equity:start
   assets:checking  $10
@@ -7401,7 +7401,7 @@ lines immediately below it, form comments for that posting. They are
 reproduced by `print` but otherwise ignored, except they may contain
 [tags](#tags-1), which are not ignored.
 
-```
+``` journal
 2012-01-01
     expenses   1  ; a comment for posting 1
     assets
@@ -7419,7 +7419,7 @@ Tags are a single word or hyphenated word, immediately followed by a
 full colon, written within a [comment](#account-comments). (Yes, storing
 data in comments is slightly weird.) Here\'s a transaction with a tag:
 
-```
+``` journal
 2025-01-01 groceries        ; some-tag:
     assets:checking
     expenses:food       $1
@@ -7428,27 +7428,27 @@ data in comments is slightly weird.) Here\'s a transaction with a tag:
 A tag can have a value: a single line of text written after the colon
 (tag values can\'t contain newlines):
 
-```
+``` journal
 2025-01-01 groceries        ; tag1: this is tag1's value
 ```
 
 Multiple tags can be separated by comma (so tag values can\'t contain
 commas):
 
-```
+``` journal
 2025-01-01 groceries        ; tag1:value 1, tag2:value 2, comment text
 ```
 
 A tag can have multiple values:
 
-```
+``` journal
 2025-01-01 groceries        ; tag1:value 1, tag1:value 2
 ```
 
 You can write each tag on its own line if you prefer (but they still
 can\'t contain commas):
 
-```
+``` journal
 2025-01-01 groceries
     ; tag1: value 1
     ; tag2: value 2
@@ -7457,7 +7457,7 @@ can\'t contain commas):
 Tags can be attached to individual postings, rather than the overall
 transaction:
 
-```
+``` journal
 2025-01-01 rent
     assets:checking
     expenses:rent       $1000  ; postingtag:
@@ -7466,7 +7466,7 @@ transaction:
 Tags can be attached to accounts, in their [account
 directive](#account-directive):
 
-```
+``` journal
 account assets:checking    ; acct-number: 123-45-6789
 ```
 
@@ -7486,7 +7486,7 @@ transactions, individual postings, or accounts, it\'s good to understand
 how tags behave. Here\'s an example showing all three kinds of
 propagation:
 
-```
+``` journal
 account assets:checking
 account expenses:food           ; atag:
 
@@ -7715,7 +7715,7 @@ declarations can provide several benefits:
 They are written as the word `account` followed by a hledger-style
 [account name](#account-names). Eg:
 
-```
+``` journal
 account assets:bank:checking
 ```
 
@@ -7731,7 +7731,7 @@ it, form comments for that account.
 Same-line account comments require two+ spaces before `;` because that
 character can appear in account names.
 
-```
+``` journal
 account assets:bank:checking    ; same-line comment, at least 2 spaces before the semicolon
   ; next-line comment
   ; some tags - type:A, acctnum:12345
@@ -7752,7 +7752,7 @@ shorter, name for that account. This could make data entry quicker, and
 your journal less verbose (but also adds more names for you to
 remember). Eg:
 
-```
+``` journal
 account assets:bank:checking    ; alias: checking
 
 2024-01-01
@@ -7786,11 +7786,11 @@ directive](#alias-directive), described below. An alias: tag is
 equivalent to a basic alias directive written just after the account
 directive:
 
-```
+``` journal
 account assets:bank:checking    ; alias: checking
 ```
 
-```
+``` journal
 account assets:bank:checking
 alias checking = assets:bank:checking
 ```
@@ -7837,7 +7837,7 @@ Account directives also cause hledger to display accounts in a
 particular order, not just alphabetically. Eg, here is a conventional
 ordering for the top-level accounts:
 
-```
+``` journal
 account assets
 account liabilities
 account equity
@@ -7847,7 +7847,7 @@ account expenses
 
 Now hledger displays them in that order:
 
-```
+``` cli
 $ hledger accounts
 assets
 liabilities
@@ -7910,7 +7910,7 @@ value can be any of the types or one-letter abbreviations above.
 Here is a typical set of account type declarations. Subaccounts will
 inherit their parent\'s type, or can override it:
 
-```
+``` journal
 account assets             ; type: A
 account liabilities        ; type: L
 account equity             ; type: E
@@ -7935,7 +7935,7 @@ Tips:
 
 - You can list accounts and their types, for troubleshooting:
 
-  ```
+  ``` cli
   $ hledger accounts --types [ACCTPAT] [type:TYPECODES] [-DEPTH] [--locations]
   ```
 
@@ -8012,7 +8012,7 @@ This affects all subsequent journal entries in the current file or its
 files](#aliases-and-multiple-files); see [directive
 scopes](#directive-scopes)). The spaces around the = are optional:
 
-```
+``` journal
 alias OLD = NEW
 ```
 
@@ -8026,7 +8026,7 @@ OLD and NEW are case sensitive full account names. hledger will replace
 any occurrence of the old account name with the new one. Subaccounts are
 also affected. Eg:
 
-```
+``` journal
 alias checking = assets:bank:wells fargo:checking
 ; rewrites "checking" to "assets:bank:wells fargo:checking", or "checking:a" to "assets:bank:wells fargo:checking:a"
 ```
@@ -8040,13 +8040,13 @@ slashes around a regular expression.)
 
 Eg:
 
-```
+``` journal
 alias /REGEX/ = REPLACEMENT
 ```
 
 or:
 
-```
+``` cli
 $ hledger --alias '/REGEX/=REPLACEMENT' ...
 ```
 
@@ -8059,7 +8059,7 @@ If you need to match a forward slash, escape it with a backslash, eg
 If REGEX contains parenthesised match groups, these can be referenced by
 the usual backslash and number in REPLACEMENT:
 
-```
+``` journal
 alias /^(.+):bank:([^:]+):(.*)/ = \1:\2 \3
 ; rewrites "assets:bank:wells fargo:checking" to  "assets:wells fargo checking"
 ```
@@ -8073,7 +8073,7 @@ The `--alias` command line option defines an account alias, using the
 same syntax as an `alias` directive (basic or regex), without editing
 your files. Eg:
 
-```
+``` cli
 $ hledger bal --alias checking=assets:bank:checking
 $ hledger bal --alias '/^expenses:(food|dining)/=expenses:food'
 ```
@@ -8122,7 +8122,7 @@ letting you write `.` instead of `:`, usually belongs last, just above
 the entries, where it is applied first. The other aliases then see
 normalised names, and should use `:` in their replacements:
 
-```
+``` journal
 alias ow = w:ow
 alias /\./ = :
 
@@ -8139,14 +8139,14 @@ As explained at [Directive scopes](#directive-scopes), `alias`
 directives (and `alias:` tags) do not affect parent or sibling files. Eg
 in this command,
 
-```
+``` cli
 hledger -f a.aliases -f b.journal
 ```
 
 account aliases defined in a.aliases will not affect b.journal.
 Including the aliases doesn\'t work either:
 
-```
+``` journal
 include a.aliases
 
 2023-01-01  ; not affected by a.aliases
@@ -8157,7 +8157,7 @@ include a.aliases
 This means that account aliases should usually be declared at the start
 of your top-most file, like this:
 
-```
+``` journal
 alias foo=Foo
 alias bar=Bar
 
@@ -8173,7 +8173,7 @@ To affect all files read, whether they are included, or referenced by
 (which could be in a config file). Eg here the alias affects both
 a.journal and b.journal:
 
-```
+``` cli
 hledger -f a.journal -f b.journal --alias foo=Foo
 ```
 
@@ -8183,7 +8183,7 @@ This directive clears (forgets) all account aliases from `alias`
 directives and account `alias:` tags seen so far (but not aliases from
 command line `--alias` options):
 
-```
+``` journal
 end aliases
 ```
 
@@ -8193,13 +8193,13 @@ Be aware that account aliases can produce malformed account names, which
 could cause confusing reports or invalid [`print`](#print) output. For
 example, you could erase all account names:
 
-```
+``` journal
 2021-01-01
   a:aa     1
   b
 ```
 
-```
+``` cli
 $ hledger print --alias '/.*/='
 2021-01-01
                    1
@@ -8209,13 +8209,13 @@ The above `print` output is not a valid journal. Or you could insert an
 illegal double space, causing `print` output that would give a different
 journal when reparsed:
 
-```
+``` journal
 2021-01-01
   old    1
   other
 ```
 
-```
+``` cli
 $ hledger print --alias old="new  USD" | hledger -f- print
 2021-01-01
     new             USD 1
@@ -8239,7 +8239,7 @@ If you are using account aliases and the [`type:` query](#queries) is
 not matching accounts as you expect, try troubleshooting with the
 accounts command, eg something like:
 
-```
+``` cli
 $ hledger accounts --types -1 --alias assets=bassetts
 ```
 
@@ -8273,7 +8273,7 @@ optional comment (useful for recording the reason). These skip checks,
 not data: postings in a skipped period still count in later balances. As
 usual, a range\'s end date is exclusive. Eg:
 
-```
+``` journal
 assert none daily  type:A balance:<0       ; no asset account is ever negative
   skip 2026-03-04..2026-03-08              ; transfer delayed by the bank holiday
   skip 2026-05                             ; moving house
@@ -8287,7 +8287,7 @@ rules, it\'s any day in the period.
 Here are some examples. (Aligning is optional; just remember to put at
 least two spaces before each query.):
 
-```
+``` journal
 assert none                                                                                ; no postings exist
 assert some                                                                                ; some postings exist
 
@@ -8469,7 +8469,7 @@ In more detail. A commodity directive is normally the word `commodity`
 followed by a sample [amount](#amounts) (only its format is
 significant), and optionally a comment. Eg:
 
-```
+``` journal
 commodity $1000.00
 commodity 1.000,00 EUR
 commodity 1 000 000.0000   ; the no-symbol commodity
@@ -8479,21 +8479,21 @@ A commodity directive\'s sample amount must always include a decimal
 mark (period or comma). If you don\'t want to show any decimal digits,
 write the decimal mark at the end:
 
-```
+``` journal
 commodity 1000. AAAA       ; show AAAA with no decimals
 ```
 
 Commodity symbols containing spaces, numbers, or punctuation must be
 enclosed in double quotes, [as usual](#commodity):
 
-```
+``` journal
 commodity 1.0000 "AAAA 2023"
 ```
 
 Commodity directives normally include a sample amount, but can declare
 only a symbol (ie, just function 1 above):
 
-```
+``` journal
 commodity $
 commodity INR
 commodity "AAAA 2023"
@@ -8504,7 +8504,7 @@ Commodity directives may also be written with an indented `format`
 subdirective, as in Ledger. The symbol is repeated and must be the same
 in both places. Other subdirectives are ignored:
 
-```
+``` journal
 ; display indian rupees with currency name on the left,
 ; thousands, lakhs and crores comma-separated,
 ; period as decimal point, and two decimal places.
@@ -8538,7 +8538,7 @@ An `alias:` tag on a commodity directive declares another symbol/name
 for that commodity. You can add several (quoting any that contain spaces
 or other special characters, [as usual](#commodity)):
 
-```
+``` journal
 commodity USD 1.00    ; alias: $, alias: US$, alias: "us dollars"
 ```
 
@@ -8566,7 +8566,7 @@ alias are divided by this quantity (and their unit costs and market
 prices are multiplied by it). This is useful for expressing
 differently-sized units of a commodity. Eg:
 
-```
+``` journal
 commodity 1.00 hrs  ; alias: 60 min
 commodity $1.00     ; alias: 0.001 K, alias: 0.000001 M
 ```
@@ -8583,7 +8583,7 @@ display/transaction-balancing precisions. If you want them to have a
 different display style, eg more decimals to make small quantities
 visible, give them a `commodity` directive too:
 
-```
+``` journal
 commodity $1.00      ; alias: 0.001 K, alias: 0.000001 M
 commodity 1.000 K
 commodity 1.000000 M
@@ -8651,13 +8651,13 @@ instead of being read as `1234`.
 
 Eg, at the top of each journal file:
 
-```
+``` journal
 decimal-mark .
 ```
 
 or
 
-```
+``` journal
 decimal-mark ,
 ```
 
@@ -8678,7 +8678,7 @@ not enforced: numbers like `1.2.34` or `1.000,00` (when the format is
 You can pull in the content of additional files by writing an include
 directive, like this:
 
-```
+``` journal
 include SOMEFILE
 ```
 
@@ -8759,7 +8759,7 @@ market](https://en.wikipedia.org/wiki/Foreign_exchange_market).
 
 The format is:
 
-```
+``` journal
 P DATE COMMODITY1SYMBOL COMMODITY2AMOUNT
 ```
 
@@ -8768,7 +8768,7 @@ of the commodity being priced, and COMMODITY2AMOUNT is the
 [amount](#amounts) (symbol and quantity) of commodity 2 that one unit of
 commodity 1 is worth on this date. Examples:
 
-```
+``` journal
 # one euro was worth $1.35 from 2009-01-01 onward:
 P 2009-01-01 € $1.35
 
@@ -8794,13 +8794,13 @@ used.)
 
 Eg:
 
-```
+``` journal
 payee Whole Foods    ; a comment
 ```
 
 To declare the empty payee name, use `""`.
 
-```
+``` journal
 payee ""
 ```
 
@@ -8813,7 +8813,7 @@ Payees do not support tags. Any indented subdirectives are ignored.
 This directive can be used to declare a limited set of tag names allowed
 in [tags](#tags-1). TAGNAME should be a valid tag name (no spaces). Eg:
 
-```
+``` journal
 tag  item-id
 ```
 
@@ -8859,7 +8859,7 @@ date replaced by a tilde (`~`) followed by a [period
 expression](#period-expressions) (mnemonic: `~` looks like a recurring
 sine wave.):
 
-```
+``` journal
 # every first of month
 ~ monthly
     expenses:rent          $2000
@@ -8893,7 +8893,7 @@ must be separated by **two or more spaces**. This helps hledger know
 where the period expression ends, so that descriptions can not
 accidentally alter their meaning, as in this example:
 
-```
+``` journal
 ; 2 or more spaces needed here, so the period is not understood as "every 2 months in 2023"
 ;               ||
 ;               vv
@@ -8920,7 +8920,7 @@ In the journal, an auto posting rule looks quite like a transaction, but
 instead of date and description it has `=` (mnemonic: \"match\") and a
 [query](#queries), like this:
 
-```
+``` journal
 = QUERY
     ACCOUNT    AMOUNT
     ...
@@ -8959,7 +8959,7 @@ a standard percentage. AMOUNT can be:
 
 Some examples:
 
-```
+``` journal
 ; every time I buy food, schedule a dollar donation
 = expenses:food
     (liabilities:charity)   $-1
@@ -8978,7 +8978,7 @@ Some examples:
   assets:checking
 ```
 
-```
+``` cli
 $ hledger print --auto
 2017-12-01
     expenses:food              $10
@@ -9069,7 +9069,7 @@ A posting amount can also be a simple arithmetic expression, which
 hledger calculates when reading the journal. This saves doing sums by
 hand, and records how an amount was arrived at:
 
-```
+``` journal
 2026-03-02 groceries, two receipts
     assets:checking
     expenses:food            $50.20 + $16.54          ; $66.74
@@ -9152,7 +9152,7 @@ evenly leaves the entry unbalanced, and the error message says that such
 amounts are rounded. To fix it, leave one amount blank, and hledger will
 give it the remainder:
 
-```
+``` journal
 2026-03-09 dinner with Ana and Raj, split three ways
     liabilities:card         $-107.00
     assets:receivable:ana    ($92.00 + $15.00) / 3    ; $35.67
@@ -9177,7 +9177,7 @@ side of the equals sign; instead it is calculated automatically so as to
 satisfy the assertion. This can be a convenience during data entry, eg
 when setting opening balances:
 
-```
+``` journal
 ; starting a new journal, set asset account balances
 2016/1/1 opening balances
   assets:checking            = $409.32
@@ -9188,7 +9188,7 @@ when setting opening balances:
 
 or when adjusting a balance to reality:
 
-```
+``` journal
 ; no cash left; update balance, record any untracked spending as a generic expense
 2016/1/15
   assets:cash    = $0
@@ -9212,12 +9212,12 @@ trustworthy in an audit.
 A [cost](#costs) in a balance assignment will cause the calculated
 amount to have that cost attached:
 
-```
+``` journal
 2019/1/1
   (a)             = $1 @ €2
 ```
 
-```
+``` cli
 $ hledger print --explicit
 2019-01-01
     (a)         $1 @ €2 = $1 @ €2
@@ -9232,7 +9232,7 @@ assigned balance; the subaccounts\' balances are not changed. `=*` sets
 the balance in just the assigned commodity, while `==*` also clears any
 other commodities.
 
-```
+``` journal
 2026-01-01
   liabilities:card    $-30
   liabilities:loan   $-200
@@ -9243,7 +9243,7 @@ other commodities.
   income:windfall
 ```
 
-```
+``` cli
 $ hledger print --explicit date:2026-01-15
 2026-01-15 a windfall pays off all liabilities
     liabilities                                 $230 ==* $0
@@ -9294,7 +9294,7 @@ So its argument is not just a commodity symbol, but a full amount
 demonstrating the style. The amount must include a decimal mark (either
 period or comma). Eg:
 
-```
+``` journal
 ; commodity-less amounts should be treated as dollars
 ; (and displayed with the dollar sign on the left, thousands separators and two decimal places)
 D $1,000.00
@@ -9329,7 +9329,7 @@ This directive sets a default parent account, which will be prepended to
 all accounts in following entries, until an `end apply account`
 directive or end of current file. Eg:
 
-```
+``` journal
 apply account home
 
 2010/1/1
@@ -9341,7 +9341,7 @@ end apply account
 
 is equivalent to:
 
-```
+``` journal
 2010/01/01
     home:food           $10
     home:cash          $-10
@@ -9376,7 +9376,7 @@ or (deprecated backward-compatible form):
 The space is optional. This sets a default year to be used for
 subsequent dates which don\'t specify a year. Eg:
 
-```
+``` journal
 Y2009  ; set default year to 2009
 
 12/15  ; equivalent to 2009/12/15
@@ -9410,7 +9410,7 @@ before the matching `apply year`. These blocks can be nested, as in
 Ledger (which also lets a bare `end` or `end apply` close them; hledger
 requires `end apply year`). Eg:
 
-```
+``` journal
 Y 2009
 
 apply year 2010
@@ -9487,7 +9487,7 @@ transaction must add up to zero, just like ordinary postings, but
 separately from them. These are not part of double entry bookkeeping
 either, but they are at least balanced. An example:
 
-```
+``` journal
 2022-01-01 buy food with cash, update budget envelope subaccounts, & something else
   assets:cash                    $-10  ; <- these balance each other
   expenses:food                    $7  ; <-
@@ -9507,7 +9507,7 @@ These other Ledger directives are currently accepted but ignored. This
 allows hledger to read more Ledger files, but be aware that hledger\'s
 reports may differ from Ledger\'s if you use these.
 
-```
+``` journal
 apply fixed COMM AMT
 apply tag   TAG
 bucket / A  ACCT
@@ -9590,14 +9590,14 @@ Date, Description, Id, Amount
 12/11/2019, Foo, 123, 10.23
 ```
 
-```
+``` rules
 # basic.csv.rules
 skip         1
 fields       date, description, , amount
 date-format  %d/%m/%Y
 ```
 
-```
+``` cli
 $ hledger print -f basic.csv
 2019-11-12 Foo
     expenses:unknown           10.23
@@ -9679,7 +9679,7 @@ When hledger reads a rules file (`-f foo.csv.rules`), the `source` rule
 says which data file to read (it is ignored if you name the data file
 instead, as in `-f foo.csv`):
 
-```
+``` rules
 source ./Checking1.csv
 ```
 
@@ -9703,7 +9703,7 @@ The file path is resolved this way:
 
 You can use a glob pattern, to avoid specifying the file name exactly:
 
-```
+``` rules
 source Checking1*.csv
 ```
 
@@ -9792,7 +9792,7 @@ When reading files with the \"wrong\" extension, you can ensure the CSV
 reader (and the default field separator) by prefixing the file path with
 `csv:`, `ssv:` or `tsv:`: Eg:
 
-```
+``` cli
 $ hledger -f ssv:foo.dat print
 ```
 
@@ -9852,19 +9852,19 @@ character-separated data. The argument is any single separator
 character, or the words `tab` or `space` (case insensitive). Eg, for
 comma-separated values (CSV):
 
-```
+``` rules
 separator ,
 ```
 
 or for semicolon-separated values (SSV):
 
-```
+``` rules
 separator ;
 ```
 
 or for tab-separated values (TSV):
 
-```
+``` rules
 separator TAB
 ```
 
@@ -9875,7 +9875,7 @@ need this rule.
 
 ##### `encoding`
 
-```
+``` rules
 encoding ENCODING
 ```
 
@@ -9893,7 +9893,7 @@ The supported encodings are: `ascii`, `utf-8`, `utf-16`, `utf-32`,
 
 ##### `skip`
 
-```
+``` rules
 skip N
 ```
 
@@ -9910,7 +9910,7 @@ required to be [valid CSV](#valid-csv).
 
 ##### `date-format`
 
-```
+``` rules
 date-format DATEFMT
 ```
 
@@ -9922,23 +9922,23 @@ pattern - see
 <https://hackage.haskell.org/package/time/docs/Data-Time-Format.html#v:formatTime>.
 The pattern must parse the CSV date value completely. Some examples:
 
-```
+``` rules
 # MM/DD/YY
 date-format %m/%d/%y
 ```
 
-```
+``` rules
 # D/M/YYYY
 # The - makes leading zeros optional.
 date-format %-d/%-m/%Y
 ```
 
-```
+``` rules
 # YYYY-Mmm-DD
 date-format %Y-%h-%d
 ```
 
-```
+``` rules
 # M/D/YYYY HH:MM AM some other junk
 # Note the time and junk must be fully parsed, though only the date is used.
 date-format %-m/%-d/%Y %l:%M %p some other junk
@@ -9949,7 +9949,7 @@ setting LC_TIME won\'t help.
 
 ##### `timezone`
 
-```
+``` rules
 timezone TIMEZONE
 ```
 
@@ -9968,7 +9968,7 @@ prefer to localise to some other time zone, eg for reproducibility, you
 can (on unix at least) set the output timezone with the TZ environment
 variable, eg:
 
-```
+``` cli
 $ TZ=-1000 hledger print -f foo.csv  # or TZ=-1000 hledger import foo.csv
 ```
 
@@ -9978,13 +9978,13 @@ or \"PDT\". For others, use numeric format: +HHMM or -HHMM.
 
 ##### `decimal-mark`
 
-```
+``` rules
 decimal-mark .
 ```
 
 or:
 
-```
+``` rules
 decimal-mark ,
 ```
 
@@ -10016,7 +10016,7 @@ like:
 you can add the `newest-first` rule to help hledger generate the
 transactions in correct order.
 
-```
+``` rules
 # same-day CSV records are newest first
 newest-first
 ```
@@ -10035,7 +10035,7 @@ first, but same-day records are oldest first:
 2022-10-01, txn 2...
 ```
 
-```
+``` rules
 # transactions within each day are reversed with respect to the overall date order
 intra-day-reversed
 ```
@@ -10073,12 +10073,12 @@ which kind of field is meant from the context: in field values and
 matchers, `%NAME` is a CSV field, and a bare `HLEDGERFIELDNAME` inside
 `%{...}` is a hledger field. Some examples:
 
-```
+``` rules
 # set the journal entry's date to the value of CSV field 1
 date %1
 ```
 
-```
+``` rules
 # name the CSV fields, and use the first as the entry's date
 fields date, bankamt
 
@@ -10087,7 +10087,7 @@ if %date 2026
  ...
 ```
 
-```
+``` rules
 # add a tag to the hledger comment field, keeping any comment assigned before
 comment %{join(", ", comment, "imported:")}
 ```
@@ -10096,7 +10096,7 @@ comment %{join(", ", comment, "imported:")}
 
 #### `fields`
 
-```
+``` rules
 fields FIELDNAME1, FIELDNAME2, ...
 ```
 
@@ -10116,7 +10116,7 @@ Here\'s an example that says \"use the 1st, 2nd and 4th fields as the
 transaction\'s date, description and amount; name the last two fields
 for later reference; and ignore the others\":
 
-```
+``` rules
 fields date, description, , amount, , , somefield, anotherfield
 ```
 
@@ -10141,7 +10141,7 @@ hledger field with the same name. Eg you could call the CSV\'s
 
 #### Field assignment
 
-```
+``` rules
 HLEDGERFIELD FIELDVALUE
 ```
 
@@ -10168,7 +10168,7 @@ becomes `1` when interpolated)
 
 Some examples:
 
-```
+``` rules
 # set the amount to the 4th CSV field, with " USD" appended
 amount %4 USD
 
@@ -10186,7 +10186,7 @@ account1 assets:%(type)checking
 To transform a value while interpolating it, write a `%{...}` expression
 calling one of the built-in functions below. Eg:
 
-```
+``` rules
 # upper-case the description
 description %{upper(%desc)}
 
@@ -10259,7 +10259,7 @@ To use a hledger field\'s value, write its name (without `%`) inside a
 [`%{...}` expression](#functions). `%NAME` always means a CSV field,
 even when a hledger field has the same name:
 
-```
+``` rules
 # name the third CSV field "amount1"
 fields date, description, amount1
 # set hledger's amount1 to the CSV amount1 field, followed by USD
@@ -10275,7 +10275,7 @@ only the last one takes effect (though it can include the earlier value,
 see below). Here, comment\'s value will be B, or C if \"something\" is
 matched, but never A:
 
-```
+``` rules
 comment A
 comment B
 if something
@@ -10286,7 +10286,7 @@ In an assignment to the same field, a hledger field\'s name gives the
 field\'s value from its previous assignment, so you can add to it. This
 is handy for appending to a comment:
 
-```
+``` rules
 fields date, description, comment, amount
 if refund
  # add a refund tag
@@ -10305,7 +10305,7 @@ In an assignment to a different field, a hledger field\'s name gives
 that field\'s final value, wherever it is assigned. Eg here, comment is
 set to the final value of the hledger description:
 
-```
+``` rules
 comment %{description}
 ```
 
@@ -10456,50 +10456,56 @@ interacts with sign handling).
 
 Which amount fields to use depends on how the CSV shows amounts:
 
-1.  **If the amount is in a single CSV field:**\
+1.  **If the amount is in a single CSV field:**
 
-    a.  **If its sign indicates direction of flow:**\
-        Assign it to `amountN`, to set the Nth posting\'s amount. N is
-        usually 1 or 2 but can go up to 99.
+    - **If its sign indicates direction of flow:**\
+      Assign it to `amountN`, to set the Nth posting\'s amount. N is
+      usually 1 or 2 but can go up to 99.
 
-    b.  **If another field indicates direction of flow:**\
-        Use one or more `if` rules to set the appropriate amount sign.
-        Eg:
+    - **If another field indicates direction of flow:**\
+      Use one or more `if` rules to set the appropriate amount sign. Eg:
 
-    ```
-    # assume a withdrawal unless Type contains "deposit":
-    amount1  -%Amount
-    if %Type deposit
-      amount1  %Amount
-    ```
+      ``` rules
+      # assume a withdrawal unless Type contains "deposit":
+      amount1  -%Amount
+      if %Type deposit
+        amount1  %Amount
+      ```
 
 2.  **If the amount is in two CSV fields (such as Debit and Credit, or
-    In and Out):**\
+    In and Out):**
 
-    a.  **If both fields are unsigned:**\
-        Assign one field to `amountN-in` and the other to `amountN-out`.
-        hledger will automatically negate the \"out\" field, and will
-        use whichever field value is non-zero as posting N\'s amount.
+    - **If both fields are unsigned:**\
+      Assign one field to `amountN-in` and the other to `amountN-out`.
+      hledger will automatically negate the \"out\" field, and will use
+      whichever field value is non-zero as posting N\'s amount.
 
-    b.  **If either field is signed:**\
-        You will probably need to override hledger\'s sign for one or
-        the other field, as in the following example:
+    - **If either field is signed:**\
+      You will probably need to override hledger\'s sign for one or the
+      other field, as in the following example:
 
-    ```
-    # Negate the -out value, but only if it is not empty:
-    fields date, description, amount1-in, amount1-out
-    if %amount1-out [1-9]
-     amount1-out -%amount1-out
-    ```
+      ``` rules
+      # Negate the -out value, but only if it is not empty:
+      fields date, description, amount1-in, amount1-out
+      if %amount1-out [1-9]
+       amount1-out -%amount1-out
+      ```
 
-    c\. **If both fields can contain a non-zero value (or both can be
-    empty):**\
-    The -in/-out rules normally choose the value which is
-    non-zero/non-empty. Some value pairs can be ambiguous, such as `1`
-    and `none`. For such cases, use [`if` rules](#if) to help select the
-    amount. Eg, to handle the above you could select the value
-    containing non-zero digits:
-    `rules   fields date, description, in, out   if %in [1-9]    amount1 %in   if %out [1-9]    amount1 %out`
+    - **If both fields can contain a non-zero value (or both can be
+      empty):**\
+      The -in/-out rules normally choose the value which is
+      non-zero/non-empty. Some value pairs can be ambiguous, such as `1`
+      and `none`. For such cases, use [`if` rules](#if) to help select
+      the amount. Eg, to handle the above you could select the value
+      containing non-zero digits:
+
+      ``` rules
+      fields date, description, in, out
+      if %in [1-9]
+       amount1 %in
+      if %out [1-9]
+       amount1 %out
+      ```
 
 3.  **If you want posting 2\'s amount converted to cost:**\
     Use the unnumbered `amount` (or `amount-in` and `amount-out`)
@@ -10609,11 +10615,11 @@ field(s):
 you don\'t have to do anything special for the commodity symbol, it will
 be assigned as part of the amount. Eg:
 
-```
+``` rules
 fields date,description,amount
 ```
 
-```
+``` journal
 2023-01-01 foo
     expenses:unknown         $123.00
     income:unknown          $-123.00
@@ -10629,11 +10635,11 @@ You can name that field `currency`; this is a special rule, which sets
 the commodity of every amount in the transaction which doesn\'t have one
 (placing the symbol on the left, with no separating space):
 
-```
+``` rules
 fields date,description,currency,amount
 ```
 
-```
+``` journal
 2023-01-01 foo
     expenses:unknown       USD123.00
     income:unknown        USD-123.00
@@ -10642,13 +10648,13 @@ fields date,description,currency,amount
 To put the symbol on the right, separated by a space, give the
 `currency` rule a dummy amount showing that:
 
-```
+``` rules
 fields date,description,cur,amt
 currency 1 %cur
 amount %amt
 ```
 
-```
+``` journal
 2023-01-01 foo
     expenses:unknown        123.00 USD
     income:unknown         -123.00 USD
@@ -10680,7 +10686,7 @@ find the subaccount-including variants more useful, eg if you have
 created some virtual subaccounts of checking to help with budgeting. You
 can select a different type of assertion with the `balance-type` rule:
 
-```
+``` rules
 # balance assertions will consider all commodities and all subaccounts
 balance-type ==*
 ```
@@ -10702,14 +10708,14 @@ An `if` rule is the word `if`, followed by one or more \"matcher\"
 expressions starting on the same line or the next line, followed by one
 or more indented rules. Eg,
 
-```
+``` rules
 if MATCHER
  RULE
 ```
 
 or
 
-```
+``` rules
 if
 MATCHER
 MATCHER
@@ -10739,13 +10745,13 @@ but the following special rules may also be used within an `if` rule:
 
 Some examples:
 
-```
+``` rules
 # if the record contains "groceries", set account2 to "expenses:groceries"
 if groceries
  account2 expenses:groceries
 ```
 
-```
+``` rules
 # if the record contains any of these phrases, set account2 and a transaction comment as shown
 if
 monthly service fee
@@ -10829,7 +10835,7 @@ Example: Warp credit card payment postings to the beginning of the
 billing period (Month start), to match how they are presented in
 statements, using [posting dates](#posting-dates):
 
-```
+``` rules
 if %date (....-..)-..
   comment2 date:\1-01
 ```
@@ -10837,7 +10843,7 @@ if %date (....-..)-..
 Another example: Read the expense account from the CSV field, but throw
 away a prefix:
 
-```
+``` rules
 if %account1 liabilities:family:(expenses:.*)
     account1 \1
 ```
@@ -10893,7 +10899,7 @@ An \"ifs table\" is a more compact way to write many [if rules](#if).
 
 Eg:
 
-```
+``` rules
 ifs     | HLEDGERFIELD1 | HLEDGERFIELD2 | ...
 MATCHER | VALUE         | VALUE         | ...
 MATCHER | VALUE         | VALUE         | ...
@@ -10908,7 +10914,7 @@ of the lines are processed, so later lines may override earlier ones.
 Except for the blank/whitespace handling, it\'s equivalent to writing
 these if rules:
 
-```
+``` rules
 if MATCHER
   HLEDGERFIELD1 VALUE
   HLEDGERFIELD2 VALUE
@@ -10930,7 +10936,7 @@ matches wins. To supply a default, set the field before the table (or
 put a catch-all matcher such as `.*` as the first row); later,
 more-specific rows will override it when they match.
 
-```
+``` rules
 account2  expenses:unknown
 
 ifs | account2
@@ -10948,7 +10954,7 @@ action should happen, and leave it blank on other lines. For `skip` and
 `merge` the number is how many records to skip or merge (1 or more); for
 `end`, write 1 (any non-blank value will end). Eg:
 
-```
+``` rules
 ifs                 | account2         | skip
 atm withdrawal fee  | expenses:banking |
 transfer to savings |                  | 1
@@ -10965,7 +10971,7 @@ data file (consider avoiding `,` or `;`, because they look confusing).
 In fact, it\'s hard to find a delimiter character that never clashes
 with anything, so the flexibility can be useful. Some examples:
 
-```
+``` rules
 # | as delimiter; can use a leading !, can't use regex | operator
 ifs                     | account2          | comment
 ! %amount [0-9][0-9]+\. | expenses:misc     |
@@ -10974,13 +10980,13 @@ ifs                     | account2          | comment
 %amount [0-9]{4,}       |                   | TODO: large amount, check it
 ```
 
-```
+``` rules
 # ! as delimiter; can't use leading !, can use regex |
 ifs               ! account2
 %desc amazon|amzn ! expenses:shopping
 ```
 
-```
+``` rules
 # ` as delimiter; can use both leading ! and regex |
 ifs                     ` account2
 ! %amount [0-9][0-9]+\. ` expenses:misc
@@ -10993,7 +10999,7 @@ The word `end`, used inside an [`if`](#if) or [`ifs`](#ifs) rule, tells
 hledger to skip the current record and remaining records in the current
 CSV file, whenever the condition is true. Eg:
 
-```
+``` rules
 # if an empty record is seen (assuming five fields), ignore the rest of the CSV file
 if ,,,,
  end
@@ -11001,7 +11007,7 @@ if ,,,,
 
 #### `merge`
 
-```
+``` rules
 if MATCHER
  merge N
 ```
@@ -11034,7 +11040,7 @@ For example, to convert this two-row currency conversion:
 2026-09-02,CONVERT,converted USD to EUR,90.00,EUR
 ```
 
-```
+``` rules
 fields date, type, desc, amt, cur
 description %desc
 account1 assets:bank:%cur
@@ -11050,7 +11056,7 @@ if %type PAYMENT
  account2 expenses:unknown
 ```
 
-```
+``` cli
 $ hledger print -f conversion.csv
 2026-09-01 coffee
     assets:bank:USD          -3.50 USD
@@ -11080,7 +11086,7 @@ Things to note:
 
 #### `include`
 
-```
+``` rules
 include RULESFILE
 ```
 
@@ -11089,7 +11095,7 @@ This includes the contents of another CSV rules file at this point.
 file\'s directory. This can be useful for sharing common rules between
 several rules files, eg:
 
-```
+``` rules
 # someaccount.csv.rules
 
 ## someaccount-specific rules
@@ -11123,7 +11129,7 @@ It\'s a good idea to get rapid feedback while creating/troubleshooting
 CSV rules. Here\'s a good way, using entr from
 [eradman.com/entrproject](https://eradman.com/entrproject):
 
-```
+``` cli
 $ ls foo.csv* | entr bash -c 'echo ----; hledger -f foo.csv print desc:SOMEDESC'
 ```
 
@@ -11157,7 +11163,7 @@ with which version of the CSV. (It keeps state in a hidden
 `.latest.FILE.csv` file.) This is the easiest way to import CSV data.
 Eg:
 
-```
+``` cli
 # download the latest CSV files, then run this command.
 # Note, no -f flags needed here.
 $ hledger import *.csv [--dry]
@@ -11187,7 +11193,7 @@ will not be checked, since normally these will work only when the CSV
 data is part of the main journal. If you do need to check balance
 assertions generated from CSV right away, pipe into another hledger:
 
-```
+``` cli
 $ hledger -f file.csv print | hledger -f- print
 ```
 
@@ -11270,7 +11276,7 @@ hledger; for now, you can restore the pre-1.43 behaviour with the
 
 Here is the timeclock format (in hledger 1.50+):
 
-```
+``` timeclock
 # Comment lines like these, and blank lines, are ignored:
 # comment line
 ; comment line
@@ -11300,12 +11306,12 @@ Clock-out entries (`o`) have no description, but can have a comment if
 you wish. A clock-in and clock-out pair form a \"transaction\" posting
 some number of hours to an account - also known as a session. Eg:
 
-```
+``` timeclock
 i 2015/03/30 09:00:00 session1
 o 2015/03/30 10:00:00
 ```
 
-```
+``` cli
 $ hledger -f a.timeclock print
 2015-03-30 * 09:00-10:00
     (session1)           1.00h
@@ -11319,7 +11325,7 @@ one day are automatically split at day boundaries.
 
 Eg, the following time log:
 
-```
+``` timeclock
 i 2015/03/30 09:00:00 some account  optional description after 2 spaces ; optional comment, tags:
 o 2015/03/30 09:20:00
 i 2015/03/31 22:21:45 another:account
@@ -11332,7 +11338,7 @@ o 2015/04/02 15:00:00 another:account
 
 generates these transactions:
 
-```
+``` cli
 $ hledger -f t.timeclock print
 2015-03-30 * optional description after 2 spaces   ; optional comment, tags:
     (some account)           0.33333333h
@@ -11354,7 +11360,7 @@ Here is a
 [sample.timeclock](https://raw.github.com/hledgerorg/hledger/main/examples/sample.timeclock)
 to download and some queries to try:
 
-```
+``` cli
 $ hledger -f sample.timeclock balance                               # current time balances
 $ hledger -f sample.timeclock register -p 2009/3                    # sessions in march 2009
 $ hledger -f sample.timeclock register -p weekly --depth 1 --empty  # time summary by week
@@ -11364,7 +11370,7 @@ To generate time logs, ie to clock in and clock out, you could:
 
 - use these shell aliases at the command line:
 
-  ```
+  ``` cli
   alias ti='echo i `date "+%Y-%m-%d %H:%M:%S"` $* >>$TIMELOG'
   alias to='echo o `date "+%Y-%m-%d %H:%M:%S"` >>$TIMELOG'
   ```
@@ -11389,7 +11395,7 @@ quick, approximate, and retroactive time logging, and more
 human-readable (you can see at a glance where time was spent). A quick
 example:
 
-```
+``` timedot
 2023-05-01
 hom:errands          .... ....  ; two hours; the space is ignored
 fos:hledger:timedot  ..         ; half an hour
@@ -11400,7 +11406,7 @@ hledger reads this as a transaction on this day with three (unbalanced)
 postings, where each dot represents 0.25 (of an hour, we usually
 assume).
 
-```
+``` cli
 $ hledger -f a.timedot print   # .timedot file extension (or timedot: prefix) is required
 2023-05-01 *
     (hom:errands)                                  2.00  ; two hours; the space is ignored
@@ -11477,7 +11483,7 @@ directives, and then [includes](#include-directive) the timedot file
 
 Numbers:
 
-```
+``` timedot
 2016/2/3
 inc:client1   4
 fos:hledger   3h
@@ -11486,7 +11492,7 @@ biz:research  60m
 
 Dots:
 
-```
+``` timedot
 # on this day, 6h was spent on client work, 1.5h on haskell FOSS work, etc.
 2016/2/1
 inc:client1   .... .... .... .... .... ....
@@ -11498,14 +11504,14 @@ inc:client1   .... ....
 biz:research  .
 ```
 
-```
+``` cli
 $ hledger -f a.timedot print date:2016/2/2
 2016-02-02 *
     (inc:client1)                                  2.00
     (biz:research)                                 0.25
 ```
 
-```
+``` cli
 $ hledger -f a.timedot bal --daily
 Balance changes in 2016-02-01..2016-02-02:
 
@@ -11520,7 +11526,7 @@ Balance changes in 2016-02-01..2016-02-02:
 
 Letters:
 
-```
+``` timedot
 # Activity types:
 #  c cleanup/catchup/repair
 #  e enhancement
@@ -11531,7 +11537,7 @@ Letters:
 work:adm  ccecces
 ```
 
-```
+``` cli
 $ hledger -f a.timedot print
 2023-11-01 *
     (work:adm)                                     1.00  ; t:c
@@ -11539,14 +11545,14 @@ $ hledger -f a.timedot print
     (work:adm)                                     0.25  ; t:s
 ```
 
-```
+``` cli
 $ hledger -f a.timedot bal
                 1.75  work:adm
 --------------------
                 1.75  
 ```
 
-```
+``` cli
 $ hledger -f a.timedot bal --pivot t
                 1.00  c
                 0.50  e
@@ -11557,7 +11563,7 @@ $ hledger -f a.timedot bal --pivot t
 
 Org:
 
-```
+``` timedot
 * 2023 Work Diary
 ** Q1
 *** 2023-02-28
@@ -11576,13 +11582,13 @@ adm:planning:trip
 
 Using `.` as account name separator:
 
-```
+``` timedot
 2016/2/4
 fos.hledger.timedot  4h
 fos.ledger           ..
 ```
 
-```
+``` cli
 $ hledger -f a.timedot --alias '/\./=:' bal -t
                 4.50  fos
                 4.00    hledger:timedot
@@ -11894,14 +11900,14 @@ Examples:
 Show historical balances at end of the 15th day of each month (N is an
 end date, exclusive as always):
 
-```
+``` cli
 $ hledger balance -H -p "every 16th day"
 ```
 
 Group postings from the start of wednesday to end of the following
 tuesday (N is both (inclusive) start date and (exclusive) end date):
 
-```
+``` cli
 $ hledger register checking -p "every 3rd day of week"
 ```
 
@@ -12060,7 +12066,7 @@ balance, the sum of all its postings up to the end of its period. Unlike
 `amt:`, which tests each posting before postings are added up, these
 test the amounts a report shows after adding them up. Eg:
 
-```
+``` cli
 $ hledger bal expenses change:'>100'    # expense accounts which changed by more than 100
 $ hledger bal assets balance:'<0'       # asset accounts with a negative balance
 $ hledger reg gifts -M change:'>100'    # months with more than 100 in gift expenses
@@ -12312,7 +12318,7 @@ expression in quotes with one of three prefixes: `expr:`, `any:` or
 `all:`. Eg, to show transactions involving both cash and expense
 accounts:
 
-```
+``` cli
 hledger print expr:'cash AND expenses'
 ```
 
@@ -12467,7 +12473,7 @@ Some special cases:
 
 Examples:
 
-```
+``` journal
 2016/02/16 Yearly Dues Payment
     assets:bank account                 2 EUR
     income:dues                        -2 EUR  ; member: John Doe, kind: Lifetime
@@ -12475,7 +12481,7 @@ Examples:
 
 Normal balance report showing account names:
 
-```
+``` cli
 $ hledger balance
                2 EUR  assets:bank account
               -2 EUR  income:dues
@@ -12485,7 +12491,7 @@ $ hledger balance
 
 Pivoted balance report, using member: tag values instead:
 
-```
+``` cli
 $ hledger balance --pivot member
                2 EUR  -
               -2 EUR  John Doe
@@ -12496,7 +12502,7 @@ $ hledger balance --pivot member
 One way to show only amounts with a member: value (using a
 [query](#queries)):
 
-```
+``` cli
 $ hledger balance --pivot member tag:member=.
               -2 EUR  John Doe
 --------------------
@@ -12506,7 +12512,7 @@ $ hledger balance --pivot member tag:member=.
 Another way (the acct: query matches against the pivoted \"account
 name\"):
 
-```
+``` cli
 $ hledger balance --pivot member not:acct:^-$
               -2 EUR  John Doe
 --------------------
@@ -12515,7 +12521,7 @@ $ hledger balance --pivot member not:acct:^-$
 
 Hierarchical reports can be generated with multiple pivot values:
 
-```
+``` cli
 $ hledger balance Income:Dues --pivot kind:member
               -2 EUR  Lifetime:John Doe
 --------------------
@@ -12673,7 +12679,7 @@ For each commodity in a journal entry, hledger:
 
 Eg:
 
-```
+``` journal
 2024-01-30 currency exchange
     assets:usd   -19110.17 USD @ 0.869050 CHF
     assets:chf    16607.69 CHF
@@ -12700,7 +12706,7 @@ rejected.
   entry is accepted, because the balancing precision for \$ is 0
   (because \$100 was written with no decimals):
 
-  ```
+  ``` journal
   2026-01-01
       assets:stock   -3 AAPL @@ $100.40
       assets:cash          $100
@@ -12724,7 +12730,7 @@ conversion rates.)
 To see an accumulated imbalance more precisely, increase the display
 precision with [`-c`](#commodity-style-override). Eg:
 
-```
+``` cli
 $ hledger bal -B -c 'CHF 1.000000000'
 ```
 
@@ -12739,7 +12745,7 @@ explicitly, by generating postings to an imbalance account
 (`equity:imbalance` by default) which make the entry balance exactly (as
 if you had added an amountless posting to that account). Eg:
 
-```
+``` cli
 $ hledger print --infer-imbalance
 2024-01-30 currency exchange
     assets:usd                                -19110.17 USD @ 0.869050 CHF
@@ -12751,7 +12757,7 @@ This doesn\'t change which entries are accepted. But totals at cost are
 now exactly zero, and the accumulated imbalance appears as the balance
 of `equity:imbalance`. Eg after three of the currency exchange entries:
 
-```
+``` cli
 $ hledger bal -B --infer-imbalance
         49823.07 CHF  assets:chf
        -49823.08 CHF  assets:usd
@@ -12764,7 +12770,7 @@ The imbalance postings\' amounts are usually smaller than the display
 precision, so to see them individually, increase the display precision.
 Eg:
 
-```
+``` cli
 $ hledger areg equity:imbalance --infer-imbalance -c 'CHF 1.0000000'
 Transactions in equity:imbalance and subaccounts:
 2024-01-30 currency exchange   as:usd, as:chf       CHF 0.0032385  CHF 0.0032385
@@ -12851,7 +12857,7 @@ commodities with `commodity` directives, since they help ensure
 consistent display styles and precisions, and bring other benefits such
 as error checking for commodity symbols. Here\'s an example:
 
-```
+``` journal
 # Set display styles (and decimal marks, for parsing, if there is no decimal-mark directive)
 # for the $, EUR, INR and no-symbol commodities:
 commodity $1,000.00
@@ -12886,7 +12892,7 @@ sample amount, as in the [commodity directive](#commodity-directive).
 Eg, to show dollar amounts with period digit group marks, comma decimal
 mark, and one decimal digit:
 
-```
+``` cli
 $ hledger print -c '$1.000,0'
 ```
 
@@ -12926,14 +12932,14 @@ showing amounts that have digit group marks but no decimal digits, to
 disambiguate them and allow them to be re-parsed reliably (see [Decimal
 marks](#decimal-marks)). Eg:
 
-```
+``` journal
 commodity $1,000.00
 
 2023-01-02
     (a)      $1000
 ```
 
-```
+``` cli
 $ hledger print
 2023-01-02
     (a)        $1,000.
@@ -12942,7 +12948,7 @@ $ hledger print
 You can avoid this by disabling digit group marks, eg temporarily with
 [-c/\--commodity](#commodity-styles):
 
-```
+``` cli
 $ hledger print -c '$1000.00'
 2023-01-02
     (a)          $1000
@@ -12951,7 +12957,7 @@ $ hledger print -c '$1000.00'
 or by forcing print to show some decimal digits, with
 [\--round](#print-amount-style):
 
-```
+``` cli
 $ hledger print -c '$1,000.00' --round=soft
 2023-01-02
     (a)      $1,000.00
@@ -13014,7 +13020,7 @@ or `@@ TOTALCOST` notation described in [Journal \> Costs](#costs):
 
 **Variant 1**
 
-```
+``` journal
 2022-01-01
   assets:dollars    $-135
   assets:euros       €100 @ $1.35   ; $1.35 per euro (unit cost)
@@ -13022,7 +13028,7 @@ or `@@ TOTALCOST` notation described in [Journal \> Costs](#costs):
 
 **Variant 2**
 
-```
+``` journal
 2022-01-01
   assets:dollars    $-135
   assets:euros       €100 @@ $135   ; $135 total cost
@@ -13037,7 +13043,7 @@ consistent with a balanced transaction:
 
 **Variant 3**
 
-```
+``` journal
 2022-01-01
   assets:dollars    $-135
   assets:euros       €100
@@ -13107,7 +13113,7 @@ transaction. Of course you can do this in hledger as well:
 
 **Variant 4**
 
-```
+``` journal
 2022-01-01
     assets:dollars      $-135
     assets:euros         €100
@@ -13122,7 +13128,7 @@ to any other double entry accounting system.
 And, hledger can still infer the cost for cost reporting, but it\'s not
 done by default - you must add the `--infer-costs` flag like so:
 
-```
+``` cli
 $ hledger print --infer-costs
 2022-01-01 one hundred euros purchased at $1.35 each
     assets:dollars       $-135 @@ €100
@@ -13131,7 +13137,7 @@ $ hledger print --infer-costs
     equity:conversion            €-100
 ```
 
-```
+``` cli
 $ hledger bal --infer-costs -B
                €-100  assets:dollars                                                                                                                                              
                 €100  assets:euros                                                                                                                                                
@@ -13156,13 +13162,13 @@ Can we go in the other direction ? Yes, if you have transactions written
 with the @/@@ cost notation, hledger can infer the missing equity
 postings, if you add the `--infer-equity` flag. Eg:
 
-```
+``` journal
 2022-01-01
   assets:dollars  -$135
   assets:euros     €100 @ $1.35
 ```
 
-```
+``` cli
 $ hledger print --infer-equity
 2022-01-01
     assets:dollars                    $-135
@@ -13186,7 +13192,7 @@ record the units sold at their cost basis, not at the sale price, so
 that the entry (and your balance sheet) still sums to zero; the
 difference between the two is the [gain posting](#gains). Eg:
 
-```
+``` journal
 commodity AAPL  ; lots:
 
 2026-01-02 buy
@@ -13198,7 +13204,7 @@ commodity AAPL  ; lots:
     assets:cash      $600
 ```
 
-```
+``` cli
 $ hledger print --infer-equity desc:sell
 2026-01-03 sell
     assets:stock                     -4 AAPL {2026-01-02, $100} @@ $600
@@ -13239,7 +13245,7 @@ providing more flexibility in how you write the entry:
 
 **Variant 5**
 
-```
+``` journal
 2022-01-01 one hundred euros purchased at $1.35 each
     assets:dollars      $-135
     equity:conversion    $135
@@ -13250,7 +13256,7 @@ providing more flexibility in how you write the entry:
 All the other variants above can (usually) be rewritten to this final
 form with:
 
-```
+``` cli
 $ hledger print -x --infer-costs --infer-equity
 ```
 
@@ -13460,7 +13466,7 @@ Signed costs and market prices can be confusing. For reference, here is
 the current behaviour. (If you think it should work differently, see
 [#1870](https://github.com/hledgerorg/hledger/issues/1870).)
 
-```
+``` journal
 2022-01-01 Positive Unit prices
     a        A 1
     b        B -1 @ A 1
@@ -13492,7 +13498,7 @@ All of the transactions above are considered balanced (and on each day,
 the two transactions are considered equivalent). Here are the market
 prices inferred for B:
 
-```
+``` cli
 $ hledger -f- --infer-market-prices prices
 P 2022-01-01 B A 1
 P 2022-01-01 B A 1.0
@@ -13595,7 +13601,7 @@ and **`-X ''`** all work.
 
 Here are some quick examples of `-V`:
 
-```
+``` journal
 ; one euro is worth this many dollars from nov 1
 P 2016/11/01 € $1.10
 
@@ -13610,14 +13616,14 @@ P 2016/12/21 € $1.03
 
 How many euros do I have ?
 
-```
+``` cli
 $ hledger -f t.j bal -N euros
                 €100  assets:euros
 ```
 
 What are they worth at end of nov 3 ?
 
-```
+``` cli
 $ hledger -f t.j bal -N euros -V -e 2016/11/4
              $110.00  assets:euros
 ```
@@ -13625,7 +13631,7 @@ $ hledger -f t.j bal -N euros -V -e 2016/11/4
 What are they worth after 2016/12/21 ? (no report end date specified,
 defaults to today)
 
-```
+``` cli
 $ hledger -f t.j bal -N euros -V
              $103.00  assets:euros
 ```
@@ -13633,7 +13639,7 @@ $ hledger -f t.j bal -N euros -V
 Here are some examples showing the effect of `--value`, as seen with
 `print`:
 
-```
+``` journal
 P 2000-01-01 A  1 B
 P 2000-02-01 A  2 B
 P 2000-03-01 A  3 B
@@ -13651,7 +13657,7 @@ P 2000-04-01 A  4 B
 
 Show the cost of each posting:
 
-```
+``` cli
 $ hledger -f- print --cost
 2000-01-01
     (a)             5 B
@@ -13665,7 +13671,7 @@ $ hledger -f- print --cost
 
 Show the value as of the last day of the report period (2000-02-29):
 
-```
+``` cli
 $ hledger -f- print --value=end date:2000/01-2000/03
 2000-01-01
     (a)             2 B
@@ -13677,7 +13683,7 @@ $ hledger -f- print --value=end date:2000/01-2000/03
 With no report period specified, the latest transaction date or price
 date is used as valuation date (2000-04-01):
 
-```
+``` cli
 $ hledger -f- print --value=end
 2000-01-01
     (a)             3 B
@@ -13691,7 +13697,7 @@ $ hledger -f- print --value=end
 
 The value today is the same (the 2000-04-01 price is still in effect):
 
-```
+``` cli
 $ hledger -f- print --value=now
 2000-01-01
     (a)             4 B
@@ -13705,7 +13711,7 @@ $ hledger -f- print --value=now
 
 Show the value on 2000/01/15:
 
-```
+``` cli
 $ hledger -f- print --value=2000-01-15
 2000-01-01
     (a)             1 B
@@ -13844,7 +13850,7 @@ small example, using just the familiar @ syntax, and new `lots` tag.
 ([Several ways to write lot entries](#several-ways-to-write-lot-entries)
 below shows the other notations.):
 
-```
+``` journal
 commodity AAPL  ; lots:
 
 2026-01-15 buy
@@ -13869,7 +13875,7 @@ Lot tracking is activated for AAPL by the `lots` tag, so hledger will
 its output can be re-read even without the `commodity` directive, if the
 default cost basis method is used):
 
-```
+``` cli
 $ hledger print
 2026-01-15 buy
     assets:cash                                $-500
@@ -13884,7 +13890,7 @@ $ hledger print
 `print`\'s `-a` flag (short for `--all`) shows maximum detail, including
 the lots as subaccounts and tags showing how the entry was analysed:
 
-```
+``` cli
 $ hledger print -a
 2026-01-15 buy
     assets:cash                                $-500
@@ -13906,13 +13912,13 @@ realised and unrealised gain, and
 internal rate of return). To see all of these, add at least one market
 price declaration, eg:
 
-```
+``` journal
 P 2027-01-15 AAPL $72
 ```
 
 Then:
 
-```
+``` cli
 $ hledger holdings -e 2027-01-16
 Holdings on 2027-01-15
 
@@ -13926,7 +13932,7 @@ Holdings on 2027-01-15
 You can add `--lots` to see the individual lots (this works with all
 reports):
 
-```
+``` cli
 $ hledger holdings -e 2027-01-16 --lots
 Holdings on 2027-01-15
 
@@ -13983,7 +13989,7 @@ A more convenient way to record lot transactions, is to declare
 commodities as *lotful*, by adding a `lots` tag in their declaration.
 Eg:
 
-```
+``` journal
 commodity AAPL          ; lots:
 ```
 
@@ -14008,13 +14014,13 @@ viewing them).
 If you do write a lot subaccount in the journal, it is equivalent to
 writing a cost basis annotation on the amount:
 
-```
+``` journal
 2026-01-15 buy
     assets:stocks:{2026-01-15, $50}    10 AAPL
     assets:cash
 ```
 
-```
+``` cli
 $ hledger print 
 2026-01-15 buy
     assets:stocks    10 AAPL {2026-01-15, $50}
@@ -14041,7 +14047,7 @@ subaccounts are ignored - you only need to declare the base account (eg
 Here are two acquisitions and a disposal, written in several ways.
 First, with explicit lot subaccounts:
 
-```
+``` journal
 2026-01-15 buy low
     assets:stocks:{2026-01-15, $50}      10 AAPL
     assets:cash                       -$500
@@ -14059,7 +14065,7 @@ Second, with cost basis annotations (here the `{}` selector means: use
 the default method, FIFO; and the `@` costs could be omitted, since
 hledger can infer them from the cash postings):
 
-```
+``` journal
 2026-01-15 buy low
     assets:stocks      10 AAPL {$50}
     assets:cash     -$500
@@ -14076,7 +14082,7 @@ hledger can infer them from the cash postings):
 Third, with a `lots` tag on the commodity, lots are inferred from the
 transacted costs:
 
-```
+``` journal
 commodity AAPL  ; lots:
 
 2026-01-15 buy low
@@ -14103,7 +14109,7 @@ everywhere except certain accounts (eg tax-sheltered accounts where cost
 basis doesn\'t matter), use the `lots` tag, and add a `lots: NONE` tag
 to those accounts\' declarations to disable lot tracking there:
 
-```
+``` journal
 account assets:ira      ; lots: NONE
 ```
 
@@ -14147,7 +14153,7 @@ which would have supplied the lots, if there is one.
 
 A positive lot posting in an asset account creates a new lot.
 
-```
+``` journal
 2026-01-01 buy shares
     assets:cash     -$500
     assets:broker      10 ETSY {$50}
@@ -14182,7 +14188,7 @@ The other postings show what funded the basis, such as:
 
 Eg shares received as a gift, with the giver\'s basis carried over:
 
-```
+``` journal
 2026-01-01 gift of 10 AAPL, carryover basis $50/share
     equity:gifts received     $-500
     assets:stocks              10 AAPL @ $50
@@ -14230,7 +14236,7 @@ rewrite them depending on what was intended:
   directive](#p-directive). Eg, this Ledger entry, which balances with
   the basis, and records a market price of 1.30 USD:
 
-  ```
+  ``` journal
   2026-01-01 buy
       assets:test               10.00 EUR {1.23 USD} @ 1.30 USD
       assets:bank
@@ -14238,7 +14244,7 @@ rewrite them depending on what was intended:
 
   can be written for hledger like this:
 
-  ```
+  ``` journal
   P 2026-01-01 EUR 1.30 USD
 
   2026-01-01 buy
@@ -14262,7 +14268,7 @@ hledger does not automatically capitalise fees into cost basis (as some
 tax treatments allow, for purchase or transfer fees). To capitalise an
 acquisition fee, fold it into the acquisition cost:
 
-```
+``` journal
 2026-01-15 buy 10 AAPL at $50, plus a $10 commission, capitalised
     assets:stocks     10 AAPL @@ $510
     assets:cash      -$510
@@ -14278,7 +14284,7 @@ Capitalising an in-kind transfer fee is possible too, but fiddly; see
 A matching pair of negative/positive lotful postings moves one or more
 existing lots between accounts, preserving their cost basis.
 
-```
+``` journal
 2026-05-01 transfer to another broker
     assets:broker     -10 ETSY
     assets:broker2     10 ETSY
@@ -14318,7 +14324,7 @@ explain that, and the extra should be recorded as its own acquisition:
 give it a real or dummy cost basis (or price) annotation, which keeps it
 out of the transfer matching. Eg:
 
-```
+``` journal
 2026-05-01 transfer, plus a reclaimed fee
     assets:broker      -10 ETH
     assets:broker2      10 ETH
@@ -14332,7 +14338,7 @@ A transfer between your own accounts is sometimes recorded twice, once
 from each account\'s statement, the two entries meeting in a clearing
 account:
 
-```
+``` journal
 2026-01-03 send to wallet A                 ; from wallet B's statement
     assets:wallet B       -0.11 ETH
     assets:transfers       0.10 ETH
@@ -14359,7 +14365,7 @@ order the files are included in. Some ways to make it reliable:
 
 A negative lot posting sells from one or more existing lots.
 
-```
+``` journal
 2026-08-01 sell at a gain
     assets:broker2     -10 ETSY {$50} @ $90   ; selecting the lot by specific identification
     assets:cash       $900
@@ -14378,7 +14384,7 @@ priced at their lots\' cost basis, and the receiving postings get the
 same total cost, so there is no gain or loss, and the entry balances at
 cost (in `-B`, `-V` and `--infer-equity` reports, too). Eg
 
-```
+``` journal
 2026-08-02 a gift
     assets:broker2     -1 ETSY
     expenses:gifts      1 ETSY
@@ -14386,7 +14392,7 @@ cost (in `-B`, `-V` and `--infer-equity` reports, too). Eg
 
 is read (as `print -x` shows) as
 
-```
+``` journal
 2026-08-02 a gift
     assets:broker2     -1 ETSY {2026-01-15, $50} @ $50
     expenses:gifts      1 ETSY @@ $50
@@ -14422,7 +14428,7 @@ closes it, by buying units back (it is a disposal, whose transacted
 price is the buying price). A short lot\'s gain is its basis minus the
 buying price, so it is positive when the price has fallen:
 
-```
+``` journal
 commodity XYZ  ; lots:
 
 2026-01-02 sell short
@@ -14437,7 +14443,7 @@ P 2026-01-31 XYZ $90
     revenues:gain
 ```
 
-```
+``` cli
 $ hledger -f short.journal print -x
 2026-01-02 sell short
     liabilities:broker:XYZ                       -10 XYZ {$100} @ $100
@@ -14491,7 +14497,7 @@ method is FIFO (first in, first out). You can override this with a
 tag will take precedence; on an account, the tag requires a method
 value.) Eg:
 
-```
+``` journal
 commodity FUND                  ; lots: AVERAGE
 account assets:stocks           ; lots: LIFO
 ```
@@ -14626,7 +14632,7 @@ G is inferred from conventional English account names (eg
 `revenues:gain`, `income:capital-gains`; see the regex table under
 [Account types](#account-types)). You can also declare it explicitly:
 
-```
+``` journal
 account revenues:capital gain   ; type: G
 ```
 
@@ -14643,7 +14649,7 @@ sign keeps things correct.
 In a disposal entry, you can leave the gain posting out and let hledger
 infer it. This is the simplest style, and avoids most problems:
 
-```
+``` journal
 2026-02-01 sell
     assets:stocks   -1 AAPL {$50} @ $60
     assets:cash     $60
@@ -14653,7 +14659,7 @@ Or you can write it, on an account declared with the G [account
 type](#gain-accounts). hledger then checks your amount against the
 calculated gain, catching more errors:
 
-```
+``` journal
 account revenues:gain  ; type:G
 
 2026-02-01 sell
@@ -14706,7 +14712,7 @@ choose the date).
 
 `balance --lots` (or `bs --lots`) shows the current lots:
 
-```
+``` cli
 $ hledger bal assets:stocks --lots -N
               5 AAPL  assets:stocks:{2026-01-15, $50}
              10 AAPL  assets:stocks:{2026-02-01, $60}
@@ -14718,7 +14724,7 @@ Realised gains are on the Gain-type account (see [Gain
 accounts](#gain-accounts)), so `type:G` queries select them. The total
 for a period:
 
-```
+``` cli
 $ hledger bal type:G -p 2026
                $-100  revenues:gain
 --------------------
@@ -14727,7 +14733,7 @@ $ hledger bal type:G -p 2026
 
 Each disposal\'s gain, with a running total:
 
-```
+``` cli
 $ hledger reg type:G
 2026-03-01 sell some            revenues:gain                $-100         $-100
 ```
@@ -14736,7 +14742,7 @@ The disposal entries, with the lots and gain amounts hledger inferred
 (`-x` shows inferred amounts, `--lots` the lot subaccounts, `-a`
 everything including each posting\'s classification):
 
-```
+``` cli
 $ hledger print tag:ptype=dispose -x --lots
 2026-03-01 sell some
     assets:stocks:{2026-01-15, $50}               -5 AAPL {2026-01-15, $50} @ $70
@@ -14747,7 +14753,7 @@ $ hledger print tag:ptype=dispose -x --lots
 When using the [roi](#roi) command with a journal that records lots,
 make sure `--pnl` matches the gain account, eg:
 
-```
+``` cli
 $ hledger roi --inv assets:stocks --pnl revenues:gain
 ```
 
@@ -14761,7 +14767,7 @@ journal (see [Gains](#gains)); hledger calculates them from [market
 prices](#p-directive) when asked. Adding some month-end prices to the
 journal above:
 
-```
+``` journal
 P 2026-01-31 AAPL $55
 P 2026-02-28 AAPL $65
 P 2026-03-31 AAPL $80
@@ -14776,7 +14782,7 @@ account: the current value of the units held, minus what they cost. Like
 `-V`, it uses the market price at the end of the report period (today,
 unless you specify `-e` or a period):
 
-```
+``` cli
 $ hledger bal assets:stocks --gain
                 $350  assets:stocks
 --------------------
@@ -14786,7 +14792,7 @@ $ hledger bal assets:stocks --gain
 That is: 15 AAPL are held, which cost \$850 and are worth \$1200 at
 \$80. `--lots` breaks it down by lot:
 
-```
+``` cli
 $ hledger bal assets:stocks --gain --lots -N
                 $150  assets:stocks:{2026-01-15, $50}
                 $200  assets:stocks:{2026-02-01, $60}
@@ -14795,7 +14801,7 @@ $ hledger bal assets:stocks --gain --lots -N
 With a report interval, `-H` shows the unrealised gain as of each period
 end, and without `-H`, how much it changed during each period:
 
-```
+``` cli
 $ hledger bal assets:stocks --gain -M -H
 Historical gain in 2026Q1, valued at period ends:
 
@@ -14986,13 +14992,13 @@ expression](#period-expressions) argument, like `--forecast=..2099` or
 `print` is the best command for inspecting and troubleshooting forecast
 transactions. Eg:
 
-```
+``` journal
 ~ monthly from 2022-12-20    rent
     assets:bank:checking
     expenses:rent           $1000
 ```
 
-```
+``` cli
 $ hledger print --forecast --today=2023/4/21
 2023-05-20 rent
     ; generated-transaction: ~ monthly from 2022-12-20
@@ -15028,7 +15034,7 @@ use `--today`; it\'s just to make these examples reproducible.)
 
 Forecast transactions affect all reports, as you would expect. Eg:
 
-```
+``` cli
 $ hledger areg rent --forecast --today=2023/4/21
 Transactions in expenses:rent and subaccounts:
 2023-05-20 rent                 as:ba:checking               $1000         $1000
@@ -15038,7 +15044,7 @@ Transactions in expenses:rent and subaccounts:
 2023-09-20 rent                 as:ba:checking               $1000         $5000
 ```
 
-```
+``` cli
 $ hledger bal -M expenses --forecast --today=2023/4/21
 Balance changes in 2023-05-01..2023-09-30:
 
@@ -15164,7 +15170,7 @@ or `-a/--all` flags.
 hledger commands send their output to the terminal by default. You can
 of course redirect this, eg into a file, using standard shell syntax:
 
-```
+``` cli
 $ hledger print > foo.txt
 ```
 
@@ -15172,7 +15178,7 @@ Some commands (print, register, stats, the balance commands) also
 provide the `-o`/`--output-file` option, which does the same thing
 without needing the shell. Eg:
 
-```
+``` cli
 $ hledger print -o foo.txt
 $ hledger print -o -        # write to stdout (the default)
 ```
@@ -15188,7 +15194,7 @@ report is sensitive, you can delete the file when you\'re done with it,
 or use `-o` to save it somewhere else. The output format is HTML unless
 you choose another, with `-O` or the `-o` file\'s extension. Eg:
 
-```
+``` cli
 $ hledger is -M --chart --view      # see an income statement chart and table in a web browser
 $ hledger reg -O csv --view         # or a register in a spreadsheet
 ```
@@ -15196,7 +15202,7 @@ $ hledger reg -O csv --view         # or a register in a spreadsheet
 To view several reports at once, on one page, use [`run`](#run) with
 `--view`:
 
-```
+``` cli
 $ hledger run --view -- is -M --chart -- bs -Q --chart -- reg expenses -p thismonth
 ```
 
@@ -15222,21 +15228,21 @@ You can also see which output formats a command supports by running
 
 You can select the output format by using that option:
 
-```
+``` cli
 $ hledger print -O csv    # print CSV to standard output
 ```
 
 or by choosing a suitable filename extension with the
 `-o`/`--output-file=FILE.FMT` option:
 
-```
+``` cli
 $ hledger balancesheet -o foo.csv    # write CSV to foo.csv
 ```
 
 The `-O` option can be combined with `-o` to override the file extension
 if needed:
 
-```
+``` cli
 $ hledger balancesheet -o foo.txt -O csv    # write CSV to foo.txt
 ```
 
@@ -15516,7 +15522,7 @@ bar\'s or point\'s values. Currently the `aregister`, `balance`,
 `balancesheet`, `balancesheetequity`, `cashflow`, `incomestatement` and
 `register` commands can produce it. Eg:
 
-```
+``` cli
 $ hledger bal -M expenses -o expenses.svg
 ```
 
@@ -15536,7 +15542,7 @@ eg: `2>&1`). It will be interleaved with normal output, which can help
 reveal when parts of the code are evaluated. To capture debug output in
 a log file instead, you can usually redirect stderr, eg:
 
-```
+``` cli
 hledger bal --debug=3 2>hledger.log
 ```
 
@@ -15550,7 +15556,7 @@ them, printing the results and exiting with a non-zero code if any fail.
 also be a [tasty
 pattern](https://github.com/UnkindPartition/tasty#patterns)). Eg:
 
-```
+``` cli
 $ hledger --test               # run all unit tests
 $ hledger --test=balance       # run tests with "balance" in their name
 ```
@@ -15570,7 +15576,7 @@ time, or a bar per account for a single period. In the terminal the
 chart is drawn with text characters, filling the terminal\'s width (or
 the width set by `-w`):
 
-```
+``` cli
 $ hledger bal -Q expenses income --chart -w 50
 Balance changes in 2008:
 
@@ -15627,13 +15633,13 @@ These are some characters which may have special meaning to your shell
 So for example, to match an account name containing spaces, like
 \"credit card\", don\'t write:
 
-```
+``` cli
 $ hledger register credit card
 ```
 
 Instead, enclose the name in single quotes:
 
-```
+``` cli
 $ hledger register 'credit card'
 ```
 
@@ -15642,20 +15648,20 @@ will silently treat `$` as variable interpolation. So you should
 probably avoid double quotes, unless you want that behaviour, eg in a
 script:
 
-```
+``` cli
 $ hledger register "assets:$SOMEACCT"
 ```
 
 But in an older Windows CMD.EXE window, you must use double quotes:
 
-```
+``` cli
 C:\Users\Me> hledger register "credit card"
 ```
 
 On unix or in Windows powershell, as an alternative to quotes you can
 write a backslash before each special character:
 
-```
+``` cli
 $ hledger register credit\ card
 ```
 
@@ -15663,7 +15669,7 @@ Finally, since hledger\'s query arguments are [regular
 expressions](#regular-expressions) (described below), you could also
 fill that gap with `.` which matches any character:
 
-```
+``` cli
 $ hledger register credit.card
 ```
 
@@ -15683,7 +15689,7 @@ will sometimes need two levels of escaping.
 For example, a balance report that uses a `cur:` query restricting it to
 just the \$ currency, should be written like this:
 
-```
+``` cli
 $ hledger balance cur:\\$
 ```
 
@@ -15702,7 +15708,7 @@ But here\'s another way to write that, which tends to be easier: add
 backslashes to escape from regular expressions, then enclose with quotes
 to escape from the shell:
 
-```
+``` cli
 $ hledger balance cur:'\$'
 ```
 
@@ -15906,7 +15912,7 @@ file,
 
 For example:
 
-```
+``` text
 # cash.args
 
 assets:cash
@@ -15915,7 +15921,7 @@ cur:\$
 -c=$1.
 ```
 
-```
+``` cli
 $ hledger bal @cash.args
 ```
 
@@ -15950,7 +15956,7 @@ how to do that on different systems:
 It depends on your shell, but running these commands in the terminal
 will work for many people; adapt if needed:
 
-```
+``` cli
 $ echo 'export LEDGER_FILE=~/finance/main.journal' >> ~/.profile
 $ source ~/.profile
 ```
@@ -16032,7 +16038,7 @@ A typical workflow:
     adjustment transaction. Eg if you have \$105 in your wallet but
     hledger says \$107, and can\'t explain the missing \$2, it could be:
 
-    ```
+    ``` journal
     2023-01-16 * adjust cash
         assets:cash    $-2 = $105
         expenses:misc
@@ -16069,7 +16075,7 @@ want to track that, by adding the `*` marker after the date.
 
 If you\'re using version control, this can be a good time to commit:
 
-```
+``` cli
 $ git commit -m 'txns' 2023.journal
 ```
 

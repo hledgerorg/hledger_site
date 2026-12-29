@@ -498,7 +498,7 @@ your bank\'s online register open in a browser window, for reference;
 the journal file open in an editor window; and hledger-ui in a terminal
 window, eg:
 
-```
+``` cli
 $ hledger-ui --register checking -C
 ```
 

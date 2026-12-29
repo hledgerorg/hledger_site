@@ -692,7 +692,7 @@ In addition to the web UI, hledger-web also serves a JSON API that can
 be used to get data or add new transactions. If you want the JSON API
 only, you can use the `--serve-api` flag. Eg:
 
-```
+``` cli
 $ hledger-web -f examples/sample.journal --serve-api
 ...
 ```
@@ -712,7 +712,7 @@ Eg, all account names in the journal (similar to the
 [accounts](hledger.md#accounts) command). (hledger-web\'s JSON does not
 include newlines, here we use python to prettify it):
 
-```
+``` cli
 $ curl -s http://127.0.0.1:5000/accountnames | python3 -m json.tool
 [
     "assets",
@@ -733,7 +733,7 @@ $ curl -s http://127.0.0.1:5000/accountnames | python3 -m json.tool
 
 Or all transactions:
 
-```
+``` cli
 $ curl -s http://127.0.0.1:5000/transactions | python3 -m json.tool
 [
     {
@@ -785,7 +785,7 @@ hledger-web\'s `/transactions` or `/accounttransactions`, or from
 hledger\'s print command. Eg, this saves the first transaction of the
 sample journal to `txn.json`:
 
-```
+``` cli
 $ hledger -f examples/sample.journal print -O json | python3 -c 'import json,sys; json.dump(json.load(sys.stdin)[0], sys.stdout, indent=4)' > txn.json
 ```
 
@@ -888,7 +888,7 @@ and related data types):
 And here\'s how to add it with curl. This should append a new entry to
 your journal file:
 
-```
+``` cli
 $ curl http://127.0.0.1:5000/add -X PUT -H 'Content-Type: application/json' --data-binary @txn.json
 ```
 
