@@ -243,7 +243,7 @@ To merge `getdata` or `getprices`: rename your old script, run `hledger init --t
 (in the directory containing your main journal file), and copy your customisations to it.
 
 To replace the others: repeat the download in step 2, with the names of the scripts you use.
-But if your `simplefinjson` or `paypaljson` came from hledger 2.0.2 or older, they may contain your credentials.
+But if your `simplefinjson` or `paypaljson` came from hledger 2.0.x or older, they may contain your credentials.
 Move those to `getdata` first, as in step 3.
 
 Then check the results with `hledger get`, and `hledger import --dry-run`.
