@@ -34,6 +34,7 @@ beyond the [Accounting basics for PTA users](accounting-basics.md).
 - [The Accountancy Model and The Accountancy Model Examples](https://www.google.com/search?hl=en&q=%2B%22The%20Accountancy%20Model%22%20%2B%22The%20Accountancy%20Model%20Examples%22) - two free books by Tim Riley
 - [Gnucash and double entry accounting](http://www.austintek.com/gnucash/ncsa-gnucash-talk.html) - double entry accounting introduction with examples
 - [Accounting for Computer Scientists](http://martin.kleppmann.com/2011/03/07/accounting-for-computer-scientists.html)
+- [C# and SQL Server Bankers Rounding Calculator](https://quorumproof.com/tools/dotnet-bankers-rounding-tester/) - interactive comparison of half-to-even (banker's rounding) and half-away-from-zero on half-cent tax and invoice amounts. Free, no sign-up.
 - [Tutorial on multiple currency accounting](http://www.mscs.dal.ca/~selinger/accounting/tutorial.html) by Peter Selinger
 - [Financial Statements: A Beginner's Guide](https://www.causal.app/blog/whats-a-financial-statement)
 - [Finances 2: Guide](https://hochgatterer.me/finances/guide/introduction/) nice PTA-applicable intro from this mac/iphone app. Recommended.
