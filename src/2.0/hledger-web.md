@@ -27,7 +27,7 @@ or\
 
 ## DESCRIPTION
 
-This manual is for hledger\'s web interface, version 2.0.3. See also the
+This manual is for hledger\'s web interface, version 2.0.4. See also the
 hledger manual for common concepts and file formats.
 
 hledger is a robust, user-friendly, cross-platform set of programs for

@@ -35,7 +35,7 @@ accounting and a simple, editable file format. hledger is inspired by
 and largely compatible with ledger(1), and largely interconvertible with
 beancount(1).
 
-This manual is for hledger\'s command line interface, version 2.0.3. It
+This manual is for hledger\'s command line interface, version 2.0.4. It
 also describes the common options, file formats and concepts used by all
 hledger programs. It might accidentally teach you some
 bookkeeping/accounting as well! You don\'t need to know everything in
@@ -5641,8 +5641,8 @@ default, unless disabled by NO_COLOR or \--color=n. It does not use a
 pager or a config file.
 
 It expects that the hledger version you are running is installed in your
-PATH. If not, it will stop until you have done that (to keep things
-simple).
+PATH. If not, it will say so and continue, but some of the information
+may not apply to the hledger version in your PATH.
 
 Example:
 
@@ -9751,7 +9751,9 @@ error output, but exits successfully, hledger will show the error output
 as a warning. If a data cleaning command fails, hledger will fail and
 show the error output in the error message. If a data generating command
 fails, hledger will show the error as a warning and continue, treating
-this as if no data was found.
+this as if no data was found. Then `import` says that it could not get
+data for this rules file, and leaves its record of already seen
+transactions unchanged.
 
 These commands run in an `import --dry-run` too, since their output is
 needed to preview the data. So they should be safe to run repeatedly: a
@@ -14613,6 +14615,13 @@ case hledger fills in the calculated gain (as when the gain posting is
 omitted, but with your choice of account). At most one gain posting per
 entry can be left amountless.
 
+When an explicit gain posting has an amount, hledger checks it against
+the calculated gain. It can be rounded up or down, to the number of
+decimal places used in the entry (so if the gain is 51.025, you can
+write 51.02 or 51.03). If the entry has no decimal places, the gain is
+checked at two decimal places; so if the gain is 33.333, write 33.33
+(even in a currency like JPY), or omit the amount.
+
 ##### Gain accounts
 
 The **`Gain`** (**`G`**) [account type](#account-types) is a subtype of
@@ -14903,7 +14912,9 @@ wrong:
   implicit, is silently read as a transfer. Add the price.
 - \"realised gain amount is wrong\" means a written gain posting
   doesn\'t match the calculated gain; the error shows both amounts.
-  Check which lots were selected (`print -a`) and the amounts.
+  Check which lots were selected (`print -a`) and the amounts. If they
+  differ only by rounding, write more decimal places, or omit the
+  amount.
 - \"cost basis \... differs from its transacted cost\" means an
   acquisition wrote both a `{}` basis and an `@` cost which don\'t
   agree. Write just one of them, or see [Basis and transacted cost must
