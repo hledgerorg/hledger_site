@@ -104,15 +104,10 @@ openSUSE \
 [![openSUSE Tumbleweed](https://repology.org/badge/version-for-repo/opensuse_tumbleweed/hledger.svg?header=openSUSE%20Tumbleweed)](https://build.opensuse.org/package/show/openSUSE:Factory/hledger) `zypper install hledger hledger-ui`
 
 Raspberry Pi \
-There are no official Linux ARM binaries, but on a 64-bit Pi you can install hledger with Homebrew (above).
-Otherwise use a package above if one is available for your OS,
-or [build from source](#build-from-source).
-There are also some old unaudited binaries: <!-- nobodyinperson --> \
-[![Raspberry Pi 32-bit release binaries](https://img.shields.io/badge/Raspberry_Pi_32bit_release_binaries-1.22.1-e05d44.svg)](https://github.com/hledgerorg/hledger/releases/tag/1.22.1)
-[hledger-linux-static-arm32v7.zip](https://github.com/hledgerorg/hledger/releases/tag/1.22.1) \
-[![Raspberry Pi contributed binaries](https://img.shields.io/badge/Raspberry_Pi_contributed_binaries-1.18.1-e05d44.svg)](https://github.com/hledgerorg/hledger/releases/tag/1.18.1)
-[hledger-aarch64-manjaro.gz](https://github.com/hledgerorg/hledger/releases/tag/1.18.1) ,
-[hledger-armhf32-debian.gz](https://github.com/hledgerorg/hledger/releases/tag/1.18)
+On a 64-bit OS (`uname -m` shows `aarch64`), use Homebrew (above) to get the latest hledger.
+The next hledger release will also include official 64-bit ARM binaries.\
+Or on Raspberry Pi OS, 64-bit or 32-bit, `apt install hledger hledger-ui` installs an older version, the same as Debian's (above).\
+Or you can [build from source](#build-from-source).
 
 Ubuntu ([more](https://packages.ubuntu.com/search?suite=all&searchon=names&keywords=hledger)) \
 [![ubuntu_26_10](https://repology.org/badge/version-for-repo/ubuntu_26_10/hledger.svg?header=Ubuntu%2026.10)](https://packages.ubuntu.com/stonking/hledger) `apt install hledger hledger-ui hledger-web`\
