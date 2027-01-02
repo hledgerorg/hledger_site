@@ -473,7 +473,7 @@ like the examples in Ledger's manual, will give an error:
     income:gains
 ```
 
-hledger 2 reports "no AAPL lots available for disposal", since the purchase did not create a lot.
+hledger 2 rejects this, since the purchase did not create a lot for the sale to take from.
 Declaring AAPL lotful fixes it (or use `-I`/`--ignore-lots`, if you don't need lots or gains).
 
 See [hledger manual: Cost basis](../dev/hledger.md#cost-basis),
